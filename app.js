@@ -6,6 +6,10 @@
   // Only web links and files from this site are allowed (no javascript: etc.)
   const safe = (u) => (/^https?:\/\//i.test(u) || (u && !/^[a-z][a-z0-9+.-]*:/i.test(u) && !u.startsWith('//'))) ? u : '';
 
+  // A client page in its own folder (site/name/) sets window.ROOT = '../' so files load from the main site
+  const ROOT = window.ROOT || '';
+  const local = (u) => (u && ROOT && !/^(https?:)?\/\//i.test(u) && !u.startsWith('/')) ? ROOT + u : u;
+
   function parse(text) {
     const site = {}, tabs = [];
     let cur = null;
@@ -27,7 +31,7 @@
         if (i > 0) site[line.slice(0, i).trim().toLowerCase()] = line.slice(i + 1).trim();
       } else if (cur) {
         const [title = '', link = '', desc = '', cover = ''] = line.split('|').map((s) => s.trim());
-        if (title || link) cur.works.push({ title, link: safe(link), desc, cover: safe(cover), group: cur.group || '' });
+        if (title || link) cur.works.push({ title, link: local(safe(link)), desc, cover: local(safe(cover)), group: cur.group || '' });
       }
     }
     return { site, tabs };
@@ -248,7 +252,7 @@
     $('about').innerHTML = esc(s.about || '').replace(/\*([^*]+)\*/g, '<em>$1</em>');
     $('about').hidden = !s.about;
     if (/^(on|yes|true|1)$/i.test(s.mascot || '') && !document.querySelector('.edge')) addMascot();
-    reel(s.showreel);
+    reel(local(s.showreel || ""));
     $('copy').textContent = `© ${new Date().getFullYear()} ${name}`;
 
     if (s.email) {
@@ -291,7 +295,7 @@
     if (DATA && DATA.tabs.some((t) => t.slug === h)) show(h);
   });
 
-  const get = (f) => fetch(f, { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); });
+  const get = (f) => fetch(ROOT + f, { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); });
 
   // A personal page for one client: site/?for=acme reads clients/acme.txt
   // In that file a work can be just its title from works.txt, and a [Tab] with nothing under it brings the whole tab.

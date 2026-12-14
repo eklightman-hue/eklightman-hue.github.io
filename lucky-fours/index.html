@@ -1,6 +1,66 @@
-<!doctype html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
 <meta charset="utf-8">
-<title>Eugene K. — for Lucky Fours</title>
-<meta http-equiv="refresh" content="0; url=../?for=lucky-fours">
-<script>location.replace('../?for=lucky-fours')</script>
-<a href="../?for=lucky-fours">Open portfolio</a>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio</title>
+<meta name="claude:search" content="A minimal, white portfolio website for a motion designer with pink accents, a showreel at the top and tabs for 3D animation and video editing. Each tab shows a grid of works, with the first one large; clicking a work opens the video or image in a viewer. Works are listed in one plain text file, so new ones are added by pasting a link.">
+<meta name="description" content="Motion design portfolio: 3D product animation and video editing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="logo" id="logo" href="#">Portfolio</a>
+    <a class="hire" id="hire" href="#contact">Contact</a>
+  </div>
+</header>
+
+<main>
+  <section class="intro wrap">
+    <h1 id="name">Portfolio</h1>
+    <p class="role" id="role"></p>
+    <p class="about" id="about"></p>
+  </section>
+
+  <section class="reel wrap" id="reel" hidden></section>
+
+  <nav class="tabs" aria-label="Sections">
+    <div class="wrap tabs-bar">
+      <div class="tabs-row" id="tabs" role="tablist"></div>
+      <button class="copy" id="copy-link" type="button">Copy link</button>
+    </div>
+  </nav>
+
+  <section class="wrap">
+    <div class="grid" id="grid" aria-live="polite"><p class="empty">Loading works…</p></div>
+  </section>
+</main>
+
+<footer class="foot" id="contact">
+  <div class="wrap">
+    <h2>Get in touch</h2>
+    <p class="mail" id="mail"></p>
+    <div class="links" id="links"></div>
+    <p class="small" id="copy"></p>
+  </div>
+</footer>
+
+<dialog class="viewer" id="viewer" aria-label="Work viewer">
+  <div class="viewer-box">
+    <button class="close" id="close" aria-label="Close">×</button>
+    <div class="stage" id="stage"></div>
+    <div class="viewer-cap">
+      <div><strong id="v-title"></strong><span id="v-desc"></span></div>
+      <a id="v-open" target="_blank" rel="noopener">Open original ↗</a>
+    </div>
+  </div>
+</dialog>
+
+<script>window.FOR = "lucky-fours"; window.ROOT = "../";</script>
+<script src="../app.js"></script>
+</body>
+</html>
