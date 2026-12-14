@@ -1,0 +1,12 @@
+# Персональная страница для Lucky Fours (3D часов). Ссылка: твой-сайт/?for=lucky-fours
+
+[site]
+client: Lucky Fours
+note: Hi *Lucky Fours*, here are my *watch animations*, *jewellery renders* and a gold product film.
+
+[Work]
+Aigner Timepieces — 3D Product Animation
+Rolex — 3D Product Animation
+Pink Halo Bracelet — 3D Jewellery Render | media/pink-bracelet.jpg | |
+Pink Halo Bracelet — Clasp & Engraving Detail | media/pink-bracelet-clasp.jpg | |
+Gold Perfume — 3D Product Animation

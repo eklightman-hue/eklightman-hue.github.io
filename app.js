@@ -1,0 +1,330 @@
+// Portfolio site. All content comes from works.txt — you never need to edit this file.
+{
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const slug = (s) => s.toLowerCase().replace(/[^a-z0-9а-яё]+/gi, '-').replace(/^-+|-+$/g, '') || 'tab';
+  // Only web links and files from this site are allowed (no javascript: etc.)
+  const safe = (u) => (/^https?:\/\//i.test(u) || (u && !/^[a-z][a-z0-9+.-]*:/i.test(u) && !u.startsWith('//'))) ? u : '';
+
+  function parse(text) {
+    const site = {}, tabs = [];
+    let cur = null;
+    for (const raw of text.split(/\r?\n/)) {
+      const line = raw.trim();
+      // "## Name" inside a tab starts a block with its own heading
+      const group = line.match(/^##\s+(.+)$/);
+      if (group && cur && cur !== 'site') { cur.group = group[1].trim(); continue; }
+      if (!line || line.startsWith('#')) continue;
+      const head = line.match(/^\[(.+)\]$/);
+      if (head) {
+        const name = head[1].trim();
+        if (name.toLowerCase() === 'site') cur = 'site';
+        else { cur = { name, slug: slug(name), works: [] }; tabs.push(cur); }
+        continue;
+      }
+      if (cur === 'site') {
+        const i = line.indexOf(':');
+        if (i > 0) site[line.slice(0, i).trim().toLowerCase()] = line.slice(i + 1).trim();
+      } else if (cur) {
+        const [title = '', link = '', desc = '', cover = ''] = line.split('|').map((s) => s.trim());
+        if (title || link) cur.works.push({ title, link: safe(link), desc, cover: safe(cover), group: cur.group || '' });
+      }
+    }
+    return { site, tabs };
+  }
+
+  function media(link) {
+    let m;
+    if ((m = link.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{11})/))) {
+      return { kind: 'youtube', id: m[1], vert: /\/shorts\//.test(link), thumb: `https://i.ytimg.com/vi/${m[1]}/hqdefault.jpg`,
+        embed: `https://www.youtube-nocookie.com/embed/${m[1]}?autoplay=1&rel=0&playsinline=1` };
+    }
+    if ((m = link.match(/vimeo\.com\/(?:video\/)?(\d+)/))) {
+      return { kind: 'vimeo', id: m[1], embed: `https://player.vimeo.com/video/${m[1]}?autoplay=1` };
+    }
+    if (/\.(jpe?g|png|webp|gif|avif)(\?|#|$)/i.test(link)) return { kind: 'image', src: link };
+    if (/\.(mp4|webm|mov|m4v)(\?|#|$)/i.test(link)) return { kind: 'video', src: link };
+    return { kind: link ? 'link' : 'none' };
+  }
+
+  // Muted, looping player that starts by itself (browsers only allow autoplay without sound)
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Mascot peeking in from the right edge of the site (mascot: on in works.txt)
+  const MASCOT = '<svg viewBox="0 0 120 100"><g fill="#ff335f"><ellipse cx="30" cy="26" rx="12" ry="17" transform="rotate(-22 30 26)"/><ellipse cx="90" cy="26" rx="12" ry="17" transform="rotate(22 90 26)"/><path d="M12 100V60C12 30 34 16 60 16s48 14 48 44v40z"/></g><g fill="#ffb3c3"><ellipse cx="31" cy="27" rx="5" ry="9" transform="rotate(-22 31 27)"/><ellipse cx="89" cy="27" rx="5" ry="9" transform="rotate(22 89 27)"/></g><g class="eyes"><ellipse cx="44" cy="56" rx="11" ry="13" fill="#fff"/><ellipse cx="76" cy="56" rx="11" ry="13" fill="#fff"/><g class="pupil"><circle cx="44" cy="58" r="7" fill="#1a1a1a"/><circle cx="46.5" cy="55" r="2.4" fill="#fff"/></g><g class="pupil"><circle cx="76" cy="58" r="7" fill="#1a1a1a"/><circle cx="78.5" cy="55" r="2.4" fill="#fff"/></g></g><g fill="#ff8fa8"><ellipse cx="33" cy="69" rx="6" ry="3.5"/><ellipse cx="87" cy="69" rx="6" ry="3.5"/></g><path d="M54 71q3 4 6 0q3 4 6 0" fill="none" stroke="#1a1a1a" stroke-width="2.4" stroke-linecap="round"/><g fill="#ff335f" stroke="#d81c47" stroke-width="1.5"><ellipse cx="16" cy="72" rx="10" ry="6.5"/><ellipse cx="104" cy="72" rx="10" ry="6.5"/></g><path d="M13 67v5M19 67v5M101 67v5M107 67v5" stroke="#d81c47" stroke-width="1.5" stroke-linecap="round"/></svg>';
+  function addMascot() {
+    const box = document.createElement('div');
+    box.className = 'edge';
+    box.setAttribute('aria-hidden', 'true');
+    box.innerHTML = `<div class="edge-in"><div class="edge-m">${MASCOT}</div></div>`;
+    document.body.append(box);
+    if (calm) return;
+    const svg = box.querySelector('svg');
+    const pupils = box.querySelectorAll('.pupil');
+    let raf = 0;
+    addEventListener('pointermove', (e) => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        const r = svg.getBoundingClientRect();
+        const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+        const d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 160) * 3.5;
+        // the mascot is turned on its side, so screen directions are turned back for the eyes
+        pupils.forEach((p) => p.setAttribute('transform', `translate(${(-dy / d * k).toFixed(2)} ${(dx / d * k).toFixed(2)})`));
+      });
+    }, { passive: true });
+  }
+
+  function liveSrc(md) {
+    if (md.kind === 'vimeo') return `https://player.vimeo.com/video/${md.id}?autoplay=1&muted=1&loop=1&title=0&byline=0&portrait=0&dnt=1`;
+    if (md.kind === 'youtube') return `https://www.youtube-nocookie.com/embed/${md.id}?autoplay=1&mute=1&loop=1&playlist=${md.id}&rel=0&playsinline=1&modestbranding=1`;
+    return '';
+  }
+  function live(md, title) {
+    return `<iframe src="${esc(liveSrc(md))}" title="${esc(title)}" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen loading="lazy"></iframe>`;
+  }
+
+  function art(title) {
+    return `<div class="art"><span>${esc(title)}</span></div>`;
+  }
+
+  let DATA = null;
+  const grid = $('grid'), tabsEl = $('tabs');
+
+  // a tab named Social Media, Reels, Shorts, Vertical or TikTok shows its works as a row of tall 9:16 cards
+  const isTall = (tab) => /reel|short|vertical|tiktok|social|рилс|вертик/i.test(tab.name);
+  let tall = false;
+
+  function card(w, i) {
+    const md = media(w.link);
+    const cls = tall ? 'card' : ['card', i === 0 && !md.vert ? 'feat' : '', md.vert ? 'vert' : ''].join(' ');
+    let inner = '';
+    const cover = w.cover || (md.kind === 'image' ? md.src : md.thumb || '');
+    if (md.kind === 'video') inner = `<video src="${esc(md.src)}"${w.cover ? ` poster="${esc(w.cover)}"` : ''} muted loop playsinline preload="metadata" data-auto></video>`;
+    else if (cover) inner = `<img src="${esc(cover)}" alt="" loading="lazy" data-fallback>`;
+    else inner = art(w.title || 'Work');
+    const play = ['youtube', 'vimeo', 'video'].includes(md.kind) ? '<span class="play" aria-hidden="true"></span>' : '';
+    const tag = md.kind === 'link' ? '<span class="tag">↗</span>' : '';
+    const cap = `<div class="cap"><h3>${esc(w.title)}</h3>${w.desc ? `<p>${esc(w.desc)}</p>` : ''}</div>`;
+    const body = `<div class="media" data-title="${esc(w.title || 'Work')}"${md.kind === 'vimeo' && !w.cover ? ` data-vimeo="${md.id}"` : ''}>${inner}${play}${tag}</div>${cap}`;
+    if (i === 0 && !tall && !md.vert && !calm && (md.kind === 'youtube' || md.kind === 'vimeo')) {
+      return `<div class="${cls} live"><div class="media">${live(md, w.title)}</div>${cap}</div>`;
+    }
+    if (md.kind === 'link') return `<a class="${cls}" href="${esc(w.link)}" target="_blank" rel="noopener">${body}</a>`;
+    if (md.kind === 'none') return `<div class="${cls}">${body}</div>`;
+    return `<button class="${cls}" type="button" data-i="${i}">${body}</button>`;
+  }
+
+  function show(slugName) {
+    if (!DATA || !DATA.tabs.length) return;
+    const tab = DATA.tabs.find((t) => t.slug === slugName) || DATA.tabs[0];
+    for (const b of tabsEl.querySelectorAll('.tab')) b.setAttribute('aria-selected', String(b.dataset.slug === tab.slug));
+    moveInd();
+    tall = isTall(tab);
+    grid.classList.toggle('tall', tall);
+    grid.innerHTML = tab.works.length
+      ? tab.works.map((w, i) => (w.group && w.group !== (tab.works[i - 1] || {}).group ? `<h2 class="group"><span>${esc(w.group)}</span><small>${tab.works.filter((x) => x.group === w.group).length}</small></h2>` : '') + card(w, i)).join('')
+      : '<p class="empty">New work is coming soon.</p>';
+    grid.dataset.tab = tab.slug;
+    wire(tab);
+  }
+
+  // the dark pill slides under the open tab
+  function moveInd() {
+    let ind = tabsEl.querySelector('.tab-ind');
+    if (!ind) { ind = document.createElement('span'); ind.className = 'tab-ind'; ind.setAttribute('aria-hidden', 'true'); tabsEl.prepend(ind); }
+    const a = tabsEl.querySelector('.tab[aria-selected=true]');
+    if (!a) { ind.style.opacity = 0; return; }
+    ind.style.opacity = 1;
+    ind.style.width = a.offsetWidth + 'px';
+    ind.style.transform = `translateX(${a.offsetLeft}px)`;
+    const r = tabsEl.getBoundingClientRect(), b = a.getBoundingClientRect();
+    if (b.left < r.left || b.right > r.right) tabsEl.scrollTo({ left: a.offsetLeft - 16, behavior: calm ? 'auto' : 'smooth' });
+  }
+  addEventListener('resize', () => moveInd());
+  if (document.fonts) document.fonts.ready.then(() => moveInd());
+
+  function wire(tab) {
+    for (const img of grid.querySelectorAll('img[data-fallback]')) {
+      const swap = () => { if (img.isConnected) img.outerHTML = art(img.parentElement.dataset.title); };
+      img.addEventListener('error', swap, { once: true });
+      // YouTube answers a missing or private video with a small grey 120px placeholder
+      img.addEventListener('load', () => { if (img.naturalWidth <= 120) swap(); });
+    }
+    for (const el of grid.querySelectorAll('[data-vimeo]')) {
+      fetch(`https://vimeo.com/api/oembed.json?url=https://vimeo.com/${el.dataset.vimeo}&width=960`)
+        .then((r) => r.json())
+        .then((j) => { if (j.thumbnail_url) el.firstElementChild.outerHTML = `<img src="${esc(j.thumbnail_url)}" alt="" loading="lazy">`; })
+        .catch(() => {});
+    }
+    const vids = grid.querySelectorAll('video[data-auto]');
+    // an uploaded mp4 that is taller than wide gets a tall card
+    vids.forEach((v) => v.addEventListener('loadedmetadata', () => {
+      if (!tall && v.videoHeight > v.videoWidth) { const c = v.closest('.card'); c.classList.remove('feat'); c.classList.add('vert'); }
+    }, { once: true }));
+    if (vids.length && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const io = new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause())), { threshold: 0.3 });
+      vids.forEach((v) => io.observe(v));
+    }
+    for (const b of grid.querySelectorAll('button.card')) b.addEventListener('click', () => open(tab.works[+b.dataset.i]));
+    // works slide up softly as they scroll into view
+    if (!calm && 'IntersectionObserver' in window) {
+      const items = grid.querySelectorAll('.card, .group');
+      const ro = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); } }), { threshold: 0.12 });
+      items.forEach((el, i) => { el.classList.add('rv'); el.style.transitionDelay = (i % 3) * 80 + 'ms'; ro.observe(el); });
+    }
+  }
+
+  const dlg = $('viewer'), stage = $('stage');
+  function open(w) {
+    const md = media(w.link);
+    stage.className = 'stage' + (md.vert ? ' vert' : '') + (md.kind === 'image' ? ' free' : '');
+    if (md.kind === 'youtube' || md.kind === 'vimeo') {
+      stage.innerHTML = `<iframe src="${esc(md.embed)}" title="${esc(w.title)}" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe>`;
+    } else if (md.kind === 'video') {
+      stage.innerHTML = `<video src="${esc(md.src)}" controls autoplay playsinline></video>`;
+      stage.firstElementChild.addEventListener('loadedmetadata', (e) => { if (e.target.videoHeight > e.target.videoWidth) stage.classList.add('vert'); }, { once: true });
+    } else {
+      stage.innerHTML = `<img src="${esc(md.src)}" alt="${esc(w.title)}">`;
+    }
+    $('v-title').textContent = w.title;
+    $('v-desc').textContent = w.desc;
+    $('v-open').href = w.link;
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+  }
+  function closeViewer() { stage.innerHTML = ''; if (dlg.open) dlg.close(); }
+  $('close').addEventListener('click', closeViewer);
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) closeViewer(); });
+  dlg.addEventListener('close', () => { stage.innerHTML = ''; });
+
+  function reel(link) {
+    const box = $('reel');
+    const md = media(link || '');
+    if (!['youtube', 'vimeo', 'video'].includes(md.kind)) { box.hidden = true; return; }
+    box.hidden = false;
+    const label = '<span class="reel-label">Showreel</span>';
+    if (md.kind === 'video') {
+      box.innerHTML = `<div class="reel-frame"><video src="${esc(link)}" controls muted autoplay loop playsinline></video></div>`;
+      return;
+    }
+    if (!calm) {
+      box.innerHTML = `<div class="reel-frame">${live(md, 'Showreel')}</div>`;
+      return;
+    }
+    const thumb = md.thumb ? `<img src="${esc(md.thumb.replace('hqdefault', 'maxresdefault'))}" alt="" data-hq="${esc(md.thumb)}">` : '<div class="art"></div>';
+    box.innerHTML = `<button class="reel-frame" type="button" aria-label="Play showreel">${thumb}<span class="reel-play" aria-hidden="true"></span>${label}</button>`;
+    const img = box.querySelector('img');
+    if (img) img.addEventListener('error', () => {
+      if (img.dataset.hq && img.src !== img.dataset.hq) { img.src = img.dataset.hq; img.dataset.hq = ''; }
+      else img.outerHTML = '<div class="art"></div>';
+    });
+    // YouTube gives a grey 120px placeholder when there is no HD frame
+    if (img) img.addEventListener('load', () => {
+      if (img.naturalWidth > 120) return;
+      if (img.dataset.hq) { img.src = img.dataset.hq; img.dataset.hq = ''; } else img.outerHTML = '<div class="art"></div>';
+    });
+    if (md.kind === 'vimeo') {
+      fetch(`https://vimeo.com/api/oembed.json?url=https://vimeo.com/${md.id}&width=1280`).then((r) => r.json())
+        .then((j) => { if (j.thumbnail_url) box.querySelector('.art').outerHTML = `<img src="${esc(j.thumbnail_url)}" alt="">`; }).catch(() => {});
+    }
+    box.querySelector('button').addEventListener('click', () => {
+      box.innerHTML = `<div class="reel-frame"><iframe src="${esc(md.embed)}" title="Showreel" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>`;
+    }, { once: true });
+  }
+
+  function render(data) {
+    DATA = data;
+    const s = data.site;
+    const name = s.name || 'Portfolio';
+    document.title = s.role ? `${name} — ${s.role.replace(/\*/g, '')}` : name;
+    // The big heading says what you do; your name stays in the top-left corner
+    // Words between *stars* in the heading are shown in pink
+    // An empty role line means no big heading at all
+    $('name').innerHTML = esc(s.role || '').replace(/\*([^*]+)\*/g, '<em>$1</em>');
+    $('name').hidden = !s.role;
+    document.querySelector('.intro').hidden = !s.role && !s.about;
+    $('logo').textContent = name;
+    $('role').hidden = true;
+    $('about').innerHTML = esc(s.about || '').replace(/\*([^*]+)\*/g, '<em>$1</em>');
+    $('about').hidden = !s.about;
+    if (/^(on|yes|true|1)$/i.test(s.mascot || '') && !document.querySelector('.edge')) addMascot();
+    reel(s.showreel);
+    $('copy').textContent = `© ${new Date().getFullYear()} ${name}`;
+
+    if (s.email) {
+      $('mail').innerHTML = `<a href="mailto:${esc(s.email)}">${esc(s.email)}</a>`;
+      $('hire').href = '#contact';
+    } else {
+      $('mail').textContent = '';
+    }
+    const nets = [['instagram', 'Instagram'], ['linkedin', 'LinkedIn'], ['contra', 'Contra'], ['upwork', 'Upwork'], ['behance', 'Behance'], ['vimeo', 'Vimeo'], ['youtube', 'YouTube'], ['x', 'X'], ['telegram', 'Telegram'], ['artstation', 'ArtStation']];
+    $('links').innerHTML = nets.filter(([k]) => safe(s[k] || ''))
+      .map(([k, label]) => `<a href="${esc(s[k])}" target="_blank" rel="noopener">${label}</a>`).join('');
+
+    // a tab with no works yet stays off the page; with one tab left the tab bar is hidden too
+    document.querySelector('.tabs').hidden = data.tabs.length < 2;
+    tabsEl.innerHTML = data.tabs.map((t) =>
+      `<button class="tab" role="tab" type="button" data-slug="${esc(t.slug)}" aria-selected="false">${esc(t.name)}${t.works.length ? `<span class="n">${t.works.length}</span>` : ''}</button>`).join('');
+    for (const b of tabsEl.querySelectorAll('.tab')) {
+      b.addEventListener('click', () => {
+        if (location.hash.slice(1) !== b.dataset.slug) location.hash = b.dataset.slug; else show(b.dataset.slug);
+      });
+    }
+    const start = location.hash.slice(1);
+    show(start);
+    // Opened from a link to a tab: jump straight to the works
+    if (data.tabs.some((t) => t.slug === start)) requestAnimationFrame(() => document.querySelector('.tabs').scrollIntoView());
+  }
+
+  // "Copy link" copies the address of the open tab, ready to send to a client
+  $('copy-link').addEventListener('click', async () => {
+    const btn = $('copy-link');
+    const slugNow = grid.dataset.tab || '';
+    const url = location.href.split('#')[0] + (slugNow ? '#' + slugNow : '');
+    try { await navigator.clipboard.writeText(url); btn.textContent = 'Link copied'; }
+    catch { btn.textContent = url; }
+    setTimeout(() => { btn.textContent = 'Copy link'; }, 2500);
+  });
+
+  window.addEventListener('hashchange', () => {
+    const h = location.hash.slice(1);
+    if (DATA && DATA.tabs.some((t) => t.slug === h)) show(h);
+  });
+
+  const get = (f) => fetch(f, { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); });
+
+  // A personal page for one client: site/?for=acme reads clients/acme.txt
+  // In that file a work can be just its title from works.txt, and a [Tab] with nothing under it brings the whole tab.
+  function personal(main, mine) {
+    const low = (s) => s.toLowerCase().trim();
+    const all = main.tabs.flatMap((t) => t.works);
+    const tabs = mine.tabs.map((t) => {
+      const whole = main.tabs.find((m) => low(m.name) === low(t.name));
+      if (!t.works.length && whole) return { ...t, works: whole.works.map((w) => ({ ...w })) };
+      const works = t.works.map((w) => {
+        if (w.link) return w;
+        const hit = all.find((x) => low(x.title) === low(w.title)) || all.find((x) => low(x.title).startsWith(low(w.title))) || all.find((x) => low(x.title).includes(low(w.title)));
+        return hit ? { ...hit, group: w.group, desc: w.desc || hit.desc } : null;
+      }).filter(Boolean);
+      return { ...t, works };
+    }).filter((t) => t.works.length);
+    const site = { ...main.site, ...mine.site };
+    if (site.client) site.about = site.note || `Hi *${site.client}*, here is the work I picked for you.`;
+    if (/^#[0-9a-f]{3,8}$/i.test(site.accent || '')) document.documentElement.style.setProperty('--pink', site.accent);
+    return { site, tabs: tabs.length ? tabs : main.tabs };
+  }
+
+  // A client page built for one person carries its name in index.html (window.FOR)
+  const who = (window.FOR || new URLSearchParams(location.search).get('for') || '').toLowerCase();
+  get('works.txt')
+    .then(async (t) => {
+      const main = parse(t);
+      if (!/^[a-z0-9][a-z0-9-]{0,60}$/.test(who)) return render(main);
+      try {
+        const data = personal(main, parse(await get(`clients/${who}.txt`)));
+        render(data);
+        if (data.site.client) document.title = `${data.site.name || 'Portfolio'} — for ${data.site.client}`;
+      } catch { render(main); }
+    })
+    .catch(() => { grid.innerHTML = '<p class="empty">Could not load works.txt.</p>'; });
+}

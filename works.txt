@@ -1,0 +1,92 @@
+# =====================================================================
+#  ЭТОТ ФАЙЛ — И ЕСТЬ ТВОЙ САЙТ. Меняешь его — меняется сайт.
+#  Строки, которые начинаются с #, сайт не показывает (это подсказки).
+# =====================================================================
+#
+#  ОДНА РАБОТА = ОДНА СТРОКА:
+#     Название | ссылка | короткое описание
+#
+#  Описание можно не писать. Знак | ставится между частями.
+#  Ссылка может быть:
+#     - YouTube (обычное видео или Shorts)
+#     - Vimeo
+#     - картинка или видео .mp4 из папки media, например  media/watch.jpg
+#     - любая другая страница (Behance, Contra) — будет карточка со ссылкой
+#
+#  Хочешь свою обложку вместо кадра из YouTube — допиши 4-ю часть:
+#     Название | ссылка | описание | media/cover.jpg
+#
+#  [Название в скобках] начинает новую вкладку. Можно добавить свою.
+#  Первая работа во вкладке показывается крупно, поэтому ставь лучшую наверх.
+# =====================================================================
+
+[site]
+name: Eugene K.
+# Шоурил наверху сайта: вставь ссылку на YouTube, Vimeo или media/showreel.mp4. Пусто — блока нет.
+showreel:
+# role: большой заголовок над шоурилом. Пусто — заголовка нет. Слова между *звёздочками* будут розовыми,
+# например:  role: *3D product animation* and *video editing*
+role:
+# about: короткий текст наверху. Пусто — текста нет. Слова между *звёздочками* будут розовыми.
+about: I'm Eugene, a *3D motion designer* and *video editor*.
+# mascot: on — милый маскот выглядывает сбоку, из-за правого края сайта. off — без маскота.
+mascot: on
+email: noctulawork@gmail.com
+telegram: https://t.me/noctulake
+instagram: https://www.instagram.com/noctulake/
+linkedin:
+contra: https://contra.com/eugene_k_diimecik
+upwork: https://www.upwork.com/freelancers/~0177b6b767ed53a4f9
+
+[3D Product Animation]
+Aigner Timepieces — 3D Product Animation | media/aigner-timepieces.mp4 | | media/aigner-timepieces.jpg
+Headphones — 3D Product Animation | media/headphones.mp4 | | media/headphones.jpg
+Rolex — 3D Product Animation | media/rolex.mp4 | | media/rolex.jpg
+Adidas — 3D Product Animation | media/adidas.mp4 | | media/adidas.jpg
+DanForce Bold-S — 3D Product Animation | media/danforce.mp4 | | media/danforce.jpg
+Perfume — 3D Product Animation | media/perfume.mp4 | | media/perfume.jpg
+AI-Powered Makeup Mask — 3D Product Animation | media/mask.mp4 | | media/mask.jpg
+Gold Perfume — 3D Product Animation | media/gold-perfume.mp4 | | media/gold-perfume.jpg
+# Наушники на Vimeo, если захочешь вернуть плеер Vimeo вместо файла:
+# Product Animation for Headphones | https://vimeo.com/1157761024
+
+[2D Motion Design]
+# 2D моушен дизайн: пришли файлы mp4 или вставь ссылки на YouTube или Vimeo.
+n8n — SaaS Product Video | media/n8n.mp4 | Studio: Really Good Videos | media/n8n.jpg
+Dropbox — 3D SaaS Video | media/dropbox.mp4 | | media/dropbox.jpg
+BIASafe AI — SaaS Product Launch Video | media/biasafe.mp4 | | media/biasafe.jpg
+
+[Technical Explainers]
+# Технические эксплейнеры: пришли файлы mp4 или вставь ссылки на YouTube или Vimeo.
+Meridian Filling Line — 3D Mechanical Animation | media/meridian.mp4 | | media/meridian.jpg
+
+[Short-Form Ads]
+# Вертикальные рилсы 9:16. Сюда подходят media/файл.mp4, YouTube Shorts и ссылки на Instagram или TikTok.
+# Строка "## Название" начинает внутри вкладки отдельный блок со своим заголовком.
+## 3D Product
+Sneakers — 3D Product Animation | media/sneakers.mp4 | | media/sneakers.jpg
+Piggu — 3D Product Reel | media/piggu.mp4 | | media/piggu.jpg
+Saffron — Winter 3D Product Reel | media/snow.mp4 | | media/snow.jpg
+Nivea Aloe & Hydration — 3D Product Reel | media/nivea.mp4 | | media/nivea.jpg
+Nivea Day Cream — 3D Product Reel | media/nivea-day-cream.mp4 | | media/nivea-day-cream.jpg
+Nivea Day Cream — Shower 3D Product Reel | media/nivea-shower.mp4 | | media/nivea-shower.jpg
+Perfume Bottle — 3D Product Reel | media/orange-perfume.mp4 | | media/orange-perfume.jpg
+Piura — 3D Product Reel | media/piura.mp4 | | media/piura.jpg
+
+## VFX
+Giant Bag in the City — VFX Reel | media/giant-bag.mp4 | | media/giant-bag.jpg
+Giant Teddy Bear — VFX Reel | media/teddy-bear.mp4 | | media/teddy-bear.jpg
+Balloons Storefront — VFX Reel | media/balloons.mp4 | | media/balloons.jpg
+Giant Plush at the Merlion — VFX Reel | media/merlion.mp4 | | media/merlion.jpg
+Serum at the Eiffel Tower — VFX Reel | media/eiffel-serum.mp4 | | media/eiffel-serum.jpg
+Syringe over Hollywood — VFX Reel | media/hollywood.mp4 | | media/hollywood.jpg
+Cowboy Hats at Harbour Town — VFX Reel | media/cowboy-hats.mp4 | | media/cowboy-hats.jpg
+
+# Вкладка Video Editing скрыта. Чтобы вернуть, убери # в начале строк ниже.
+# [Video Editing]
+# Пример (убери # в начале строки и вставь свою ссылку):
+# Travel reel for a hotel | https://www.youtube.com/shorts/XXXXXXXXXXX | Short-form edit, DaVinci Resolve
+# Talking Head — Silhouette Intro | media/talking-head-1.mp4 | Studio: Pixel2Tech | media/talking-head-1.jpg
+# Talking Head — Creator Intro | media/talking-head-2.mp4 | Studio: Pixel2Tech | media/talking-head-2.jpg
+# Talking Head — Explainer | media/talking-head-3.mp4 | Studio: Pixel2Tech | media/talking-head-3.jpg
+# Talking Head — Brand Story | media/talking-head-4.mp4 | Studio: Pixel2Tech | media/talking-head-4.jpg
