@@ -10,6 +10,13 @@
   const ROOT = window.ROOT || '';
   const local = (u) => (u && ROOT && !/^(https?:)?\/\//i.test(u) && !u.startsWith('/')) ? ROOT + u : u;
 
+  // media/manifest.json (made by tools/web-media.sh): each file's size and its light version for the grid
+  let MAN = {};
+  const manLink = document.querySelector('link[rel="preload"][href*="manifest.json"]');
+  const manifest = fetch(manLink ? manLink.href : ROOT + 'media/manifest.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+  const info = (u) => MAN[u && ROOT && u.startsWith(ROOT) ? u.slice(ROOT.length) : u] || null;
+  const light = (u) => { const m = info(u); return m && m.web ? local(m.web) : u; };
+
   function parse(text) {
     const site = {}, tabs = [];
     let cur = null;
@@ -102,22 +109,27 @@
   function card(w, i) {
     const md = media(w.link);
     // size from the 5th field of the line: big, big-r (big on the right), half, quarter, full or tall (a vertical video)
-    const cls = tall ? 'card' : ['card', w.size === 'tall' ? '' : w.size, md.vert || w.size === 'tall' ? 'vert' : ''].filter(Boolean).join(' ');
+    // the card gets its shape from the manifest at once, so nothing jumps when the video loads later
+    const mi = md.kind === 'video' ? info(md.src) : null;
+    const vert = md.vert || w.size === 'tall' || !!(mi && mi.h > mi.w);
+    const cls = tall ? 'card' : ['card', w.size === 'tall' ? '' : w.size, vert ? 'vert' : ''].filter(Boolean).join(' ');
+    const st = !tall && vert && mi ? ` style="--ar:${mi.w} / ${mi.h}"` : '';
     let inner = '';
     const cover = w.cover || (md.kind === 'image' ? md.src : md.thumb || '');
-    if (md.kind === 'video') inner = `<video src="${esc(md.src)}"${w.cover ? ` poster="${esc(w.cover)}"` : ''} muted loop playsinline preload="metadata" data-auto></video>`;
-    else if (cover) inner = `<img src="${esc(cover)}" alt="" loading="lazy" data-fallback>`;
+    // a video loads nothing until its card comes near the screen (see show)
+    if (md.kind === 'video') inner = `<video data-src="${esc(light(md.src))}"${w.cover ? ` data-poster="${esc(light(w.cover))}"` : ''} muted loop playsinline preload="none" data-auto></video>`;
+    else if (cover) inner = `<img src="${esc(light(cover))}" alt="" loading="lazy" decoding="async" data-fallback>`;
     else inner = art(w.title || 'Work');
     const play = ['youtube', 'vimeo', 'video'].includes(md.kind) ? '' : '';
     const tag = md.kind === 'link' ? '<span class="tag">↗</span>' : '';
     const cap = `<div class="cap"><h3>${esc(w.title)}</h3>${w.desc ? `<p>${esc(w.desc)}</p>` : ''}</div>`;
     const body = `<div class="media" data-title="${esc(w.title || 'Work')}"${md.kind === 'vimeo' && !w.cover ? ` data-vimeo="${md.id}"` : ''}>${inner}${play}${tag}</div>${cap}`;
     if (i === 0 && !tall && !md.vert && !calm && (md.kind === 'youtube' || md.kind === 'vimeo')) {
-      return `<div class="${cls} live"><div class="media">${live(md, w.title)}</div>${cap}</div>`;
+      return `<div class="${cls} live"${st}><div class="media">${live(md, w.title)}</div>${cap}</div>`;
     }
-    if (md.kind === 'link') return `<a class="${cls}" href="${esc(w.link)}" target="_blank" rel="noopener">${body}</a>`;
-    if (md.kind === 'none') return `<div class="${cls}">${body}</div>`;
-    return `<button class="${cls}" type="button" data-i="${i}">${body}</button>`;
+    if (md.kind === 'link') return `<a class="${cls}"${st} href="${esc(w.link)}" target="_blank" rel="noopener">${body}</a>`;
+    if (md.kind === 'none') return `<div class="${cls}"${st}>${body}</div>`;
+    return `<button class="${cls}"${st} type="button" data-i="${i}">${body}</button>`;
   }
 
   function show(slugName) {
@@ -170,8 +182,14 @@
       // a very wide banner in a big card is shown whole, not cropped
       if (/\bbig/.test(c.className) && v.videoWidth > v.videoHeight * 1.9) c.classList.add('fit');
     }, { once: true }));
+    // load a video (cover first) only when its card is near the screen; play it while it is on screen
+    const arm = (v) => { if (v.dataset.src && !v.getAttribute('src')) { if (v.dataset.poster) v.poster = v.dataset.poster; v.preload = 'metadata'; v.src = v.dataset.src; } };
+    if ('IntersectionObserver' in window) {
+      const near = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { arm(e.target); near.unobserve(e.target); } }), { rootMargin: '500px 0px' });
+      vids.forEach((v) => near.observe(v));
+    } else vids.forEach(arm);
     if (vids.length && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      const io = new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause())), { threshold: 0.3 });
+      const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { arm(e.target); e.target.play().catch(() => {}); } else e.target.pause(); }), { threshold: 0.3 });
       vids.forEach((v) => io.observe(v));
     }
     for (const b of grid.querySelectorAll('button.card')) b.addEventListener('click', () => open(tab.works[+b.dataset.i]));
@@ -319,6 +337,7 @@
   const who = (window.FOR || new URLSearchParams(location.search).get('for') || '').toLowerCase();
   get('works.txt')
     .then(async (t) => {
+      MAN = await manifest;
       const main = parse(t);
       if (!/^[a-z0-9][a-z0-9-]{0,60}$/.test(who)) return render(main);
       try {
