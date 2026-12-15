@@ -194,3 +194,8 @@ img,video,iframe{display:block}
 /* tabs centered on the page */
 .tabs-bar{justify-content:center}
 @media(max-width:640px){.tabs-bar{justify-content:center}.tabs-row{flex:0 1 auto}}
+/* Tab bar: no full-width strip behind the tabs. Only the centered pill has its own frosted background,
+   so the pink glow above fades evenly and nothing is cut off on one side. */
+.tabs{background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.tabs-row{background:color-mix(in srgb,var(--tile) 88%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 8px 24px -12px rgba(0,0,0,.18)}
+.intro::before{top:-12%}
