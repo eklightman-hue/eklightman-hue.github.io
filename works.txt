@@ -90,3 +90,12 @@ Cowboy Hats at Harbour Town — VFX Reel | media/cowboy-hats.mp4 | | media/cowbo
 # Talking Head — Creator Intro | media/talking-head-2.mp4 | Studio: Pixel2Tech | media/talking-head-2.jpg
 # Talking Head — Explainer | media/talking-head-3.mp4 | Studio: Pixel2Tech | media/talking-head-3.jpg
 # Talking Head — Brand Story | media/talking-head-4.mp4 | Studio: Pixel2Tech | media/talking-head-4.jpg
+
+[iGaming Animation]
+# Анимация для гемблинга: слоты, выигрыши, бонусы. Пришли mp4 или ссылки на YouTube или Vimeo.
+## iGaming
+Pink Joker — Slot Game Ad | media/pink-joker.mp4 | | media/pink-joker.jpg
+GoCrypto — Animated App Ad | media/gocrypto.mp4 | | media/gocrypto.jpg
+## Ad Creatives
+Tvoya Pizza — Mascot Ad | media/tvoya-pizza.mp4 | | media/tvoya-pizza.jpg
+VPNochka — Animated Banner | media/vpnochka.mp4 | | media/vpnochka.jpg
