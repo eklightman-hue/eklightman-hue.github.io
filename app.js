@@ -338,3 +338,6 @@
   window.addEventListener('resize', check);
   check();
 })();
+
+// The watch loop is for the main page only; client pages keep their own intro
+(() => { if (window.FOR) document.querySelectorAll('.hero-loop').forEach((v) => v.remove()); })();
