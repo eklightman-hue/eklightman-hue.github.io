@@ -197,8 +197,11 @@
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
   }
   function closeViewer() { stage.innerHTML = ''; if (dlg.open) dlg.close(); }
-  $('close').addEventListener('click', closeViewer);
-  dlg.addEventListener('click', (e) => { if (e.target === dlg) closeViewer(); });
+  // No close button: a tap anywhere outside the video closes the window, so does Esc and a swipe down
+  dlg.addEventListener('click', (e) => { if (!e.target.closest('.stage, a')) closeViewer(); });
+  let y0 = null;
+  dlg.addEventListener('touchstart', (e) => { y0 = e.touches.length === 1 ? e.touches[0].clientY : null; }, { passive: true });
+  dlg.addEventListener('touchend', (e) => { if (y0 !== null && e.changedTouches[0].clientY - y0 > 80) closeViewer(); y0 = null; });
   dlg.addEventListener('close', () => { stage.innerHTML = ''; });
 
   function reel(link) {

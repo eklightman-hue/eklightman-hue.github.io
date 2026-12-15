@@ -89,9 +89,10 @@ img,video,iframe{display:block}
 .links a:hover{color:var(--pink)}
 .small{color:var(--muted);font-size:13px;margin:0}
 
-.viewer{border:0;padding:0;background:transparent;max-width:min(1200px,94vw);width:100%;color:#eee}
+.viewer{cursor:pointer;border:0;padding:0;background:transparent;max-width:min(1200px,94vw);width:100%;color:#eee}
 .viewer::backdrop{background:rgba(10,10,10,.92)}
 .viewer-box{position:relative}
+.stage,.viewer-cap a{cursor:auto}
 .stage{background:#000;aspect-ratio:16/9;max-height:80vh;margin:0 auto}
 .stage.vert{aspect-ratio:9/16;height:80vh;width:auto}
 .stage.free{aspect-ratio:auto;background:transparent}
