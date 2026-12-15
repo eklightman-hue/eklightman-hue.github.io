@@ -39,16 +39,16 @@ contra: https://contra.com/eugene_k_diimecik
 upwork: https://www.upwork.com/freelancers/~0177b6b767ed53a4f9
 
 [3D Ads]
-# Размер карточки: 5-е поле строки. big = крупная слева, big-r = крупная справа (рядом с ней две обычные), half = половина ряда, mid = половина ряда по центру, quarter = четверть, full = на всю ширину, tall = вертикальное видео.
+# Размер карточки: 5-е поле строки. big = крупная слева, big-r = крупная справа (рядом с ней две обычные), half = половина ряда, mid = половина ряда по центру, wide = две трети ряда по центру, quarter = четверть, full = на всю ширину, tall = вертикальное видео.
 # Строка "## Название" начинает внутри вкладки отдельный блок со своим заголовком.
 # Наушники на Vimeo, если захочешь вернуть плеер Vimeo вместо файла:
 # Product Animation for Headphones | https://vimeo.com/1157761024
 ## Product Films
-Aigner Timepieces — 3D Product Animation | media/aigner-timepieces.mp4 | | media/aigner-timepieces.jpg | full
+Luxury Watch — 3D Product Animation | media/aigner-timepieces.mp4 | | media/aigner-timepieces.jpg | wide
 DanForce Bold-S — 3D Product Animation | media/danforce.mp4 | | media/danforce.jpg | big
 Headphones — 3D Product Animation | media/headphones.mp4 | | media/headphones.jpg
 AI-Powered Makeup Mask — 3D Product Animation | media/mask.mp4 | | media/mask.jpg
-Meridian Filling Line — 3D Mechanical Animation | media/meridian.mp4 | | media/meridian.jpg | full
+Filling Line — 3D Mechanical Animation | media/meridian.mp4 | | media/meridian.jpg | wide
 ## SaaS Videos
 n8n — SaaS Product Video | media/n8n.mp4 | Studio: Really Good Videos | media/n8n.jpg | big
 Dropbox — 3D SaaS Video | media/dropbox.mp4 | | media/dropbox.jpg

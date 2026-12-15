@@ -5,7 +5,7 @@ client: Lucky Fours
 note: Hi *Lucky Fours*, here are my *watch animations*, *jewellery renders* and a gold product film.
 
 [Work]
-Aigner Timepieces — 3D Product Animation | | | | big
+Aigner Timepieces — 3D Product Animation | media/aigner-timepieces.mp4 | | media/aigner-timepieces.jpg | big
 Rolex — 3D Product Animation | media/rolex.mp4 | | media/rolex.jpg
 Pink Halo Bracelet — 3D Jewellery Render | media/pink-bracelet.jpg | |
 Pink Halo Bracelet — Clasp & Engraving Detail | media/pink-bracelet-clasp.jpg | | | half
