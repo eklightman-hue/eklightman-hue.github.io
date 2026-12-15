@@ -37,7 +37,7 @@ mascot: off
 email: noctulawork@gmail.com
 telegram: https://t.me/noctulake
 instagram: https://www.instagram.com/noctulake/
-linkedin:
+linkedin: https://www.linkedin.com/in/eknoctula/
 contra: https://contra.com/eugene_k_diimecik
 upwork: https://www.upwork.com/freelancers/~0177b6b767ed53a4f9
 
