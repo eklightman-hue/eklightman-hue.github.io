@@ -310,7 +310,9 @@
     if (DATA && DATA.tabs.some((t) => t.slug === h)) show(h);
   });
 
-  const get = (f) => fetch(ROOT + f, { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); });
+  const net = (f) => fetch(ROOT + f, { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); });
+  // index.html starts fetching works.txt in <head>, so it arrives together with this script instead of after it
+  const get = (f) => { const e = window.EARLY && window.EARLY[f]; if (!e) return net(f); delete window.EARLY[f]; return e.catch(() => net(f)); };
 
   // A personal page for one client: site/?for=acme reads clients/acme.txt
   // In that file a work can be just its title from works.txt, and a [Tab] with nothing under it brings the whole tab.
