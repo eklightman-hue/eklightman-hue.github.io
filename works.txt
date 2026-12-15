@@ -50,15 +50,18 @@ DanForce Bold-S — 3D Product Animation | media/danforce.mp4 | | media/danforce
 Headphones — 3D Product Animation | media/headphones.mp4 | | media/headphones.jpg
 AI-Powered Makeup Mask — 3D Product Animation | media/mask.mp4 | | media/mask.jpg
 Meridian Filling Line — 3D Mechanical Animation | media/meridian.mp4 | | media/meridian.jpg | full
-## SaaS Videos
-n8n — SaaS Product Video | media/n8n.mp4 | Studio: Really Good Videos | media/n8n.jpg | big
-Dropbox — 3D SaaS Video | media/dropbox.mp4 | | media/dropbox.jpg
-BIASafe AI — SaaS Product Launch Video | media/biasafe.mp4 | | media/biasafe.jpg
 ## Vertical Reels
 Sneakers — 3D Product Animation | media/sneakers.mp4 | | media/sneakers.jpg | quarter
 Piggu — 3D Product Reel | media/piggu.mp4 | | media/piggu.jpg | quarter
 Saffron — Winter 3D Product Reel | media/snow.mp4 | | media/snow.jpg | quarter
 Nivea Aloe & Hydration — 3D Product Reel | media/nivea.mp4 | | media/nivea.jpg | quarter
+
+[SaaS Animation]
+n8n — SaaS Product Video | media/n8n.mp4 | Studio: Really Good Videos | media/n8n.jpg | big
+Dropbox — 3D SaaS Video | media/dropbox.mp4 | | media/dropbox.jpg
+BIASafe AI — SaaS Product Launch Video | media/biasafe.mp4 | | media/biasafe.jpg
+
+[VFX]
 Giant Bag in the City — VFX Reel | media/giant-bag.mp4 | | media/giant-bag.jpg | tall
 Giant Teddy Bear — VFX Reel | media/teddy-bear.mp4 | | media/teddy-bear.jpg | tall
 Balloons Storefront — VFX Reel | media/balloons.mp4 | | media/balloons.jpg | tall

@@ -202,3 +202,5 @@ img,video,iframe{display:block}
 @keyframes glow{to{transform:scale(1.12)}}
 /* With no headline, the tabs start a little below the header */
 .intro[hidden]~.tabs{padding-top:clamp(12px,3vw,32px)}
+/* Four tabs fit a phone screen; if not, the row scrolls sideways */
+@media(max-width:480px){.tab{padding:0 12px;font-size:13px}.tabs-row{max-width:100%}}
