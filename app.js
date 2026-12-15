@@ -30,8 +30,8 @@
         const i = line.indexOf(':');
         if (i > 0) site[line.slice(0, i).trim().toLowerCase()] = line.slice(i + 1).trim();
       } else if (cur) {
-        const [title = '', link = '', desc = '', cover = ''] = line.split('|').map((s) => s.trim());
-        if (title || link) cur.works.push({ title, link: local(safe(link)), desc, cover: local(safe(cover)), group: cur.group || '' });
+        const [title = '', link = '', desc = '', cover = '', size = ''] = line.split('|').map((s) => s.trim());
+        if (title || link) cur.works.push({ title, link: local(safe(link)), desc, cover: local(safe(cover)), size: /^(big|big-r|half|quarter|full|tall)$/i.test(size) ? size.toLowerCase() : '', group: cur.group || '' });
       }
     }
     return { site, tabs };
@@ -101,7 +101,8 @@
 
   function card(w, i) {
     const md = media(w.link);
-    const cls = tall ? 'card' : ['card', i === 0 && !md.vert ? 'feat' : '', md.vert ? 'vert' : ''].join(' ');
+    // size from the 5th field of the line: big, big-r (big on the right), half, quarter, full or tall (a vertical video)
+    const cls = tall ? 'card' : ['card', w.size === 'tall' ? '' : w.size, md.vert || w.size === 'tall' ? 'vert' : ''].filter(Boolean).join(' ');
     let inner = '';
     const cover = w.cover || (md.kind === 'image' ? md.src : md.thumb || '');
     if (md.kind === 'video') inner = `<video src="${esc(md.src)}"${w.cover ? ` poster="${esc(w.cover)}"` : ''} muted loop playsinline preload="metadata" data-auto></video>`;
@@ -164,7 +165,10 @@
     const vids = grid.querySelectorAll('video[data-auto]');
     // an uploaded mp4 that is taller than wide gets a tall card
     vids.forEach((v) => v.addEventListener('loadedmetadata', () => {
-      if (!tall && v.videoHeight > v.videoWidth) { const c = v.closest('.card'); c.classList.remove('feat'); c.classList.add('vert'); }
+      const c = v.closest('.card');
+      if (!tall && v.videoHeight > v.videoWidth) { c.classList.add('vert'); c.style.setProperty('--ar', `${v.videoWidth} / ${v.videoHeight}`); }
+      // a very wide banner in a big card is shown whole, not cropped
+      if (/\bbig/.test(c.className) && v.videoWidth > v.videoHeight * 1.9) c.classList.add('fit');
     }, { once: true }));
     if (vids.length && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       const io = new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause())), { threshold: 0.3 });
@@ -301,7 +305,7 @@
       const works = t.works.map((w) => {
         if (w.link) return w;
         const hit = all.find((x) => low(x.title) === low(w.title)) || all.find((x) => low(x.title).startsWith(low(w.title))) || all.find((x) => low(x.title).includes(low(w.title)));
-        return hit ? { ...hit, group: w.group, desc: w.desc || hit.desc } : null;
+        return hit ? { ...hit, group: w.group, desc: w.desc || hit.desc, size: w.size || hit.size } : null;
       }).filter(Boolean);
       return { ...t, works };
     }).filter((t) => t.works.length);

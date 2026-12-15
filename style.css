@@ -173,3 +173,21 @@ img,video,iframe{display:block}
 .tabs-row::-webkit-scrollbar{display:none;height:0}
 .tab-ind{box-shadow:none}
 .tabs,.tabs-bar{border:0;box-shadow:none}
+
+/* Mosaic: cards of different sizes (5th field of a line in works.txt) */
+.media img,.media video{position:absolute;inset:0}
+.card.fit .media video,.card.fit .media img{object-fit:contain}
+@media(min-width:641px){
+  .grid{grid-template-columns:repeat(12,minmax(0,1fr))}
+  .grid>.card{grid-column:span 4}
+  .grid>.card.half{grid-column:span 6}
+  .grid>.card.quarter{grid-column:span 3}
+  .grid>.card.full{grid-column:1/-1}
+  .grid>.card.big{grid-column:span 8;grid-row:span 2}
+  .grid>.card.big-r{grid-column:5/span 8;grid-row:span 2}
+  .card.big .media,.card.big-r .media{aspect-ratio:auto;flex:1;min-height:0}
+  .card.vert{grid-row:span 2}
+  .card.vert .media{aspect-ratio:var(--ar,9/16);flex:none;min-height:0}
+  .card.quarter.vert{grid-row:auto}
+}
+@media(max-width:640px){.grid{grid-template-columns:minmax(0,1fr)}}
