@@ -70,10 +70,6 @@ GoCrypto — Animated App Ad | media/gocrypto.mp4 | | media/gocrypto.jpg
 Giant Bag in the City — VFX Reel | media/giant-bag.mp4 | | media/giant-bag.jpg
 Giant Teddy Bear — VFX Reel | media/teddy-bear.mp4 | | media/teddy-bear.jpg
 Balloons Storefront — VFX Reel | media/balloons.mp4 | | media/balloons.jpg
-Giant Plush at the Merlion — VFX Reel | media/merlion.mp4 | | media/merlion.jpg
-Serum at the Eiffel Tower — VFX Reel | media/eiffel-serum.mp4 | | media/eiffel-serum.jpg
-Syringe over Hollywood — VFX Reel | media/hollywood.mp4 | | media/hollywood.jpg
-Cowboy Hats at Harbour Town — VFX Reel | media/cowboy-hats.mp4 | | media/cowboy-hats.jpg
 ## Ad Creatives
 Tvoya Pizza — Mascot Ad | media/tvoya-pizza.mp4 | | media/tvoya-pizza.jpg
 VPNochka — Animated Banner | media/vpnochka.mp4 | | media/vpnochka.jpg
@@ -94,3 +90,7 @@ VPNochka — Animated Banner | media/vpnochka.mp4 | | media/vpnochka.jpg
 # Nivea Day Cream — Shower 3D Product Reel | media/nivea-shower.mp4 | | media/nivea-shower.jpg
 # Perfume Bottle — 3D Product Reel | media/orange-perfume.mp4 | | media/orange-perfume.jpg
 # Piura — 3D Product Reel | media/piura.mp4 | | media/piura.jpg
+# Giant Plush at the Merlion — VFX Reel | media/merlion.mp4 | | media/merlion.jpg
+# Serum at the Eiffel Tower — VFX Reel | media/eiffel-serum.mp4 | | media/eiffel-serum.jpg
+# Syringe over Hollywood — VFX Reel | media/hollywood.mp4 | | media/hollywood.jpg
+# Cowboy Hats at Harbour Town — VFX Reel | media/cowboy-hats.mp4 | | media/cowboy-hats.jpg
