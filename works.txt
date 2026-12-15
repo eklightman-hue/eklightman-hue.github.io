@@ -45,10 +45,8 @@ upwork: https://www.upwork.com/freelancers/~0177b6b767ed53a4f9
 ## Product Films
 Aigner Timepieces — 3D Product Animation | media/aigner-timepieces.mp4 | | media/aigner-timepieces.jpg
 Headphones — 3D Product Animation | media/headphones.mp4 | | media/headphones.jpg
-Rolex — 3D Product Animation | media/rolex.mp4 | | media/rolex.jpg
 Adidas — 3D Product Animation | media/adidas.mp4 | | media/adidas.jpg
 DanForce Bold-S — 3D Product Animation | media/danforce.mp4 | | media/danforce.jpg
-Perfume — 3D Product Animation | media/perfume.mp4 | | media/perfume.jpg
 AI-Powered Makeup Mask — 3D Product Animation | media/mask.mp4 | | media/mask.jpg
 Gold Perfume — 3D Product Animation | media/gold-perfume.mp4 | | media/gold-perfume.jpg
 ## Vertical Reels
@@ -56,10 +54,6 @@ Sneakers — 3D Product Animation | media/sneakers.mp4 | | media/sneakers.jpg
 Piggu — 3D Product Reel | media/piggu.mp4 | | media/piggu.jpg
 Saffron — Winter 3D Product Reel | media/snow.mp4 | | media/snow.jpg
 Nivea Aloe & Hydration — 3D Product Reel | media/nivea.mp4 | | media/nivea.jpg
-Nivea Day Cream — 3D Product Reel | media/nivea-day-cream.mp4 | | media/nivea-day-cream.jpg
-Nivea Day Cream — Shower 3D Product Reel | media/nivea-shower.mp4 | | media/nivea-shower.jpg
-Perfume Bottle — 3D Product Reel | media/orange-perfume.mp4 | | media/orange-perfume.jpg
-Piura — 3D Product Reel | media/piura.mp4 | | media/piura.jpg
 ## SaaS Videos
 n8n — SaaS Product Video | media/n8n.mp4 | Studio: Really Good Videos | media/n8n.jpg
 Dropbox — 3D SaaS Video | media/dropbox.mp4 | | media/dropbox.jpg
@@ -92,3 +86,11 @@ VPNochka — Animated Banner | media/vpnochka.mp4 | | media/vpnochka.jpg
 # Talking Head — Creator Intro | media/talking-head-2.mp4 | Studio: Pixel2Tech | media/talking-head-2.jpg
 # Talking Head — Explainer | media/talking-head-3.mp4 | Studio: Pixel2Tech | media/talking-head-3.jpg
 # Talking Head — Brand Story | media/talking-head-4.mp4 | Studio: Pixel2Tech | media/talking-head-4.jpg
+
+# Скрытые работы. Чтобы вернуть, убери # и поставь строку в нужную вкладку.
+# Rolex — 3D Product Animation | media/rolex.mp4 | | media/rolex.jpg
+# Perfume — 3D Product Animation | media/perfume.mp4 | | media/perfume.jpg
+# Nivea Day Cream — 3D Product Reel | media/nivea-day-cream.mp4 | | media/nivea-day-cream.jpg
+# Nivea Day Cream — Shower 3D Product Reel | media/nivea-shower.mp4 | | media/nivea-shower.jpg
+# Perfume Bottle — 3D Product Reel | media/orange-perfume.mp4 | | media/orange-perfume.jpg
+# Piura — 3D Product Reel | media/piura.mp4 | | media/piura.jpg
