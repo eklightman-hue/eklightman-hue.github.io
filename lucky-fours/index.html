@@ -3,26 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Portfolio</title>
+<title>Eugene K. — Work for Lucky Fours</title>
+<meta name="robots" content="noindex, nofollow">
 <meta name="claude:search" content="A minimal, white portfolio website for a motion designer with pink accents, a showreel at the top and tabs for 3D animation and video editing. Each tab shows a grid of works, with the first one large; clicking a work opens the video or image in a viewer. Works are listed in one plain text file, so new ones are added by pasting a link.">
 <meta name="description" content="Motion design portfolio: 3D product animation and video editing.">
 <link rel="preload" href="../fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../media/manifest.json?v=20261215x" as="fetch" crossorigin>
+<link rel="preload" href="../media/manifest.json?v=20261215y" as="fetch" crossorigin>
 <script>window.EARLY={};for(const f of ['works.txt','clients/lucky-fours.txt'])window.EARLY[f]=fetch('../'+f,{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.text()});{const l=document.createElement('link');l.rel='preload';l.as='image';l.href='../media/web/aigner-timepieces.webp';l.fetchPriority='high';document.head.appendChild(l)}</script>
-<link rel="stylesheet" href="../style.css?v=20261215x">
+<link rel="stylesheet" href="../style.css?v=20261215y">
 </head>
 <body>
 <header class="top">
   <div class="wrap top-row">
-    <a class="logo" id="logo" href="#">Portfolio</a>
+    <a class="logo" id="logo" href="#">Eugene K.</a>
     <a class="hire" id="hire" href="#contact">Contact</a>
   </div>
 </header>
 
 <main>
   <section class="intro wrap">
-    <h1 id="name">Portfolio</h1>
+    <h1 id="name" hidden></h1>
     <p class="role" id="role"></p>
     <p class="about" id="about"></p>
   </section>
@@ -59,6 +60,6 @@
 </dialog>
 
 <script>window.FOR = "lucky-fours"; window.ROOT = "../";</script>
-<script src="../app.js?v=20261215x"></script>
+<script src="../app.js?v=20261215y"></script>
 </body>
 </html>

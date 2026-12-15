@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /clients/
+Disallow: /tools/
+
+Sitemap: https://noctulake.com/sitemap.xml

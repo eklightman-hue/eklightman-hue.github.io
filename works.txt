@@ -22,6 +22,10 @@
 
 [site]
 name: Eugene K.
+# title: заголовок сайта во вкладке браузера и в Google. description: описание под ним в поиске (до ~155 знаков).
+# После правки этих строк или списка работ запусти: python3 tools/seo.py
+title: Eugene K. — 3D Product Animation, SaaS Animation & Motion Design
+description: Freelance motion designer Eugene K.: 3D product animation, SaaS explainer animation, VFX, iGaming motion design and video editing for brands.
 # Шоурил наверху сайта: вставь ссылку на YouTube, Vimeo или media/showreel.mp4. Пусто — блока нет.
 showreel:
 # role: большой заголовок над шоурилом. Пусто — заголовка нет. Слова между *звёздочками* будут розовыми,

@@ -118,7 +118,7 @@
     const cover = w.cover || (md.kind === 'image' ? md.src : md.thumb || '');
     // a video loads nothing until its card comes near the screen (see show)
     if (md.kind === 'video') inner = `<video data-src="${esc(light(md.src))}"${w.cover ? ` data-poster="${esc(light(w.cover))}"` : ''} muted loop playsinline preload="none" data-auto></video>`;
-    else if (cover) inner = `<img src="${esc(light(cover))}" alt="" loading="lazy" decoding="async" data-fallback>`;
+    else if (cover) inner = `<img src="${esc(light(cover))}" alt="${esc(w.title || '')}" loading="lazy" decoding="async" data-fallback>`;
     else inner = art(w.title || 'Work');
     const play = ['youtube', 'vimeo', 'video'].includes(md.kind) ? '' : '';
     const tag = md.kind === 'link' ? '<span class="tag">↗</span>' : '';
@@ -264,7 +264,7 @@
     DATA = data;
     const s = data.site;
     const name = s.name || 'Portfolio';
-    document.title = s.role ? `${name} — ${s.role.replace(/\*/g, '')}` : name;
+    document.title = s.title || (s.role ? `${name} — ${s.role.replace(/\*/g, '')}` : name);
     // The big heading says what you do; your name stays in the top-left corner
     // Words between *stars* in the heading are shown in pink
     // An empty role line means no big heading at all
@@ -370,7 +370,9 @@ function offer(s) {
   if (box.hidden) return;
   const [lead, ...words] = parts;
   const e = (t) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  box.innerHTML = `<p class="offer-line"><span class="sr">${e(lead + ' ' + words.join(', '))}</span><span aria-hidden="true"><span class="offer-lead">${e(lead)}</span> <span class="roll"><span class="flip">${e(words[0])}</span><canvas class="px"></canvas></span></span></p>`;
+  // with no big heading above, this line is the page's h1
+  const tag = document.getElementById('name') && !document.getElementById('name').hidden ? 'p' : 'h1';
+  box.innerHTML = `<${tag} class="offer-line"><span class="sr">${e(lead + ' ' + words.join(', '))}</span><span aria-hidden="true"><span class="offer-lead">${e(lead)}</span> <span class="roll"><span class="flip">${e(words[0])}</span><canvas class="px"></canvas></span></span></${tag}>`;
   const roll = box.querySelector('.roll'), flip = box.querySelector('.flip'), cv = box.querySelector('.px');
   const ctx = cv.getContext ? cv.getContext('2d') : null;
   const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;

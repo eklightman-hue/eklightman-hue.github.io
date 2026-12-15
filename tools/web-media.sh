@@ -23,3 +23,4 @@ export -f one cover
 ls media/*.mp4 | xargs -P 4 -I{} bash -c 'one "{}"'
 ls media/*.jpg media/*.png media/*.jpeg 2>/dev/null | xargs -P 4 -I{} bash -c 'cover "{}"'
 python3 tools/manifest.py
+python3 tools/seo.py
