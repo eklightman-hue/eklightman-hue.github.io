@@ -329,3 +329,13 @@
     })
     .catch(() => { grid.innerHTML = '<p class="empty">Could not load works.txt.</p>'; });
 }
+
+// Tab bar has no background at rest; it gets a soft backdrop only once it sticks to the top while scrolling
+(() => {
+  const bar = document.querySelector('.tabs');
+  if (!bar) return;
+  const check = () => bar.classList.toggle('stuck', bar.getBoundingClientRect().top <= 0.5 && window.scrollY > 0);
+  window.addEventListener('scroll', check, { passive: true });
+  window.addEventListener('resize', check);
+  check();
+})();

@@ -191,3 +191,7 @@ img,video,iframe{display:block}
   .card.quarter.vert{grid-row:auto}
 }
 @media(max-width:640px){.grid{grid-template-columns:minmax(0,1fr)}}
+/* No white band behind the tabs at rest: the pink background shows through.
+   Once the bar sticks to the top while scrolling, it gets a soft frosted backdrop so the tabs stay readable. */
+.tabs{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;transition:background .25s}
+.tabs.stuck{background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
