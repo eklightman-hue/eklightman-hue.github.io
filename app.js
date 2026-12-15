@@ -257,6 +257,7 @@
     $('role').hidden = true;
     $('about').innerHTML = esc(s.about || '').replace(/\*([^*]+)\*/g, '<em>$1</em>');
     $('about').hidden = !s.about;
+    offer(s);
     if (/^(on|yes|true|1)$/i.test(s.mascot || '') && !document.querySelector('.edge')) addMascot();
     reel(local(s.showreel || ""));
     $('copy').textContent = `© ${new Date().getFullYear()} ${name}`;
@@ -338,3 +339,36 @@
   window.addEventListener('resize', check);
   check();
 })();
+
+// "offer:" in works.txt: a line above the tabs whose last word rolls through what you offer, like a counter
+function offer(s) {
+  const box = document.getElementById('offer');
+  if (!box) return;
+  const parts = (s.client ? '' : s.offer || '').split('|').map((x) => x.trim()).filter(Boolean);
+  box.hidden = parts.length < 2;
+  if (box.hidden) return;
+  const [lead, ...words] = parts;
+  const e = (t) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  box.innerHTML = `<p class="offer-line"><span class="sr">${e(lead + ' ' + words.join(', '))}</span><span aria-hidden="true"><span class="offer-lead">${e(lead)}</span> <span class="roll"><span class="roll-track">${[...words, words[0]].map((w) => `<span>${e(w)}</span>`).join('')}</span></span></span></p>`;
+  const roll = box.querySelector('.roll'), track = box.querySelector('.roll-track'), items = [...track.children];
+  let i = 0;
+  const fit = () => { roll.style.width = items[i].getBoundingClientRect().width + 'px'; };
+  fit();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  window.addEventListener('resize', fit);
+  clearInterval(offer.timer);
+  if (words.length < 2) return;
+  offer.timer = setInterval(() => {
+    if (document.hidden) return;
+    i += 1;
+    track.style.transform = `translateY(${-i * 1.2}em)`;
+    fit();
+    if (i === words.length) setTimeout(() => {
+      track.style.transition = roll.style.transition = 'none';
+      i = 0; track.style.transform = 'translateY(0)'; fit();
+      void track.offsetWidth;
+      track.style.transition = roll.style.transition = '';
+    }, 700);
+  }, 2200);
+}
+

@@ -204,3 +204,14 @@ img,video,iframe{display:block}
 .intro[hidden]~.tabs{padding-top:clamp(12px,3vw,32px)}
 /* Four tabs fit a phone screen; if not, the row scrolls sideways */
 @media(max-width:480px){.tab{padding:0 12px;font-size:13px}.tabs-row{max-width:100%}}
+/* Line above the tabs: what I offer, the pink word rolls up like a counter */
+.offer{text-align:center;padding-top:clamp(28px,6vw,72px);padding-bottom:clamp(4px,1vw,12px)}
+.offer-line{margin:0;font:600 clamp(22px,3.4vw,38px)/1.2 var(--display);letter-spacing:-.015em}
+.offer-lead{vertical-align:top}
+.roll{display:inline-block;vertical-align:top;height:1.2em;overflow:hidden;color:var(--pink);text-align:left;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.roll-track{display:flex;flex-direction:column;align-items:flex-start;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.roll-track>span{display:block;height:1.2em;white-space:nowrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.offer:not([hidden])~.tabs{padding-top:clamp(8px,2vw,20px)}
+@media(max-width:560px){.offer-lead{display:block}}
+@media(prefers-reduced-motion:reduce){.roll,.roll-track{transition:none}}
