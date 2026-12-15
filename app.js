@@ -166,7 +166,7 @@
     // an uploaded mp4 that is taller than wide gets a tall card
     vids.forEach((v) => v.addEventListener('loadedmetadata', () => {
       const c = v.closest('.card');
-      if (!tall && v.videoHeight > v.videoWidth) { c.classList.add('vert'); c.style.setProperty('--ar', `${v.videoWidth} / ${v.videoHeight}`); }
+      if (!tall && (v.videoHeight > v.videoWidth || c.classList.contains('vert'))) { c.classList.add('vert'); c.style.setProperty('--ar', `${v.videoWidth} / ${v.videoHeight}`); }
       // a very wide banner in a big card is shown whole, not cropped
       if (/\bbig/.test(c.className) && v.videoWidth > v.videoHeight * 1.9) c.classList.add('fit');
     }, { once: true }));

@@ -66,12 +66,16 @@ Balloons Storefront — VFX Reel | media/balloons.mp4 | | media/balloons.jpg | t
 [Motion Design]
 # Гемблинг и рекламные ролики: слоты, бонусы, CGI и VFX реклама.
 ## iGaming
-Pink Joker — Slot Game Ad | media/pink-joker.mp4 | | media/pink-joker.jpg | tall
 GoCrypto — Animated App Ad | media/gocrypto.mp4 | | media/gocrypto.jpg | big
+Scratch Cards — Game Ad | media/scratch-cards.mp4 | | media/scratch-cards.jpg | tall
+Pink Joker — Slot Game Ad | media/pink-joker.mp4 | | media/pink-joker.jpg | quarter
 Tower Rush — UGC Game Ad | media/tower-rush.mp4 | | media/tower-rush.jpg | quarter
 Chicken Road 2 — UGC Game Ad | media/chicken-road-2.mp4 | | media/chicken-road-2.jpg | quarter
-Chicken Road — Animated Story Ad | media/chicken-road-story.mp4 | | media/chicken-road-story.jpg | quarter
 Book of Ra — Slot Bonus Ad | media/book-of-ra.mp4 | | media/book-of-ra.jpg | quarter
+Shining Crown — Slot Game Ad | media/shining-crown.mp4 | | media/shining-crown.jpg | quarter
+Chicken Road — Animated Story Ad | media/chicken-road-story.mp4 | | media/chicken-road-story.jpg | quarter
+Plinko — Streamer Ad | media/plinko.mp4 | | media/plinko.jpg | quarter
+Chicken Road 2 — UGC Game Ad (UK) | media/chicken-road-2-uk.mp4 | | media/chicken-road-2-uk.jpg | quarter
 ## Ad Creatives
 VPNochka — Animated Banner | media/vpnochka.mp4 | | media/vpnochka.jpg | big
 Tvoya Pizza — Mascot Ad | media/tvoya-pizza.mp4 | | media/tvoya-pizza.jpg | tall
