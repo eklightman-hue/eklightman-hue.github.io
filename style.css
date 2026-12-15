@@ -200,3 +200,5 @@ img,video,iframe{display:block}
 @media(max-width:640px){.tabs-row{flex:0 1 auto}}
 .intro::before{left:calc(50% - clamp(130px,20vw,260px))}
 @keyframes glow{to{transform:scale(1.12)}}
+/* With no headline, the tabs start a little below the header */
+.intro[hidden]~.tabs{padding-top:clamp(12px,3vw,32px)}

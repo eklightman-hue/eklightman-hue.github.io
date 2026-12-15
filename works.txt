@@ -28,7 +28,8 @@ showreel:
 # например:  role: *3D product animation* and *video editing*
 role:
 # about: короткий текст наверху. Пусто — текста нет. Слова между *звёздочками* будут розовыми.
-about: I'm Eugene, a *3D motion designer* and *video editor*.
+about:
+# Прежний текст (убран 15 декабря, можно вернуть): about: I'm Eugene, a *3D motion designer* and *video editor*.
 # mascot: on — милый маскот выглядывает сбоку, из-за правого края сайта. off — без маскота.
 mascot: off
 email: noctulawork@gmail.com
