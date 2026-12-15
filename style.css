@@ -191,34 +191,3 @@ img,video,iframe{display:block}
   .card.quarter.vert{grid-row:auto}
 }
 @media(max-width:640px){.grid{grid-template-columns:minmax(0,1fr)}}
-/* tabs centered on the page */
-.tabs-bar{justify-content:center}
-@media(max-width:640px){.tabs-bar{justify-content:center}.tabs-row{flex:0 1 auto}}
-/* Tab bar: no full-width strip behind the tabs. Only the centered pill has its own frosted background,
-   so the pink glow above fades evenly and nothing is cut off on one side. */
-.tabs{background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
-.tabs-row{background:color-mix(in srgb,var(--tile) 88%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 8px 24px -12px rgba(0,0,0,.18)}
-.intro::before{top:-12%}
-/* Tabs, light version: two plain text tabs, centered. Active is black with a thin pink underline, inactive is grey.
-   No box, no shadow, no blur. The bar scrolls with the page. */
-.tabs{position:static;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
-.tabs-bar{justify-content:center;padding-block:8px 4px}
-.tabs-row{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;padding:0;gap:36px;border-radius:0}
-.tab{padding:0 2px;min-height:44px;border-radius:0;font:600 16px/1 var(--display);color:var(--muted);background:none}
-.tab:hover{color:var(--ink)}
-.tab[aria-selected=true]{color:var(--ink)}
-.tab-ind{top:auto;bottom:4px;height:2px;border-radius:2px;background:var(--pink);box-shadow:none}
-/* Pink glow stays inside the page: it no longer starts past the left edge */
-.intro::before{left:0}
-@media(max-width:640px){.tabs-row{gap:28px}.tab{font-size:15px}}
-/* Tabs, option 1: large type tabs under the headline, left-aligned with it.
-   "3D Animation / Motion Design": active in black, the other light grey, no underline, no box. */
-.tabs-bar{justify-content:flex-start;padding-block:0 8px}
-.tabs-row{flex:0 1 auto;flex-wrap:wrap;overflow:visible;gap:0;padding:0;background:none;box-shadow:none}
-.tab-ind{display:none}
-.tab{min-height:0;padding:4px 0;font:600 clamp(24px,3.6vw,40px)/1.15 var(--display);letter-spacing:-.015em;color:light-dark(#c9c9c9,#4a4a4a);background:none;transition:color .2s}
-.tab:hover{color:var(--muted)}
-.tab[aria-selected=true]{color:var(--ink)}
-.tab+.tab::before{content:'/';display:inline-block;margin:0 .35em;color:light-dark(#c9c9c9,#4a4a4a);font-weight:400}
-.tab:focus-visible{outline-offset:4px}
-@media(max-width:640px){.tabs-row{flex:1 1 100%}.tab{font-size:clamp(22px,6.4vw,28px)}}
