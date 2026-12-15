@@ -39,6 +39,10 @@ contra: https://contra.com/eugene_k_diimecik
 upwork: https://www.upwork.com/freelancers/~0177b6b767ed53a4f9
 
 [3D Product Animation]
+# Строка "## Название" начинает внутри вкладки отдельный блок со своим заголовком.
+# Наушники на Vimeo, если захочешь вернуть плеер Vimeo вместо файла:
+# Product Animation for Headphones | https://vimeo.com/1157761024
+## Product Films
 Aigner Timepieces — 3D Product Animation | media/aigner-timepieces.mp4 | | media/aigner-timepieces.jpg
 Headphones — 3D Product Animation | media/headphones.mp4 | | media/headphones.jpg
 Rolex — 3D Product Animation | media/rolex.mp4 | | media/rolex.jpg
@@ -47,23 +51,7 @@ DanForce Bold-S — 3D Product Animation | media/danforce.mp4 | | media/danforce
 Perfume — 3D Product Animation | media/perfume.mp4 | | media/perfume.jpg
 AI-Powered Makeup Mask — 3D Product Animation | media/mask.mp4 | | media/mask.jpg
 Gold Perfume — 3D Product Animation | media/gold-perfume.mp4 | | media/gold-perfume.jpg
-# Наушники на Vimeo, если захочешь вернуть плеер Vimeo вместо файла:
-# Product Animation for Headphones | https://vimeo.com/1157761024
-
-[2D Motion Design]
-# 2D моушен дизайн: пришли файлы mp4 или вставь ссылки на YouTube или Vimeo.
-n8n — SaaS Product Video | media/n8n.mp4 | Studio: Really Good Videos | media/n8n.jpg
-Dropbox — 3D SaaS Video | media/dropbox.mp4 | | media/dropbox.jpg
-BIASafe AI — SaaS Product Launch Video | media/biasafe.mp4 | | media/biasafe.jpg
-
-[Technical Explainers]
-# Технические эксплейнеры: пришли файлы mp4 или вставь ссылки на YouTube или Vimeo.
-Meridian Filling Line — 3D Mechanical Animation | media/meridian.mp4 | | media/meridian.jpg
-
-[Short-Form Ads]
-# Вертикальные рилсы 9:16. Сюда подходят media/файл.mp4, YouTube Shorts и ссылки на Instagram или TikTok.
-# Строка "## Название" начинает внутри вкладки отдельный блок со своим заголовком.
-## 3D Product
+## Vertical Reels
 Sneakers — 3D Product Animation | media/sneakers.mp4 | | media/sneakers.jpg
 Piggu — 3D Product Reel | media/piggu.mp4 | | media/piggu.jpg
 Saffron — Winter 3D Product Reel | media/snow.mp4 | | media/snow.jpg
@@ -72,8 +60,24 @@ Nivea Day Cream — 3D Product Reel | media/nivea-day-cream.mp4 | | media/nivea-
 Nivea Day Cream — Shower 3D Product Reel | media/nivea-shower.mp4 | | media/nivea-shower.jpg
 Perfume Bottle — 3D Product Reel | media/orange-perfume.mp4 | | media/orange-perfume.jpg
 Piura — 3D Product Reel | media/piura.mp4 | | media/piura.jpg
+## Technical Animation
+Meridian Filling Line — 3D Mechanical Animation | media/meridian.mp4 | | media/meridian.jpg
 
-## VFX
+[2D Motion Design]
+# 2D моушен дизайн: пришли файлы mp4 или вставь ссылки на YouTube или Vimeo.
+## SaaS Videos
+n8n — SaaS Product Video | media/n8n.mp4 | Studio: Really Good Videos | media/n8n.jpg
+Dropbox — 3D SaaS Video | media/dropbox.mp4 | | media/dropbox.jpg
+BIASafe AI — SaaS Product Launch Video | media/biasafe.mp4 | | media/biasafe.jpg
+## Banners
+VPNochka — Animated Banner | media/vpnochka.mp4 | | media/vpnochka.jpg
+
+[iGaming & Ads]
+# Гемблинг и рекламные ролики: слоты, бонусы, CGI и VFX реклама.
+## iGaming
+Pink Joker — Slot Game Ad | media/pink-joker.mp4 | | media/pink-joker.jpg
+GoCrypto — Animated App Ad | media/gocrypto.mp4 | | media/gocrypto.jpg
+## CGI & VFX Ads
 Giant Bag in the City — VFX Reel | media/giant-bag.mp4 | | media/giant-bag.jpg
 Giant Teddy Bear — VFX Reel | media/teddy-bear.mp4 | | media/teddy-bear.jpg
 Balloons Storefront — VFX Reel | media/balloons.mp4 | | media/balloons.jpg
@@ -81,6 +85,8 @@ Giant Plush at the Merlion — VFX Reel | media/merlion.mp4 | | media/merlion.jp
 Serum at the Eiffel Tower — VFX Reel | media/eiffel-serum.mp4 | | media/eiffel-serum.jpg
 Syringe over Hollywood — VFX Reel | media/hollywood.mp4 | | media/hollywood.jpg
 Cowboy Hats at Harbour Town — VFX Reel | media/cowboy-hats.mp4 | | media/cowboy-hats.jpg
+## Mascot Ads
+Tvoya Pizza — Mascot Ad | media/tvoya-pizza.mp4 | | media/tvoya-pizza.jpg
 
 # Вкладка Video Editing скрыта. Чтобы вернуть, убери # в начале строк ниже.
 # [Video Editing]
@@ -90,12 +96,3 @@ Cowboy Hats at Harbour Town — VFX Reel | media/cowboy-hats.mp4 | | media/cowbo
 # Talking Head — Creator Intro | media/talking-head-2.mp4 | Studio: Pixel2Tech | media/talking-head-2.jpg
 # Talking Head — Explainer | media/talking-head-3.mp4 | Studio: Pixel2Tech | media/talking-head-3.jpg
 # Talking Head — Brand Story | media/talking-head-4.mp4 | Studio: Pixel2Tech | media/talking-head-4.jpg
-
-[iGaming Animation]
-# Анимация для гемблинга: слоты, выигрыши, бонусы. Пришли mp4 или ссылки на YouTube или Vimeo.
-## iGaming
-Pink Joker — Slot Game Ad | media/pink-joker.mp4 | | media/pink-joker.jpg
-GoCrypto — Animated App Ad | media/gocrypto.mp4 | | media/gocrypto.jpg
-## Ad Creatives
-Tvoya Pizza — Mascot Ad | media/tvoya-pizza.mp4 | | media/tvoya-pizza.jpg
-VPNochka — Animated Banner | media/vpnochka.mp4 | | media/vpnochka.jpg
