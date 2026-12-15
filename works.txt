@@ -46,10 +46,9 @@ upwork: https://www.upwork.com/freelancers/~0177b6b767ed53a4f9
 ## Product Films
 Aigner Timepieces — 3D Product Animation | media/aigner-timepieces.mp4 | | media/aigner-timepieces.jpg | big
 Headphones — 3D Product Animation | media/headphones.mp4 | | media/headphones.jpg
-Adidas — 3D Product Animation | media/adidas.mp4 | | media/adidas.jpg
 Gold Perfume — 3D Product Animation | media/gold-perfume.mp4 | | media/gold-perfume.jpg
-DanForce Bold-S — 3D Product Animation | media/danforce.mp4 | | media/danforce.jpg | big-r
-AI-Powered Makeup Mask — 3D Product Animation | media/mask.mp4 | | media/mask.jpg
+DanForce Bold-S — 3D Product Animation | media/danforce.mp4 | | media/danforce.jpg | half
+AI-Powered Makeup Mask — 3D Product Animation | media/mask.mp4 | | media/mask.jpg | half
 ## SaaS Videos
 n8n — SaaS Product Video | media/n8n.mp4 | Studio: Really Good Videos | media/n8n.jpg | big
 Dropbox — 3D SaaS Video | media/dropbox.mp4 | | media/dropbox.jpg
@@ -84,6 +83,7 @@ Tvoya Pizza — Mascot Ad | media/tvoya-pizza.mp4 | | media/tvoya-pizza.jpg | ta
 # Talking Head — Brand Story | media/talking-head-4.mp4 | Studio: Pixel2Tech | media/talking-head-4.jpg
 
 # Скрытые работы. Чтобы вернуть, убери # и поставь строку в нужную вкладку.
+# Adidas — 3D Product Animation | media/adidas.mp4 | | media/adidas.jpg
 # Rolex — 3D Product Animation | media/rolex.mp4 | | media/rolex.jpg
 # Perfume — 3D Product Animation | media/perfume.mp4 | | media/perfume.jpg
 # Nivea Day Cream — 3D Product Reel | media/nivea-day-cream.mp4 | | media/nivea-day-cream.jpg
