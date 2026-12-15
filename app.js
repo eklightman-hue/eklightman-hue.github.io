@@ -340,7 +340,7 @@
   check();
 })();
 
-// "offer:" in works.txt: a line above the tabs whose last word flips over in place, like a departure board
+// "offer:" in works.txt: a line above the tabs whose last word changes through a pixel transition
 function offer(s) {
   const box = document.getElementById('offer');
   if (!box) return;
@@ -349,23 +349,75 @@ function offer(s) {
   if (box.hidden) return;
   const [lead, ...words] = parts;
   const e = (t) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  box.innerHTML = `<p class="offer-line"><span class="sr">${e(lead + ' ' + words.join(', '))}</span><span aria-hidden="true"><span class="offer-lead">${e(lead)}</span> <span class="roll"><span class="flip">${e(words[0])}</span></span></span></p>`;
-  const flip = box.querySelector('.flip');
+  box.innerHTML = `<p class="offer-line"><span class="sr">${e(lead + ' ' + words.join(', '))}</span><span aria-hidden="true"><span class="offer-lead">${e(lead)}</span> <span class="roll"><span class="flip">${e(words[0])}</span><canvas class="px"></canvas></span></span></p>`;
+  const roll = box.querySelector('.roll'), flip = box.querySelector('.flip'), cv = box.querySelector('.px');
+  const ctx = cv.getContext ? cv.getContext('2d') : null;
   const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const off = document.createElement('canvas'), tiny = document.createElement('canvas');
+  const octx = ctx && off.getContext('2d'), tctx = ctx && tiny.getContext('2d');
+
+  // the word is big, but the longest one always fits on one line
+  const fitSize = () => {
+    if (!octx) return;
+    roll.style.fontSize = '';
+    const cs = getComputedStyle(flip), b = parseFloat(getComputedStyle(roll).fontSize);
+    octx.font = `${cs.fontWeight} ${b}px ${cs.fontFamily}`;
+    if ('letterSpacing' in octx) octx.letterSpacing = cs.letterSpacing;
+    const widest = Math.max(...words.map((w) => octx.measureText(w).width));
+    const room = roll.clientWidth * 0.96;
+    if (widest > room && room > 0) roll.style.fontSize = (b * room / widest) + 'px';
+  };
+  fitSize();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitSize);
+  window.addEventListener('resize', fitSize);
+
+  // draws the word on the canvas in blocks of the given size (1 = sharp)
+  const frame = (word, block) => {
+    const r = cv.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
+    const W = Math.max(1, Math.round(r.width * dpr)), H = Math.max(1, Math.round(r.height * dpr));
+    if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+    off.width = W; off.height = H;
+    const cs = getComputedStyle(flip), fr = flip.getBoundingClientRect();
+    octx.font = `${cs.fontWeight} ${parseFloat(cs.fontSize) * dpr}px ${cs.fontFamily}`;
+    if ('letterSpacing' in octx) octx.letterSpacing = (parseFloat(cs.letterSpacing) || 0) * dpr + 'px';
+    octx.fillStyle = cs.color; octx.textAlign = 'center'; octx.textBaseline = 'alphabetic';
+    const m = octx.measureText(word);
+    const asc = m.fontBoundingBoxAscent || parseFloat(cs.fontSize) * dpr * 0.8;
+    const desc = m.fontBoundingBoxDescent || parseFloat(cs.fontSize) * dpr * 0.2;
+    const y = (fr.top - r.top) * dpr + (fr.height * dpr - (asc + desc)) / 2 + asc;
+    octx.fillText(word, W / 2, y);
+    ctx.clearRect(0, 0, W, H);
+    if (block <= 1) { ctx.drawImage(off, 0, 0); return; }
+    const bw = Math.max(1, Math.round(W / (block * dpr))), bh = Math.max(1, Math.round(H / (block * dpr)));
+    tiny.width = bw; tiny.height = bh;
+    tctx.imageSmoothingEnabled = true;
+    tctx.drawImage(off, 0, 0, bw, bh);
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(tiny, 0, 0, bw, bh, 0, 0, W, H);
+  };
+
+  const steps = [3, 6, 10, 15, 22];
+  const swap = (next) => {
+    if (still || !ctx) { flip.textContent = next; return; }
+    const cur = flip.textContent;
+    const seq = [...steps.map((b) => [cur, b]), ...steps.slice().reverse().map((b) => [next, b])];
+    let k = 0;
+    const tick = () => {
+      const [w, b] = seq[k++];
+      try { frame(w, b); } catch (err) { flip.textContent = next; flip.style.opacity = ''; cv.style.opacity = '0'; return; }
+      if (k === 1) { cv.style.opacity = '1'; flip.style.opacity = '0'; }
+      if (k < seq.length) setTimeout(tick, 50);
+      else { flip.textContent = next; flip.style.opacity = ''; cv.style.opacity = '0'; }
+    };
+    tick();
+  };
+
   let i = 0;
   clearInterval(offer.timer);
   if (words.length < 2) return;
   offer.timer = setInterval(() => {
     if (document.hidden) return;
     i = (i + 1) % words.length;
-    if (still) { flip.textContent = words[i]; return; }
-    flip.classList.add('out');
-    setTimeout(() => {
-      flip.textContent = words[i];
-      flip.classList.remove('out');
-      flip.classList.add('in');
-      void flip.offsetWidth;
-      flip.classList.remove('in');
-    }, 260);
+    swap(words[i]);
   }, 2200);
 }
