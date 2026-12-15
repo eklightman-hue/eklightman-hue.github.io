@@ -38,7 +38,7 @@ linkedin:
 contra: https://contra.com/eugene_k_diimecik
 upwork: https://www.upwork.com/freelancers/~0177b6b767ed53a4f9
 
-[3D Product Animation]
+[3D Ads]
 # Размер карточки: 5-е поле строки. big = крупная слева, big-r = крупная справа (рядом с ней две обычные), half = половина ряда, quarter = четверть, full = на всю ширину, tall = вертикальное видео.
 # Строка "## Название" начинает внутри вкладки отдельный блок со своим заголовком.
 # Наушники на Vimeo, если захочешь вернуть плеер Vimeo вместо файла:
@@ -55,6 +55,9 @@ Sneakers — 3D Product Animation | media/sneakers.mp4 | | media/sneakers.jpg | 
 Piggu — 3D Product Reel | media/piggu.mp4 | | media/piggu.jpg | quarter
 Saffron — Winter 3D Product Reel | media/snow.mp4 | | media/snow.jpg | quarter
 Nivea Aloe & Hydration — 3D Product Reel | media/nivea.mp4 | | media/nivea.jpg | quarter
+Giant Bag in the City — VFX Reel | media/giant-bag.mp4 | | media/giant-bag.jpg | tall
+Giant Teddy Bear — VFX Reel | media/teddy-bear.mp4 | | media/teddy-bear.jpg | tall
+Balloons Storefront — VFX Reel | media/balloons.mp4 | | media/balloons.jpg | tall
 ## SaaS Videos
 n8n — SaaS Product Video | media/n8n.mp4 | Studio: Really Good Videos | media/n8n.jpg | big
 Dropbox — 3D SaaS Video | media/dropbox.mp4 | | media/dropbox.jpg
@@ -67,10 +70,6 @@ Meridian Filling Line — 3D Mechanical Animation | media/meridian.mp4 | | media
 ## iGaming
 Pink Joker — Slot Game Ad | media/pink-joker.mp4 | | media/pink-joker.jpg | tall
 GoCrypto — Animated App Ad | media/gocrypto.mp4 | | media/gocrypto.jpg | big
-## CGI & VFX Ads
-Giant Bag in the City — VFX Reel | media/giant-bag.mp4 | | media/giant-bag.jpg | tall
-Giant Teddy Bear — VFX Reel | media/teddy-bear.mp4 | | media/teddy-bear.jpg | tall
-Balloons Storefront — VFX Reel | media/balloons.mp4 | | media/balloons.jpg | tall
 ## Ad Creatives
 VPNochka — Animated Banner | media/vpnochka.mp4 | | media/vpnochka.jpg | big
 Tvoya Pizza — Mascot Ad | media/tvoya-pizza.mp4 | | media/tvoya-pizza.jpg | tall
