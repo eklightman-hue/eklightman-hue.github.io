@@ -352,7 +352,8 @@ function offer(s) {
   box.innerHTML = `<p class="offer-line"><span class="sr">${e(lead + ' ' + words.join(', '))}</span><span aria-hidden="true"><span class="offer-lead">${e(lead)}</span> <span class="roll"><span class="roll-track">${[...words, words[0]].map((w) => `<span>${e(w)}</span>`).join('')}</span></span></span></p>`;
   const roll = box.querySelector('.roll'), track = box.querySelector('.roll-track'), items = [...track.children];
   let i = 0;
-  const fit = () => { roll.style.width = items[i].getBoundingClientRect().width + 'px'; };
+  // the slot has a fixed size, so only the word inside it moves
+  const fit = () => {};
   fit();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
   window.addEventListener('resize', fit);

@@ -217,3 +217,7 @@ img,video,iframe{display:block}
 @media(prefers-reduced-motion:reduce){.roll,.roll-track{transition:none}}
 /* Name on the first line, the rolling word centered on its own line below */
 .offer-lead{display:block}
+/* The rolling word sits in a fixed full-width slot: only the word moves, nothing around it */
+.roll{display:block;width:100%;font-size:min(1em,5.4vw);transition:none}
+.roll-track{align-items:stretch}
+.roll-track>span{text-align:center}
