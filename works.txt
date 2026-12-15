@@ -67,11 +67,6 @@ BIASafe AI — SaaS Product Launch Video | media/biasafe.mp4 | | media/biasafe.j
 ## Technical Animation
 Meridian Filling Line — 3D Mechanical Animation | media/meridian.mp4 | | media/meridian.jpg
 
-[2D Motion Design]
-# 2D моушен дизайн: пришли файлы mp4 или вставь ссылки на YouTube или Vimeo.
-## Banners
-VPNochka — Animated Banner | media/vpnochka.mp4 | | media/vpnochka.jpg
-
 [iGaming & Ads]
 # Гемблинг и рекламные ролики: слоты, бонусы, CGI и VFX реклама.
 ## iGaming
@@ -85,8 +80,9 @@ Giant Plush at the Merlion — VFX Reel | media/merlion.mp4 | | media/merlion.jp
 Serum at the Eiffel Tower — VFX Reel | media/eiffel-serum.mp4 | | media/eiffel-serum.jpg
 Syringe over Hollywood — VFX Reel | media/hollywood.mp4 | | media/hollywood.jpg
 Cowboy Hats at Harbour Town — VFX Reel | media/cowboy-hats.mp4 | | media/cowboy-hats.jpg
-## Mascot Ads
+## Ad Creatives
 Tvoya Pizza — Mascot Ad | media/tvoya-pizza.mp4 | | media/tvoya-pizza.jpg
+VPNochka — Animated Banner | media/vpnochka.mp4 | | media/vpnochka.jpg
 
 # Вкладка Video Editing скрыта. Чтобы вернуть, убери # в начале строк ниже.
 # [Video Editing]
