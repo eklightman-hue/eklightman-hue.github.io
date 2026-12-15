@@ -107,7 +107,7 @@
     if (md.kind === 'video') inner = `<video src="${esc(md.src)}"${w.cover ? ` poster="${esc(w.cover)}"` : ''} muted loop playsinline preload="metadata" data-auto></video>`;
     else if (cover) inner = `<img src="${esc(cover)}" alt="" loading="lazy" data-fallback>`;
     else inner = art(w.title || 'Work');
-    const play = ['youtube', 'vimeo', 'video'].includes(md.kind) ? '<span class="play" aria-hidden="true"></span>' : '';
+    const play = ['youtube', 'vimeo', 'video'].includes(md.kind) ? '' : '';
     const tag = md.kind === 'link' ? '<span class="tag">↗</span>' : '';
     const cap = `<div class="cap"><h3>${esc(w.title)}</h3>${w.desc ? `<p>${esc(w.desc)}</p>` : ''}</div>`;
     const body = `<div class="media" data-title="${esc(w.title || 'Work')}"${md.kind === 'vimeo' && !w.cover ? ` data-vimeo="${md.id}"` : ''}>${inner}${play}${tag}</div>${cap}`;
@@ -127,7 +127,7 @@
     tall = isTall(tab);
     grid.classList.toggle('tall', tall);
     grid.innerHTML = tab.works.length
-      ? tab.works.map((w, i) => (w.group && w.group !== (tab.works[i - 1] || {}).group ? `<h2 class="group"><span>${esc(w.group)}</span><small>${tab.works.filter((x) => x.group === w.group).length}</small></h2>` : '') + card(w, i)).join('')
+      ? tab.works.map((w, i) => (w.group && w.group !== (tab.works[i - 1] || {}).group ? `<h2 class="group"><span>${esc(w.group)}</span></h2>` : '') + card(w, i)).join('')
       : '<p class="empty">New work is coming soon.</p>';
     grid.dataset.tab = tab.slug;
     wire(tab);
@@ -268,7 +268,7 @@
     // a tab with no works yet stays off the page; with one tab left the tab bar is hidden too
     document.querySelector('.tabs').hidden = data.tabs.length < 2;
     tabsEl.innerHTML = data.tabs.map((t) =>
-      `<button class="tab" role="tab" type="button" data-slug="${esc(t.slug)}" aria-selected="false">${esc(t.name)}${t.works.length ? `<span class="n">${t.works.length}</span>` : ''}</button>`).join('');
+      `<button class="tab" role="tab" type="button" data-slug="${esc(t.slug)}" aria-selected="false">${esc(t.name)}</button>`).join('');
     for (const b of tabsEl.querySelectorAll('.tab')) {
       b.addEventListener('click', () => {
         if (location.hash.slice(1) !== b.dataset.slug) location.hash = b.dataset.slug; else show(b.dataset.slug);
@@ -279,16 +279,6 @@
     // Opened from a link to a tab: jump straight to the works
     if (data.tabs.some((t) => t.slug === start)) requestAnimationFrame(() => document.querySelector('.tabs').scrollIntoView());
   }
-
-  // "Copy link" copies the address of the open tab, ready to send to a client
-  $('copy-link').addEventListener('click', async () => {
-    const btn = $('copy-link');
-    const slugNow = grid.dataset.tab || '';
-    const url = location.href.split('#')[0] + (slugNow ? '#' + slugNow : '');
-    try { await navigator.clipboard.writeText(url); btn.textContent = 'Link copied'; }
-    catch { btn.textContent = url; }
-    setTimeout(() => { btn.textContent = 'Copy link'; }, 2500);
-  });
 
   window.addEventListener('hashchange', () => {
     const h = location.hash.slice(1);

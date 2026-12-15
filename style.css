@@ -146,7 +146,7 @@ img,video,iframe{display:block}
 .card:hover .media img,.card:hover .media video{opacity:1;transform:scale(1.035)}
 .cap h3{transition:color .2s}
 .card:hover .cap h3{color:var(--pink)}
-.cap h3::after{content:' →';opacity:0;display:inline-block;transform:translateX(-6px);transition:opacity .2s,transform .2s}
+.cap h3::after{content:none;opacity:0;display:inline-block;transform:translateX(-6px);transition:opacity .2s,transform .2s}
 .card:hover .cap h3::after{opacity:1;transform:none}
 .card.live .cap h3::after{content:none}
 .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
