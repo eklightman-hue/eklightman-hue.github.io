@@ -221,3 +221,9 @@ img,video,iframe{display:block}
 .roll{display:block;width:100%;font-size:min(1em,5.4vw);transition:none}
 .roll-track{align-items:stretch}
 .roll-track>span{text-align:center}
+/* The word flips over in place like a departure board; the box keeps its size */
+.roll{overflow:visible;perspective:700px;text-align:center}
+.flip{display:inline-block;color:var(--pink);white-space:nowrap;backface-visibility:hidden;transform-origin:50% 55%;transition:transform .34s cubic-bezier(.2,.9,.3,1.25),opacity .2s}
+.flip.out{transform:rotateX(90deg);opacity:.35;transition:transform .26s cubic-bezier(.55,0,.85,.3),opacity .26s}
+.flip.in{transform:rotateX(-90deg);opacity:.35;transition:none}
+@media(prefers-reduced-motion:reduce){.flip,.flip.out{transition:none;transform:none;opacity:1}}

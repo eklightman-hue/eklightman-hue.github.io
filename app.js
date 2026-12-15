@@ -340,7 +340,7 @@
   check();
 })();
 
-// "offer:" in works.txt: a line above the tabs whose last word rolls through what you offer, like a counter
+// "offer:" in works.txt: a line above the tabs whose last word flips over in place, like a departure board
 function offer(s) {
   const box = document.getElementById('offer');
   if (!box) return;
@@ -349,27 +349,23 @@ function offer(s) {
   if (box.hidden) return;
   const [lead, ...words] = parts;
   const e = (t) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  box.innerHTML = `<p class="offer-line"><span class="sr">${e(lead + ' ' + words.join(', '))}</span><span aria-hidden="true"><span class="offer-lead">${e(lead)}</span> <span class="roll"><span class="roll-track">${[...words, words[0]].map((w) => `<span>${e(w)}</span>`).join('')}</span></span></span></p>`;
-  const roll = box.querySelector('.roll'), track = box.querySelector('.roll-track'), items = [...track.children];
+  box.innerHTML = `<p class="offer-line"><span class="sr">${e(lead + ' ' + words.join(', '))}</span><span aria-hidden="true"><span class="offer-lead">${e(lead)}</span> <span class="roll"><span class="flip">${e(words[0])}</span></span></span></p>`;
+  const flip = box.querySelector('.flip');
+  const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let i = 0;
-  // the slot has a fixed size, so only the word inside it moves
-  const fit = () => {};
-  fit();
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
-  window.addEventListener('resize', fit);
   clearInterval(offer.timer);
   if (words.length < 2) return;
   offer.timer = setInterval(() => {
     if (document.hidden) return;
-    i += 1;
-    track.style.transform = `translateY(${-i * 1.2}em)`;
-    fit();
-    if (i === words.length) setTimeout(() => {
-      track.style.transition = roll.style.transition = 'none';
-      i = 0; track.style.transform = 'translateY(0)'; fit();
-      void track.offsetWidth;
-      track.style.transition = roll.style.transition = '';
-    }, 700);
+    i = (i + 1) % words.length;
+    if (still) { flip.textContent = words[i]; return; }
+    flip.classList.add('out');
+    setTimeout(() => {
+      flip.textContent = words[i];
+      flip.classList.remove('out');
+      flip.classList.add('in');
+      void flip.offsetWidth;
+      flip.classList.remove('in');
+    }, 260);
   }, 2200);
 }
-
