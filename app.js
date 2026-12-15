@@ -31,7 +31,7 @@
         if (i > 0) site[line.slice(0, i).trim().toLowerCase()] = line.slice(i + 1).trim();
       } else if (cur) {
         const [title = '', link = '', desc = '', cover = '', size = ''] = line.split('|').map((s) => s.trim());
-        if (title || link) cur.works.push({ title, link: local(safe(link)), desc, cover: local(safe(cover)), size: /^(big|big-r|half|quarter|full|tall)$/i.test(size) ? size.toLowerCase() : '', group: cur.group || '' });
+        if (title || link) cur.works.push({ title, link: local(safe(link)), desc, cover: local(safe(cover)), size: /^(big|big-r|half|mid|quarter|full|tall)$/i.test(size) ? size.toLowerCase() : '', group: cur.group || '' });
       }
     }
     return { site, tabs };

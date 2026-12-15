@@ -182,7 +182,7 @@ img,video,iframe{display:block}
   .grid>.card{grid-column:span 4}
   .grid>.card.half{grid-column:span 6}
   .grid>.card.quarter{grid-column:span 3}
-  .grid>.card.full{grid-column:1/-1}
+  .grid>.card.full{grid-column:1/-1} .grid>.card.mid{grid-column:4/span 6}
   .grid>.card.big{grid-column:span 8;grid-row:span 2}
   .grid>.card.big-r{grid-column:5/span 8;grid-row:span 2}
   .card.big .media,.card.big-r .media{aspect-ratio:auto;flex:1;min-height:0}
