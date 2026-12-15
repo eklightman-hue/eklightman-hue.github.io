@@ -48,12 +48,11 @@ Aigner Timepieces — 3D Product Animation | media/aigner-timepieces.mp4 | | med
 DanForce Bold-S — 3D Product Animation | media/danforce.mp4 | | media/danforce.jpg | big
 Headphones — 3D Product Animation | media/headphones.mp4 | | media/headphones.jpg
 AI-Powered Makeup Mask — 3D Product Animation | media/mask.mp4 | | media/mask.jpg
+Meridian Filling Line — 3D Mechanical Animation | media/meridian.mp4 | | media/meridian.jpg | full
 ## SaaS Videos
 n8n — SaaS Product Video | media/n8n.mp4 | Studio: Really Good Videos | media/n8n.jpg | big
 Dropbox — 3D SaaS Video | media/dropbox.mp4 | | media/dropbox.jpg
 BIASafe AI — SaaS Product Launch Video | media/biasafe.mp4 | | media/biasafe.jpg
-## Technical Animation
-Meridian Filling Line — 3D Mechanical Animation | media/meridian.mp4 | | media/meridian.jpg | full
 ## Vertical Reels
 Sneakers — 3D Product Animation | media/sneakers.mp4 | | media/sneakers.jpg | quarter
 Piggu — 3D Product Reel | media/piggu.mp4 | | media/piggu.jpg | quarter
