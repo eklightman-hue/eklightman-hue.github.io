@@ -197,7 +197,6 @@
     }
     $('v-title').textContent = w.title;
     $('v-desc').textContent = w.desc;
-    $('v-open').href = w.link;
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
   }
   function closeViewer() { stage.innerHTML = ''; if (dlg.open) dlg.close(); }
