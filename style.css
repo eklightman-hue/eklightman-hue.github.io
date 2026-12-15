@@ -215,3 +215,5 @@ img,video,iframe{display:block}
 .offer:not([hidden])~.tabs{padding-top:clamp(8px,2vw,20px)}
 @media(max-width:560px){.offer-lead{display:block}}
 @media(prefers-reduced-motion:reduce){.roll,.roll-track{transition:none}}
+/* Name on the first line, the rolling word centered on its own line below */
+.offer-lead{display:block}

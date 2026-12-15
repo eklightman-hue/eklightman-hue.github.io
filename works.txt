@@ -31,7 +31,7 @@ role:
 about:
 # Прежний текст (убран 15 декабря, можно вернуть): about: I'm Eugene, a *3D motion designer* and *video editor*.
 # offer: строка над вкладками. Первая часть стоит на месте, следующие через | сменяют друг друга, как счётчик. Пусто — строки нет.
-offer: I create | 3D Product Animation | SaaS Animation | VFX | Motion Design | Video Editing
+offer: My name is Eugene, I create | 3D Product Animation | SaaS Animation | VFX | Motion Design | Video Editing
 # mascot: on — милый маскот выглядывает сбоку, из-за правого края сайта. off — без маскота.
 mascot: off
 email: noctulawork@gmail.com
