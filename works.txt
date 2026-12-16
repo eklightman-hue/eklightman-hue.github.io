@@ -98,8 +98,15 @@ Plinko — UGC Game Ad (UK) | media/plinko-uk.mp4 | | media/plinko-uk.jpg | tall
 VPNochka — Animated Banner | media/vpnochka.mp4 | | media/vpnochka.jpg | big
 Tvoya Pizza — Mascot Ad | media/tvoya-pizza.mp4 | | media/tvoya-pizza.jpg | tall
 
-# Вкладка Video Editing скрыта. Чтобы вернуть, убери # в начале строк ниже.
-# [Video Editing]
+[Video Editing]
+Editor Pricing Explained — Vertical Edit | media/editing-editor-pricing.mp4 | | media/editing-editor-pricing.jpg | tall
+Stadium Before & After — Vertical Edit | media/editing-stadium-before-after.mp4 | | media/editing-stadium-before-after.jpg | tall
+Editor Intro — Vertical Edit | media/editing-intro-vertical.mp4 | | media/editing-intro-vertical.jpg | tall
+Editor Intro — YouTube Edit | media/editing-intro.mp4 | | media/editing-intro.jpg
+Studio Intro — Motion Graphics | media/editing-studio-intro.mp4 | | media/editing-studio-intro.jpg
+Fever Explainer — YouTube Edit | media/editing-fever-explainer.mp4 | | media/editing-fever-explainer.jpg
+
+# Старые скрытые работы для Video Editing (убери #, чтобы вернуть):
 # Пример (убери # в начале строки и вставь свою ссылку):
 # Travel reel for a hotel | https://www.youtube.com/shorts/XXXXXXXXXXX | Short-form edit, DaVinci Resolve
 # Talking Head — Silhouette Intro | media/talking-head-1.mp4 | Studio: Pixel2Tech | media/talking-head-1.jpg
