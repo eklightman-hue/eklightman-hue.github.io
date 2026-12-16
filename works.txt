@@ -70,7 +70,11 @@ n8n — SaaS Product Video | media/n8n.mp4 | Studio: Really Good Videos | media/
 Dropbox — 3D SaaS Video | media/dropbox.mp4 | | media/dropbox.jpg
 BIASafe AI — SaaS Product Launch Video | media/biasafe.mp4 | | media/biasafe.jpg
 
-[VFX]
+[3D Billboards & VFX]
+Anamorphic 3D Billboard — Tropical Room | media/anamorphic-billboard.mp4 | | media/anamorphic-billboard.jpg | quarter
+Anamorphic 3D Billboard — Underwater | media/anamorphic-billboard-2.mp4 | | media/anamorphic-billboard-2.jpg | quarter
+Neon Torus Tunnel — 3D Loop | media/torus.mp4 | | media/torus.jpg | quarter
+Striped Torus — 3D Loop | media/torus-2.mp4 | | media/torus-2.jpg | quarter
 Giant Bag in the City — VFX Reel | media/giant-bag.mp4 | | media/giant-bag.jpg | tall
 Giant Teddy Bear — VFX Reel | media/teddy-bear.mp4 | | media/teddy-bear.jpg | tall
 Balloons Storefront — VFX Reel | media/balloons.mp4 | | media/balloons.jpg | tall
