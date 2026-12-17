@@ -57,7 +57,9 @@ ol.steps b{display:block;margin-bottom:4px}
 .about p{max-width:62ch}
 .contact a{display:inline-block;margin:0 18px 10px 0;font-weight:600}
 footer{padding:32px 0 48px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
-@media (max-width:720px){.case.has-media{grid-template-columns:1fr}.case video{max-width:280px}.nav a:not(.cta){display:none}}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.gallery video{width:100%;border-radius:16px;background:var(--tile);aspect-ratio:9/16;object-fit:cover}
+@media (max-width:720px){.gallery{grid-template-columns:repeat(3,1fr);gap:8px}.gallery video{border-radius:10px}.case.has-media{grid-template-columns:1fr}.case video{max-width:280px}.nav a:not(.cta){display:none}}
 </style>
 </head>
 <body>
@@ -86,14 +88,18 @@ footer{padding:32px 0 48px;color:var(--muted);font-size:13px;border-top:1px soli
 <section id="work"><div class="wrap">
   <h2>Selected work</h2>
 
-  <article class="case has-media">
+  <article class="case">
     <div>
       <h3>iS Clinical — Paris Fashion Week 2024</h3>
       <p class="meta">Fake-out-of-home CGI · Instagram · Sep 2024</p>
       <p>Three CGI teasers placing the product at the Eiffel Tower and the Arc de Triomphe, plus an Instagram layout animation and a compilation film.</p>
       <div class="tags"><span>~80K views</span><span>2,095 likes</span><span>3 reels</span></div>
     </div>
-    <video src="../media/web/eiffel-serum.mp4" poster="../media/web/eiffel-serum.webp" autoplay muted loop playsinline preload="metadata" aria-label="iS Clinical serum at the Eiffel Tower, CGI reel"></video>
+    <div class="gallery">
+      <video src="../media/web/isclinical-eiffel-seine.mp4" poster="../media/web/isclinical-eiffel-seine.webp" autoplay muted loop playsinline preload="metadata" aria-label="iS Clinical Active Serum by the Eiffel Tower, CGI reel"></video>
+      <video src="../media/web/isclinical-arc.mp4" poster="../media/web/isclinical-arc.webp" autoplay muted loop playsinline preload="metadata" aria-label="iS Clinical Cleansing Complex in the Arc de Triomphe, CGI reel"></video>
+      <video src="../media/web/eiffel-serum.mp4" poster="../media/web/eiffel-serum.webp" autoplay muted loop playsinline preload="metadata" aria-label="iS Clinical serum over Paris at sunset, CGI reel"></video>
+    </div>
   </article>
 
   <article class="case">
