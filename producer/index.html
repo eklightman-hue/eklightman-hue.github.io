@@ -70,16 +70,17 @@ footer{padding:32px 0 48px;color:var(--muted);font-size:13px;border-top:1px soli
 .gallery figure{margin:0}.gallery figcaption{color:var(--muted);font-size:13px;margin-top:6px}
 #cosmetics .lede{color:var(--muted);margin:0 0 20px}
 .case .stack{display:grid;gap:14px}
+.hands{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.hands figure{margin:0}.hands figure:first-child{grid-column:1/-1}.hands video{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;background:var(--tile);display:block}.hands figcaption{color:var(--muted);font-size:13px;margin-top:6px}#hands-on .lede{color:var(--muted);margin:0 0 20px}
 .pair{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
 .pair video{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;background:var(--tile)}
 .pair figure{margin:0}.pair figcaption{color:var(--muted);font-size:13px;margin-top:6px}
-@media (max-width:720px){.nums{grid-template-columns:1fr}.pair{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(3,1fr);gap:8px}.gallery video{border-radius:10px}.case.has-media{grid-template-columns:1fr}.case video{max-width:280px}.nav a:not(.cta){display:none}}
+@media (max-width:720px){.nums{grid-template-columns:1fr}.pair{grid-template-columns:1fr}.hands{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(3,1fr);gap:8px}.gallery video{border-radius:10px}.case.has-media{grid-template-columns:1fr}.case video{max-width:280px}.nav a:not(.cta){display:none}}
 </style>
 </head>
 <body>
 <header><div class="wrap top">
   <a class="logo" href="#">Eugene K.</a>
-  <nav class="nav"><a href="#work">Work</a><a href="#cosmetics">Cosmetics</a><a href="#process">Process</a><a class="cta" href="#contact">Contact</a></nav>
+  <nav class="nav"><a href="#work">Work</a><a href="#cosmetics">Cosmetics</a><a href="#hands-on">My 3D</a><a href="#process">Process</a><a class="cta" href="#contact">Contact</a></nav>
 </div></header>
 
 <main>
@@ -186,6 +187,16 @@ footer{padding:32px 0 48px;color:var(--muted);font-size:13px;border-top:1px soli
     <figure><video src="../media/web/nivea.mp4" poster="../media/web/nivea.webp" autoplay muted loop playsinline preload="metadata" aria-label="Nivea Aloe and Hydration, 3D product reel"></video><figcaption>Nivea — Aloe &amp; Hydration</figcaption></figure>
     <figure><video src="../media/web/snow.mp4" poster="../media/web/snow.webp" autoplay muted loop playsinline preload="metadata" aria-label="Saffron winter reel, a biplane tows a banner over a snowy field, Shoppers Drug Mart Beauty"></video><figcaption>Saffron × Shoppers Drug Mart Beauty — winter launch</figcaption></figure>
     <figure><video src="../media/web/piggu.mp4" poster="../media/web/piggu.webp" autoplay muted loop playsinline preload="metadata" aria-label="Piggu jar floating over water and clouds, 3D product reel"></video><figcaption>Piggu — product reel</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="hands-on"><div class="wrap">
+  <h2>Hands-on 3D product animation</h2>
+  <p class="lede">I also do the CGI myself. A few product films I animated and rendered on my own.</p>
+  <div class="hands">
+    <figure><video src="../media/web/aigner-timepieces.mp4" poster="../media/web/aigner-timepieces.webp" autoplay muted loop playsinline preload="metadata" aria-label="Aigner watch 3D product animation"></video><figcaption>Aigner Timepieces — watch animation</figcaption></figure>
+    <figure><video src="../media/web/danforce.mp4" poster="../media/web/danforce.webp" autoplay muted loop playsinline preload="metadata" aria-label="DanForce Bold-S tactical headlamp 3D product animation"></video><figcaption>DanForce Bold-S — tactical headlamp</figcaption></figure>
+    <figure><video src="../media/web/mercedes.mp4" poster="../media/web/mercedes.webp" autoplay muted loop playsinline preload="metadata" aria-label="Mercedes 3D TV spot"></video><figcaption>Mercedes — 3D TV spot</figcaption></figure>
   </div>
 </div></section>
 
