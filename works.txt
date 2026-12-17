@@ -69,6 +69,11 @@ Nivea Aloe & Hydration — 3D Product Reel | media/nivea.mp4 | | media/nivea.jpg
 n8n — SaaS Product Video | media/n8n.mp4 | Studio: Really Good Videos | media/n8n.jpg | big
 Dropbox — 3D SaaS Video | media/dropbox.mp4 | | media/dropbox.jpg
 BIASafe AI — SaaS Product Launch Video | media/biasafe.mp4 | | media/biasafe.jpg
+Multiplier — Employer of Record SaaS Video | media/mg-multiplier.mp4 | Studio: Motion Graphix | media/mg-multiplier.jpg
+Zip — Procure-to-Pay SaaS Video | media/mg-zip-procure-to-pay.mp4 | Studio: Motion Graphix | media/mg-zip-procure-to-pay.jpg
+Sauna by Wordware — SaaS Video | media/mg-sauna-wordware.mp4 | Studio: Motion Graphix | media/mg-sauna-wordware.jpg
+Zip Superagents — SaaS Video | media/mg-zip-superagents.mp4 | Studio: Motion Graphix | media/mg-zip-superagents.jpg
+LinkSquares — SaaS Video | media/mg-linksquares.mp4 | Studio: Motion Graphix | media/mg-linksquares.jpg
 
 [3D Billboards & VFX]
 Anamorphic 3D Billboard — Tropical Room | media/anamorphic-billboard.mp4 | | media/anamorphic-billboard.jpg | quarter
