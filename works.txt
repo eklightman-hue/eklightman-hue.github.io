@@ -111,9 +111,19 @@ Editor Intro — YouTube Edit | media/editing-intro.mp4 | | media/editing-intro.
 Studio Intro — Motion Graphics | media/editing-studio-intro.mp4 | | media/editing-studio-intro.jpg
 Fever Explainer — YouTube Edit | media/editing-fever-explainer.mp4 | | media/editing-fever-explainer.jpg
 
-# Вкладка AI Video готовится: ждём ролики. Чтобы включить, убери # перед [AI Video] и добавь строки работ под ней.
-# [AI Video]
-# Пример: Название — AI Video (Kling) | media/ai-xxx.mp4 | Kling + Blender | media/ai-xxx.jpg
+[AI Video]
+## Product Ads
+Black & Yellow Cream — AI Beauty Ad | media/ai-black-yellow-cream.mp4 | | media/ai-black-yellow-cream.jpg | big
+Wild Roman Perfume — AI Product Ad | media/ai-wild-roman-perfume.mp4 | | media/ai-wild-roman-perfume.jpg
+Carpathia Tea — AI Mascot Ad | media/ai-carpathia-tea.mp4 | | media/ai-carpathia-tea.jpg
+Remote Banking — AI Story Ad | media/ai-remote-banking.mp4 | | media/ai-remote-banking.jpg | half
+Rainy Café — AI Cinematic Loop | media/ai-rainy-cafe.mp4 | | media/ai-rainy-cafe.jpg | half
+## Vertical & People
+Yacht Outfit — AI Fashion Reel | media/ai-yacht-outfit.mp4 | | media/ai-yacht-outfit.jpg | tall
+Outdoor Lifestyle — AI Brand Film | media/ai-outdoor-film.mp4 | | media/ai-outdoor-film.jpg | tall
+App Logo Reveal — AI Animation | media/ai-app-logo.mp4 | | media/ai-app-logo.jpg | tall
+AI Presenter — Talking Head | media/ai-presenter-1.mp4 | | media/ai-presenter-1.jpg | tall
+AI Presenter — Talking Head 2 | media/ai-presenter-2.mp4 | | media/ai-presenter-2.jpg | tall
 
 # Старые скрытые работы для Video Editing (убери #, чтобы вернуть):
 # Пример (убери # в начале строки и вставь свою ссылку):
