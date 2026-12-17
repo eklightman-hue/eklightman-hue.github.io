@@ -60,7 +60,11 @@ footer{padding:32px 0 48px;color:var(--muted);font-size:13px;border-top:1px soli
 .case video.wide{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;background:var(--tile)}
 .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .gallery video{width:100%;border-radius:16px;background:var(--tile);aspect-ratio:9/16;object-fit:cover}
-@media (max-width:720px){.gallery{grid-template-columns:repeat(3,1fr);gap:8px}.gallery video{border-radius:10px}.case.has-media{grid-template-columns:1fr}.case video{max-width:280px}.nav a:not(.cta){display:none}}
+.case .stack{display:grid;gap:14px}
+.pair{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.pair video{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;background:var(--tile)}
+.pair figure{margin:0}.pair figcaption{color:var(--muted);font-size:13px;margin-top:6px}
+@media (max-width:720px){.pair{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(3,1fr);gap:8px}.gallery video{border-radius:10px}.case.has-media{grid-template-columns:1fr}.case video{max-width:280px}.nav a:not(.cta){display:none}}
 </style>
 </head>
 <body>
@@ -101,6 +105,7 @@ footer{padding:32px 0 48px;color:var(--muted);font-size:13px;border-top:1px soli
       <video src="../media/web/isclinical-arc.mp4" poster="../media/web/isclinical-arc.webp" autoplay muted loop playsinline preload="metadata" aria-label="iS Clinical Cleansing Complex in the Arc de Triomphe, CGI reel"></video>
       <video src="../media/web/eiffel-serum.mp4" poster="../media/web/eiffel-serum.webp" autoplay muted loop playsinline preload="metadata" aria-label="iS Clinical serum over Paris at sunset, CGI reel"></video>
     </div>
+    <video class="wide" src="../media/web/isclinical-paris-film.mp4" poster="../media/web/isclinical-paris-film.webp" autoplay muted loop playsinline preload="metadata" aria-label="iS Clinical compilation film, products across Paris landmarks"></video>
   </article>
 
   <article class="case">
@@ -112,23 +117,27 @@ footer{padding:32px 0 48px;color:var(--muted);font-size:13px;border-top:1px soli
     </div>
   </article>
 
-  <article class="case">
+  <article class="case has-media">
     <div>
       <h3>iS Clinical — Paris Fashion Week 2025 launch teaser</h3>
       <p class="meta">Product launch · CGI · Sep 2025</p>
       <p>A new product rises out of the Seine in front of the Eiffel Tower. Produced under NDA ahead of the public launch and released as the teaser for the brand's Fashion Week activation.</p>
       <div class="tags"><span>35K views</span><span>156 shares</span></div>
     </div>
+    <video src="../media/web/isclinical-seine-2025.mp4" poster="../media/web/isclinical-seine-2025.webp" autoplay muted loop playsinline preload="metadata" aria-label="iS Clinical Daily Dynamic Hydrator rising out of the Seine by the Eiffel Tower"></video>
   </article>
 
   <article class="case">
     <div>
       <h3>Angelina Bakery — 3D LED billboard for Times Square</h3>
       <p class="meta">Digital out-of-home · 20-second spot · 2026</p>
-      <p>A chef character and pastries coming out of the screen, in the bakery's colours. When the first direction didn't fit the billboard, I reworked the concept with the client and ran it as four paid stages: concept, revised concept, animated draft, final. The client tested it on their screen before sign-off. Below, the spot running on the bakery's corner screen in Times Square.</p>
+      <p>A chef character and pastries coming out of the screen, in the bakery's colours. When the first direction didn't fit the billboard, I reworked the concept with the client and ran it as four paid stages: concept, revised concept, animated draft, final. The client tested it on their screen before sign-off. Below, the 3D render and the spot running on the bakery's corner screen in Times Square.</p>
       <div class="tags"><span>4 paid stages</span><span>On air in Times Square</span></div>
     </div>
-    <video class="wide" src="../media/web/angelina-times-square.mp4" poster="../media/web/angelina-times-square.webp" autoplay muted loop playsinline preload="metadata" aria-label="Angelina Bakery 3D spot on the corner LED screen in Times Square, filmed on site"></video>
+    <div class="pair">
+      <figure><video src="../media/web/angelina-billboard-3d.mp4" poster="../media/web/angelina-billboard-3d.webp" autoplay muted loop playsinline preload="metadata" aria-label="Angelina Bakery corner billboard, 3D render"></video><figcaption>3D render</figcaption></figure>
+      <figure><video src="../media/web/angelina-times-square.mp4" poster="../media/web/angelina-times-square.webp" autoplay muted loop playsinline preload="metadata" aria-label="Angelina Bakery 3D spot on the corner LED screen in Times Square, filmed on site"></video><figcaption>On air, filmed on site</figcaption></figure>
+    </div>
   </article>
 
 </div></section>
