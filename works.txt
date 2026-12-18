@@ -125,6 +125,11 @@ Editor Intro — YouTube Edit | media/editing-intro.mp4 | | media/editing-intro.
 Studio Intro — Motion Graphics | media/editing-studio-intro.mp4 | | media/editing-studio-intro.jpg
 Fever Explainer — YouTube Edit | media/editing-fever-explainer.mp4 | | media/editing-fever-explainer.jpg
 
+[Character Animation]
+Tunnel Rats — 3D Character Animation | media/char-tunnel-rats.mp4 | | media/char-tunnel-rats.jpg | tall
+Navy SEALs — 3D Character Animation | media/char-navy-seals.mp4 | | media/char-navy-seals.jpg | tall
+Soviet Soldiers vs German Convoys — 3D Character Animation | media/char-soviet-convoys.mp4 | | media/char-soviet-convoys.jpg | tall
+
 # Старые скрытые работы для Video Editing (убери #, чтобы вернуть):
 # Пример (убери # в начале строки и вставь свою ссылку):
 # Travel reel for a hotel | https://www.youtube.com/shorts/XXXXXXXXXXX | Short-form edit, DaVinci Resolve
