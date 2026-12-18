@@ -77,14 +77,12 @@ LinkSquares — SaaS Video | media/mg-linksquares.mp4 | Studio: Motion Graphix |
 [3D Renders]
 ## 3D Product Renders
 Skynova Vitamin C Serum — 3D Product Render | media/render-skynova-serum.jpg | | | tall
-Daisy Perfume — 3D Product Render | media/render-daisy-perfume.jpg | | | tall
 Shalimar Perfume — 3D Product Render | media/render-shalimar-perfume.jpg | | | tall
 Smartwatch — 3D Product Render | media/render-smartwatch.jpg | | | tall
-Elpis Gold — 3D Product Render | media/render-elpis-gold.jpg | | | tall
-VidaGlow Supplements — 3D Product Render | media/render-vidaglow.jpg | | | tall
-Ahomelas Bottle — 3D Product Render | media/render-ahomelas-bottle.jpg | | | tall
-Ahomelas Face Cream — 3D Product Render | media/render-ahomelas-cream.jpg | | | tall
-Lip Stick — 3D Product Render | media/render-lip-stick.jpg | | | tall
+Elpis Gold — 3D Product Render | media/render-elpis-gold.jpg | | | quarter
+VidaGlow Supplements — 3D Product Render | media/render-vidaglow.jpg | | | quarter
+Ahomelas Face Cream — 3D Product Render | media/render-ahomelas-cream.jpg | | | quarter
+Lip Stick — 3D Product Render | media/render-lip-stick.jpg | | | quarter
 ## 3D Jewellery Renders
 Domus Savage Bracelets — 3D Jewellery Render | media/render-bracelets-hero.jpg | | | full
 Domus Savage Clear Bracelet — 3D Jewellery Render | media/render-bracelet-clear.jpg | | | tall

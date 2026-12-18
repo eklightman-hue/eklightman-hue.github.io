@@ -110,8 +110,8 @@
     const md = media(w.link);
     // size from the 5th field of the line: big, big-r (big on the right), half, quarter, full or tall (a vertical video)
     // the card gets its shape from the manifest at once, so nothing jumps when the video loads later
-    const mi = md.kind === 'video' ? info(md.src) : null;
-    const vert = md.vert || w.size === 'tall' || !!(mi && mi.h > mi.w);
+    const mi = md.kind === 'video' || md.kind === 'image' ? info(md.src) : null;
+    const vert = md.vert || w.size === 'tall' || !!(mi && md.kind === 'video' && mi.h > mi.w) || (w.size === 'quarter' && md.kind === 'image' && !!mi);
     const cls = tall ? 'card' : ['card', w.size === 'tall' ? '' : w.size, vert ? 'vert' : ''].filter(Boolean).join(' ');
     const st = !tall && vert && mi ? ` style="--ar:${mi.w} / ${mi.h}"` : '';
     let inner = '';
