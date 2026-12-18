@@ -45,7 +45,7 @@ linkedin: https://www.linkedin.com/in/eknoctula/
 contra: https://contra.com/eugene_k_diimecik
 upwork: https://www.upwork.com/freelancers/~0177b6b767ed53a4f9
 
-[3D Animation]
+[Animation for Business]
 # Размер карточки: 5-е поле строки. big = крупная слева, big-r = крупная справа (рядом с ней две обычные), half = половина ряда, mid = половина ряда по центру, wide = две трети ряда по центру, quarter = четверть, full = на всю ширину, tall = вертикальное видео.
 # Строка "## Название" начинает внутри вкладки отдельный блок со своим заголовком.
 # Наушники на Vimeo, если захочешь вернуть плеер Vimeo вместо файла:
@@ -64,16 +64,15 @@ Sneakers — 3D Product Animation | media/sneakers.mp4 | | media/sneakers.jpg | 
 Piggu — 3D Product Reel | media/piggu.mp4 | | media/piggu.jpg | quarter
 Saffron — Winter 3D Product Reel | media/snow.mp4 | | media/snow.jpg | quarter
 Nivea Aloe & Hydration — 3D Product Reel | media/nivea.mp4 | | media/nivea.jpg | quarter
-
-[SaaS Animation]
+## SaaS Videos
 n8n — SaaS Product Video | media/n8n.mp4 | Studio: Really Good Videos | media/n8n.jpg | big
 Dropbox — 3D SaaS Video | media/dropbox.mp4 | | media/dropbox.jpg
 BIASafe AI — SaaS Product Launch Video | media/biasafe.mp4 | | media/biasafe.jpg
 Multiplier — Employer of Record SaaS Video | media/mg-multiplier.mp4 | Studio: Motion Graphix | media/mg-multiplier.jpg
 Zip — Procure-to-Pay SaaS Video | media/mg-zip-procure-to-pay.mp4 | Studio: Motion Graphix | media/mg-zip-procure-to-pay.jpg
 Sauna by Wordware — SaaS Video | media/mg-sauna-wordware.mp4 | Studio: Motion Graphix | media/mg-sauna-wordware.jpg
-Zip Superagents — SaaS Video | media/mg-zip-superagents.mp4 | Studio: Motion Graphix | media/mg-zip-superagents.jpg
-LinkSquares — SaaS Video | media/mg-linksquares.mp4 | Studio: Motion Graphix | media/mg-linksquares.jpg
+Zip Superagents — SaaS Video | media/mg-zip-superagents.mp4 | Studio: Motion Graphix | media/mg-zip-superagents.jpg | half
+LinkSquares — SaaS Video | media/mg-linksquares.mp4 | Studio: Motion Graphix | media/mg-linksquares.jpg | half
 
 [3D Billboards & VFX]
 Anamorphic 3D Billboard — Tropical Room | media/anamorphic-billboard.mp4 | | media/anamorphic-billboard.jpg | quarter
@@ -107,6 +106,17 @@ Plinko — UGC Game Ad (UK) | media/plinko-uk.mp4 | | media/plinko-uk.jpg | tall
 ## Ad Creatives
 VPNochka — Animated Banner | media/vpnochka.mp4 | | media/vpnochka.jpg | big
 Tvoya Pizza — Mascot Ad | media/tvoya-pizza.mp4 | | media/tvoya-pizza.jpg | tall
+## AI Video
+Black & Yellow Cream — AI Beauty Ad | media/ai-black-yellow-cream.mp4 | | media/ai-black-yellow-cream.jpg | big
+Wild Roman Perfume — AI Product Ad | media/ai-wild-roman-perfume.mp4 | | media/ai-wild-roman-perfume.jpg
+Carpathia Tea — AI Mascot Ad | media/ai-carpathia-tea.mp4 | | media/ai-carpathia-tea.jpg
+Remote Banking — AI Story Ad | media/ai-remote-banking.mp4 | | media/ai-remote-banking.jpg | half
+Rainy Café — AI Cinematic Loop | media/ai-rainy-cafe.mp4 | | media/ai-rainy-cafe.jpg | half
+Yacht Outfit — AI Fashion Reel | media/ai-yacht-outfit.mp4 | | media/ai-yacht-outfit.jpg | tall
+Outdoor Lifestyle — AI Brand Film | media/ai-outdoor-film.mp4 | | media/ai-outdoor-film.jpg | tall
+App Logo Reveal — AI Animation | media/ai-app-logo.mp4 | | media/ai-app-logo.jpg | tall
+AI Presenter — Talking Head | media/ai-presenter-1.mp4 | | media/ai-presenter-1.jpg | tall
+AI Presenter — Talking Head 2 | media/ai-presenter-2.mp4 | | media/ai-presenter-2.jpg | tall
 
 [Video Editing]
 Editor Pricing Explained — Vertical Edit | media/editing-editor-pricing.mp4 | | media/editing-editor-pricing.jpg | tall
@@ -115,20 +125,6 @@ Editor Intro — Vertical Edit | media/editing-intro-vertical.mp4 | | media/edit
 Editor Intro — YouTube Edit | media/editing-intro.mp4 | | media/editing-intro.jpg
 Studio Intro — Motion Graphics | media/editing-studio-intro.mp4 | | media/editing-studio-intro.jpg
 Fever Explainer — YouTube Edit | media/editing-fever-explainer.mp4 | | media/editing-fever-explainer.jpg
-
-[AI Video]
-## Product Ads
-Black & Yellow Cream — AI Beauty Ad | media/ai-black-yellow-cream.mp4 | | media/ai-black-yellow-cream.jpg | big
-Wild Roman Perfume — AI Product Ad | media/ai-wild-roman-perfume.mp4 | | media/ai-wild-roman-perfume.jpg
-Carpathia Tea — AI Mascot Ad | media/ai-carpathia-tea.mp4 | | media/ai-carpathia-tea.jpg
-Remote Banking — AI Story Ad | media/ai-remote-banking.mp4 | | media/ai-remote-banking.jpg | half
-Rainy Café — AI Cinematic Loop | media/ai-rainy-cafe.mp4 | | media/ai-rainy-cafe.jpg | half
-## Vertical & People
-Yacht Outfit — AI Fashion Reel | media/ai-yacht-outfit.mp4 | | media/ai-yacht-outfit.jpg | tall
-Outdoor Lifestyle — AI Brand Film | media/ai-outdoor-film.mp4 | | media/ai-outdoor-film.jpg | tall
-App Logo Reveal — AI Animation | media/ai-app-logo.mp4 | | media/ai-app-logo.jpg | tall
-AI Presenter — Talking Head | media/ai-presenter-1.mp4 | | media/ai-presenter-1.jpg | tall
-AI Presenter — Talking Head 2 | media/ai-presenter-2.mp4 | | media/ai-presenter-2.jpg | tall
 
 # Старые скрытые работы для Video Editing (убери #, чтобы вернуть):
 # Пример (убери # в начале строки и вставь свою ссылку):

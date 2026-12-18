@@ -132,8 +132,11 @@
     return `<button class="${cls}"${st} type="button" data-i="${i}">${body}</button>`;
   }
 
+  // Old tab links keep working after tabs were merged
+  const ALIAS = { '3d-animation': 'animation-for-business', 'saas-animation': 'animation-for-business', 'ai-video': 'motion-design' };
   function show(slugName) {
     if (!DATA || !DATA.tabs.length) return;
+    slugName = ALIAS[slugName] || slugName;
     const tab = DATA.tabs.find((t) => t.slug === slugName) || DATA.tabs[0];
     for (const b of tabsEl.querySelectorAll('.tab')) b.setAttribute('aria-selected', String(b.dataset.slug === tab.slug));
     moveInd();
@@ -302,12 +305,12 @@
     const start = location.hash.slice(1);
     show(start);
     // Opened from a link to a tab: jump straight to the works
-    if (data.tabs.some((t) => t.slug === start)) requestAnimationFrame(() => document.querySelector('.tabs').scrollIntoView());
+    if (data.tabs.some((t) => t.slug === (ALIAS[start] || start))) requestAnimationFrame(() => document.querySelector('.tabs').scrollIntoView());
   }
 
   window.addEventListener('hashchange', () => {
     const h = location.hash.slice(1);
-    if (DATA && DATA.tabs.some((t) => t.slug === h)) show(h);
+    if (DATA && DATA.tabs.some((t) => t.slug === (ALIAS[h] || h))) show(h);
   });
 
   const net = (f) => fetch(ROOT + f, { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); });
