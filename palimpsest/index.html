@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eugene K. — Work for Michael</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="claude:search" content="A minimal, white portfolio website for a motion designer with pink accents, a showreel at the top and tabs for 3D animation and video editing. Each tab shows a grid of works, with the first one large; clicking a work opens the video or image in a viewer. Works are listed in one plain text file, so new ones are added by pasting a link.">
+<meta name="description" content="Motion design portfolio: 3D product animation and video editing.">
+<link rel="preload" href="../fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../media/manifest.json?v=20261218b" as="fetch" crossorigin>
+<script>window.EARLY={};for(const f of ['works.txt','clients/palimpsest.txt'])window.EARLY[f]=fetch('../'+f,{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.text()});{const l=document.createElement('link');l.rel='preload';l.as='image';l.href='../media/web/palimpsest-01-match-reference.webp';l.fetchPriority='high';document.head.appendChild(l)}</script>
+<link rel="stylesheet" href="../style.css?v=20261218b">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="logo" id="logo" href="#">Eugene K.</a>
+    <a class="hire" id="hire" href="#contact">Contact</a>
+  </div>
+</header>
+
+<main>
+  <section class="intro wrap">
+    <h1 id="name" hidden></h1>
+    <p class="role" id="role"></p>
+    <p class="about" id="about"></p>
+  </section>
+
+  <section class="reel wrap" id="reel" hidden></section>
+
+  <nav class="tabs" aria-label="Sections">
+    <div class="wrap tabs-bar">
+      <div class="tabs-row" id="tabs" role="tablist"></div>
+    </div>
+  </nav>
+
+  <section class="wrap">
+    <div class="grid" id="grid" aria-live="polite"><p class="empty">Loading works…</p></div>
+  </section>
+</main>
+
+<footer class="foot" id="contact">
+  <div class="wrap">
+    <h2>Get in touch</h2>
+    <p class="mail" id="mail"></p>
+    <div class="links" id="links"></div>
+    <p class="small" id="copy"></p>
+  </div>
+</footer>
+
+<dialog class="viewer" id="viewer" aria-label="Work viewer">
+  <div class="viewer-box">
+    <div class="stage" id="stage"></div>
+    <div class="viewer-cap">
+      <div><strong id="v-title"></strong><span id="v-desc"></span></div>
+    </div>
+  </div>
+</dialog>
+
+<script>window.FOR = "palimpsest"; window.ROOT = "../";</script>
+<script src="../app.js?v=20261218b"></script>
+</body>
+</html>

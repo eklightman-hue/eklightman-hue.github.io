@@ -1,0 +1,16 @@
+# Персональная страница для Michael McHale (часы Palimpsest). Ссылка: noctulake.com/palimpsest
+
+[site]
+client: Michael
+note: Hi *Michael*, here are the latest *Palimpsest* renders and your reference photo.
+
+[Palimpsest]
+## Renders
+Palimpsest — Matched to Reference | media/palimpsest-01-match-reference.jpg | | | tall
+Palimpsest — Front | media/palimpsest-02-front.jpg | | | tall
+Palimpsest — Crown Side | media/palimpsest-03-crown-side.jpg | | | tall
+Palimpsest — Left Three-Quarter | media/palimpsest-04-left-34.jpg | | | tall
+Palimpsest — Top Down | media/palimpsest-05-top-down.jpg | | | tall
+Palimpsest — Low Hero Angle | media/palimpsest-06-low-hero.jpg | | | tall
+## Reference
+Reference Photo | media/palimpsest-reference.jpg | | | tall
