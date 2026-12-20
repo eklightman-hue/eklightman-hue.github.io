@@ -102,7 +102,7 @@ def main():
     s = block(s, 'works', works)
     open('index.html', 'w', encoding='utf-8').write(s)
     today = datetime.date.today().isoformat()
-    open('sitemap.xml', 'w').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>{SITE}</loc><lastmod>{today}</lastmod></url>\n  <url><loc>{SITE}producer/</loc><lastmod>{today}</lastmod></url>\n</urlset>\n')
+    open('sitemap.xml', 'w').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>{SITE}</loc><lastmod>{today}</lastmod></url>\n  <url><loc>{SITE}producer/</loc><lastmod>{today}</lastmod></url>\n  <url><loc>{SITE}services/</loc><lastmod>{today}</lastmod></url>\n</urlset>\n')
     print('seo: %d tabs, %d works, %d links in sameAs' % (len(tabs), sum(len(t['works']) for t in tabs), len(person['sameAs'])))
 
 if __name__ == '__main__':

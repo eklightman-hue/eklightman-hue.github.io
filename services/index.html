@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eugene K. — 3D Production Studio Services</title>
+<meta name="description" content="A small 3D production studio for brands and agencies: product launch films and renders, monthly ad creatives, FOOH and 3D billboards, AI ads. Pricing open to discussion.">
+<link rel="canonical" href="https://noctulake.com/services/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://noctulake.com/services/">
+<meta property="og:title" content="Eugene K. — 3D Production Studio Services">
+<meta property="og:description" content="A small 3D production studio for brands and agencies: product launch films and renders, monthly ad creatives, FOOH and 3D billboards, AI ads. Pricing open to discussion.">
+<meta property="og:site_name" content="Eugene K.">
+<meta property="og:image" content="https://noctulake.com/media/og-producer-times-square.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Unbounded";font-weight:200 900;font-display:swap;src:url(../fonts/unbounded.woff2) format("woff2")}
+@font-face{font-family:"DM Sans";font-weight:100 1000;font-display:swap;src:url(../fonts/dm-sans.woff2) format("woff2")}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f0f0f);--ink:light-dark(#111,#eee);--muted:light-dark(#777,#8c8c8c);--line:light-dark(#ececec,#222);--tile:light-dark(#f4f4f4,#1a1a1a);--pink:#ff335f;--pink-soft:light-dark(#fff0f3,#2a1219);--font:"DM Sans",system-ui,sans-serif;--display:"Unbounded",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--font);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 clamp(20px,5vw,48px)}
+header{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+.top{display:flex;justify-content:space-between;align-items:center;height:60px}
+.logo{font:600 17px var(--display);text-decoration:none}
+.nav a{margin-left:20px;text-decoration:none;font-weight:500}
+.nav a.cta{color:var(--pink)}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.15;margin:0}
+.hero{padding-top:clamp(56px,10vw,120px);padding-bottom:48px}
+.kicker{color:var(--pink);font-weight:600;letter-spacing:.04em;text-transform:uppercase;font-size:13px;margin:0 0 18px}
+.hero h1{font-size:clamp(32px,5.4vw,60px);max-width:15ch}
+.hero p.lead{font-size:clamp(17px,2vw,20px);max-width:58ch;margin:24px 0 32px;color:var(--ink)}
+.btns a{display:inline-block;padding:13px 22px;border-radius:999px;text-decoration:none;font-weight:600;margin:0 10px 10px 0}
+.btn-main{background:var(--pink);color:#fff}
+.btn-alt{border:1px solid var(--line)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+section>.wrap>h2{font-size:clamp(22px,3vw,30px);margin-bottom:28px}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.num{background:var(--tile);border-radius:18px;padding:24px}
+.num b{display:block;font:600 clamp(30px,4vw,42px) var(--display);color:var(--pink);margin-bottom:6px}
+.case{display:grid;grid-template-columns:1fr;gap:20px;padding:28px 0;border-bottom:1px solid var(--line)}
+.case:last-child{border-bottom:0}
+.case.has-media{grid-template-columns:minmax(0,1fr) 260px;align-items:start}
+.case h3{font-size:clamp(18px,2.2vw,22px);margin-bottom:6px}
+.case .meta{color:var(--muted);font-size:14px;margin:0 0 12px}
+.case p{margin:0 0 10px;max-width:62ch}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tags span{background:var(--pink-soft);color:var(--pink);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600}
+.case video{width:100%;border-radius:16px;background:var(--tile);aspect-ratio:9/16;object-fit:cover}
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
+ol.steps li{counter-increment:s;background:var(--tile);border-radius:18px;padding:20px}
+ol.steps li::before{content:counter(s,decimal-leading-zero);display:block;font:600 14px var(--display);color:var(--pink);margin-bottom:8px}
+ol.steps b{display:block;margin-bottom:4px}
+.about p{max-width:62ch}
+.contact a{display:inline-block;margin:0 18px 10px 0;font-weight:600}
+footer{padding:32px 0 48px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+.case video.wide{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;background:var(--tile)}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.gallery video{width:100%;border-radius:16px;background:var(--tile);aspect-ratio:9/16;object-fit:cover}
+.gallery figure{margin:0}.gallery figcaption{color:var(--muted);font-size:13px;margin-top:6px}
+#cosmetics .lede{color:var(--muted);margin:0 0 20px}
+.case .stack{display:grid;gap:14px}
+.hands{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.hands figure{margin:0}.hands figure:first-child{grid-column:1/-1}.hands video{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;background:var(--tile);display:block}.hands figcaption{color:var(--muted);font-size:13px;margin-top:6px}#hands-on .lede{color:var(--muted);margin:0 0 20px}
+.pair{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.pair video{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;background:var(--tile)}
+.pair figure{margin:0}.pair figcaption{color:var(--muted);font-size:13px;margin-top:6px}
+@media (max-width:720px){.nums{grid-template-columns:1fr}.pair{grid-template-columns:1fr}.hands{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(3,1fr);gap:8px}.gallery video{border-radius:10px}.case.has-media{grid-template-columns:1fr}.case video{max-width:280px}.nav a:not(.cta){display:none}}
+.pkgs{display:grid;gap:0}
+.pkg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;padding:36px 0;border-bottom:1px solid var(--line);align-items:start}
+.pkg:last-child{border-bottom:0}
+.pkg .no{font:600 14px var(--display);color:var(--pink);margin:0 0 10px}
+.pkg h3{font-size:clamp(22px,2.8vw,28px);margin-bottom:12px}
+.pkg ul{margin:0 0 14px;padding-left:18px}.pkg li{margin-bottom:4px}
+.pkg .proof{color:var(--muted);font-size:14px;margin:0}
+.pkg .media3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pkg .media2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.pkg video,.pkg img{width:100%;display:block;border-radius:14px;background:var(--tile);object-fit:cover}
+.pkg .v{aspect-ratio:9/16}.pkg .w{aspect-ratio:16/9}.pkg .sq{aspect-ratio:1/1}
+.price{background:var(--tile);border-radius:18px;padding:24px;max-width:62ch}
+@media (max-width:720px){.pkg{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+  <a class="logo" href="../">Eugene K.</a>
+  <nav class="nav"><a href="../">Portfolio</a><a href="#packages">Packages</a><a class="cta" href="#contact">Contact</a></nav>
+</div></header>
+
+<main>
+<div class="wrap hero">
+  <p class="kicker">3D production studio · Brands and agencies</p>
+  <h1>Product videos, renders and ads, ready to run</h1>
+  <p class="lead">A small production studio built around 3D. I assemble and lead a team of 3–4 for each project and do the CGI myself, so you get one contact from brief to final files. Pick a package below, and we shape it around your product.</p>
+  <div class="btns"><a class="btn-main" href="https://t.me/noctulake">Discuss a project</a><a class="btn-alt" href="#packages">See packages</a></div>
+</div>
+
+<section id="packages"><div class="wrap">
+  <h2>Packages</h2>
+  <div class="pkgs">
+
+  <article class="pkg">
+    <div>
+      <p class="no">01</p>
+      <h3>Product launch</h3>
+      <ul><li>A 3D product film for the launch</li><li>5–10 product renders for your website and store</li><li>Cuts for every placement: site, marketplace, social</li></ul>
+      <p class="proof">Recent work: Aigner Timepieces, DanForce, Elpis Gold, Domus Savage jewellery.</p>
+    </div>
+    <div class="media2">
+      <video class="w" src="../media/web/aigner-timepieces.mp4" poster="../media/web/aigner-timepieces.webp" autoplay muted loop playsinline preload="metadata" aria-label="Aigner watch 3D product animation"></video>
+      <video class="w" src="../media/web/danforce.mp4" poster="../media/web/danforce.webp" autoplay muted loop playsinline preload="metadata" aria-label="DanForce Bold-S headlamp 3D product animation"></video>
+      <img class="sq" src="../media/web/render-elpis-gold.webp" alt="Elpis Gold 3D product render" loading="lazy">
+      <img class="sq" src="../media/web/render-bracelets-hero.webp" alt="Domus Savage bracelets 3D jewellery render" loading="lazy">
+    </div>
+  </article>
+
+  <article class="pkg">
+    <div>
+      <p class="no">02</p>
+      <h3>Monthly creatives</h3>
+      <ul><li>8–12 short ad videos every month</li><li>Vertical and square formats for social ads</li><li>A steady monthly subscription instead of one-off orders</li></ul>
+      <p class="proof">Recent work: iS Clinical 12 Days of Giveaways, twelve CGI videos, one a day from December 13 to 24, about 122K views on the brand's Instagram.</p>
+    </div>
+    <div class="media3">
+      <video class="v" src="../media/web/isclinical-giveaway-announcement.mp4" poster="../media/web/isclinical-giveaway-announcement.webp" autoplay muted loop playsinline preload="metadata" aria-label="iS Clinical 12 Days of Giveaways announcement"></video>
+      <video class="v" src="../media/web/isclinical-giveaway-day01.mp4" poster="../media/web/isclinical-giveaway-day01.webp" autoplay muted loop playsinline preload="metadata" aria-label="iS Clinical 12 Days of Giveaways, day 1"></video>
+      <video class="v" src="../media/web/isclinical-giveaway-day12.mp4" poster="../media/web/isclinical-giveaway-day12.webp" autoplay muted loop playsinline preload="metadata" aria-label="iS Clinical 12 Days of Giveaways, day 12"></video>
+    </div>
+  </article>
+
+  <article class="pkg">
+    <div>
+      <p class="no">03</p>
+      <h3>FOOH and 3D billboards</h3>
+      <ul><li>Fake-out-of-home CGI: your product, giant, in a real city</li><li>Anamorphic 3D content for LED screens</li><li>Delivered in the exact format of the screen or the feed</li></ul>
+      <p class="proof">Recent work: Angelina Bakery 3D spot, on air in Times Square. iS Clinical CGI reels at the Eiffel Tower and the Arc de Triomphe for Paris Fashion Week.</p>
+    </div>
+    <div class="media2">
+      <video class="v" src="../media/web/angelina-times-square.mp4" poster="../media/web/angelina-times-square.webp" autoplay muted loop playsinline preload="metadata" aria-label="Angelina Bakery 3D spot on the LED screen in Times Square"></video>
+      <video class="v" src="../media/web/isclinical-eiffel-seine.mp4" poster="../media/web/isclinical-eiffel-seine.webp" autoplay muted loop playsinline preload="metadata" aria-label="iS Clinical serum by the Eiffel Tower, CGI reel"></video>
+    </div>
+  </article>
+
+  <article class="pkg">
+    <div>
+      <p class="no">04</p>
+      <h3>AI ads</h3>
+      <ul><li>UGC-style ad videos</li><li>AI presenters and avatars talking about your product</li><li>Fast turnaround and many versions to test</li></ul>
+      <p class="proof">Recent work: AI beauty and perfume ads, AI presenter videos.</p>
+    </div>
+    <div class="media3">
+      <video class="v" src="../media/web/ai-presenter-1.mp4" poster="../media/web/ai-presenter-1.webp" autoplay muted loop playsinline preload="metadata" aria-label="AI presenter talking head"></video>
+      <video class="v" src="../media/web/ai-black-yellow-cream.mp4" poster="../media/web/ai-black-yellow-cream.webp" autoplay muted loop playsinline preload="metadata" aria-label="Black and Yellow Cream, AI beauty ad"></video>
+      <video class="v" src="../media/web/ai-presenter-2.mp4" poster="../media/web/ai-presenter-2.webp" autoplay muted loop playsinline preload="metadata" aria-label="AI presenter talking head 2"></video>
+    </div>
+  </article>
+
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Pricing</h2>
+  <div class="price">Every package is priced to the project: product, number of videos, deadline. Pricing is open to discussion. Send a short brief and you get a plan and a quote.</div>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap">
+  <h2>Tell me about your product</h2>
+  <a href="mailto:noctulawork@gmail.com">noctulawork@gmail.com</a>
+  <a href="https://t.me/noctulake">Telegram</a>
+  <a href="https://www.linkedin.com/in/eknoctula/">LinkedIn</a>
+  <a href="https://www.upwork.com/freelancers/~0177b6b767ed53a4f9">Upwork</a>
+</div></section>
+</main>
+
+<footer><div class="wrap">Full portfolio at <a href="../">noctulake.com</a>. View count as shown on iS Clinical's Instagram, December 2026.</div></footer>
+</body>
+</html>
