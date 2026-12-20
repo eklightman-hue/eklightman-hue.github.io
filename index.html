@@ -26,9 +26,9 @@
 <meta name="claude:search" content="A minimal, white portfolio website for a motion designer with pink accents, a showreel at the top and tabs for 3D animation and video editing. Each tab shows a grid of works, with the first one large; clicking a work opens the video or image in a viewer. Works are listed in one plain text file, so new ones are added by pasting a link.">
 <link rel="preload" href="fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="media/manifest.json?v=20261220a" as="fetch" crossorigin>
+<link rel="preload" href="media/manifest.json?v=20261220b" as="fetch" crossorigin>
 <script>window.EARLY={};for(const f of ['works.txt'])window.EARLY[f]=fetch(''+f,{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.text()});if(!location.hash){const l=document.createElement('link');l.rel='preload';l.as='image';l.href='media/web/aigner-timepieces.webp';l.fetchPriority='high';document.head.appendChild(l)}</script>
-<link rel="stylesheet" href="style.css?v=20261220a">
+<link rel="stylesheet" href="style.css?v=20261220b">
 </head>
 <body>
 <header class="top">
@@ -49,6 +49,8 @@
   <section class="reel wrap" id="reel" hidden></section>
 
   <section class="offer wrap" id="offer" hidden></section>
+
+  <div class="wrap svc-cta"><a class="svc-btn" href="services/">Services &amp; packages</a></div>
 
   <nav class="tabs" aria-label="Sections">
     <div class="wrap tabs-bar">
@@ -83,6 +85,17 @@
 </div></noscript>
 <!--/seo:works-->
   </section>
+  <section class="wrap svc-teaser" aria-labelledby="svc-h">
+    <h2 id="svc-h">Work with my studio</h2>
+    <p class="svc-sub">Ready-made packages for brands and agencies. Pricing is open to discussion.</p>
+    <div class="svc-cards">
+      <a class="svc-card" href="services/#launch"><b>01</b><h3>Product launch</h3><p>A 3D product film plus 5–10 renders for your site and store.</p></a>
+      <a class="svc-card" href="services/#monthly"><b>02</b><h3>Monthly creatives</h3><p>8–12 short ad videos every month, on subscription.</p></a>
+      <a class="svc-card" href="services/#fooh"><b>03</b><h3>FOOH and 3D billboards</h3><p>Your product, giant, in a real city, and anamorphic LED content.</p></a>
+      <a class="svc-card" href="services/#ai"><b>04</b><h3>AI ads</h3><p>UGC-style videos and AI presenters for fast testing.</p></a>
+    </div>
+    <a class="svc-btn" href="services/">See all packages</a>
+  </section>
 </main>
 
 <footer class="foot" id="contact">
@@ -103,6 +116,6 @@
   </div>
 </dialog>
 
-<script src="app.js?v=20261220a"></script>
+<script src="app.js?v=20261220b"></script>
 </body>
 </html>

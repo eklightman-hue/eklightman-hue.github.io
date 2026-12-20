@@ -72,6 +72,7 @@ footer{padding:32px 0 48px;color:var(--muted);font-size:13px;border-top:1px soli
 .pkgs{display:grid;gap:0}
 .pkg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;padding:36px 0;border-bottom:1px solid var(--line);align-items:start}
 .pkg:last-child{border-bottom:0}
+.pkg{scroll-margin-top:72px}
 .pkg .no{font:600 14px var(--display);color:var(--pink);margin:0 0 10px}
 .pkg h3{font-size:clamp(22px,2.8vw,28px);margin-bottom:12px}
 .pkg ul{margin:0 0 14px;padding-left:18px}.pkg li{margin-bottom:4px}
@@ -102,7 +103,7 @@ footer{padding:32px 0 48px;color:var(--muted);font-size:13px;border-top:1px soli
   <h2>Packages</h2>
   <div class="pkgs">
 
-  <article class="pkg">
+  <article class="pkg" id="launch">
     <div>
       <p class="no">01</p>
       <h3>Product launch</h3>
@@ -117,7 +118,7 @@ footer{padding:32px 0 48px;color:var(--muted);font-size:13px;border-top:1px soli
     </div>
   </article>
 
-  <article class="pkg">
+  <article class="pkg" id="monthly">
     <div>
       <p class="no">02</p>
       <h3>Monthly creatives</h3>
@@ -131,7 +132,7 @@ footer{padding:32px 0 48px;color:var(--muted);font-size:13px;border-top:1px soli
     </div>
   </article>
 
-  <article class="pkg">
+  <article class="pkg" id="fooh">
     <div>
       <p class="no">03</p>
       <h3>FOOH and 3D billboards</h3>
@@ -144,7 +145,7 @@ footer{padding:32px 0 48px;color:var(--muted);font-size:13px;border-top:1px soli
     </div>
   </article>
 
-  <article class="pkg">
+  <article class="pkg" id="ai">
     <div>
       <p class="no">04</p>
       <h3>AI ads</h3>
