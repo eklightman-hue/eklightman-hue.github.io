@@ -289,7 +289,7 @@
     } else {
       $('mail').textContent = '';
     }
-    const nets = [['instagram', 'Instagram'], ['linkedin', 'LinkedIn'], ['contra', 'Contra'], ['upwork', 'Upwork'], ['behance', 'Behance'], ['vimeo', 'Vimeo'], ['youtube', 'YouTube'], ['x', 'X'], ['telegram', 'Telegram'], ['artstation', 'ArtStation']];
+    const nets = [['instagram', 'Instagram'], ['linkedin', 'LinkedIn'], ['contra', 'Contra'], ['upwork', 'Upwork'], ['behance', 'Behance'], ['vimeo', 'Vimeo'], ['youtube', 'YouTube'], ['x', 'X'], ['telegram', 'Telegram'], ['whatsapp', 'WhatsApp'], ['artstation', 'ArtStation']];
     $('links').innerHTML = nets.filter(([k]) => safe(s[k] || ''))
       .map(([k, label]) => `<a href="${esc(s[k])}" target="_blank" rel="noopener">${label}</a>`).join('');
 

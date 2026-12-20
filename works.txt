@@ -40,6 +40,7 @@ offer: My name is Eugene, I create | 3D Product Animation | SaaS Animation | VFX
 mascot: off
 email: noctulawork@gmail.com
 telegram: https://t.me/noctulake
+whatsapp: https://wa.me/995574256214
 instagram: https://www.instagram.com/noctulake/
 linkedin: https://www.linkedin.com/in/eknoctula/
 contra: https://contra.com/eugene_k_diimecik
