@@ -26,9 +26,9 @@
 <meta name="claude:search" content="A minimal, white portfolio website for a motion designer with pink accents, a showreel at the top and tabs for 3D animation and video editing. Each tab shows a grid of works, with the first one large; clicking a work opens the video or image in a viewer. Works are listed in one plain text file, so new ones are added by pasting a link.">
 <link rel="preload" href="fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="media/manifest.json?v=20261220b" as="fetch" crossorigin>
+<link rel="preload" href="media/manifest.json?v=20261220c" as="fetch" crossorigin>
 <script>window.EARLY={};for(const f of ['works.txt'])window.EARLY[f]=fetch(''+f,{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.text()});if(!location.hash){const l=document.createElement('link');l.rel='preload';l.as='image';l.href='media/web/aigner-timepieces.webp';l.fetchPriority='high';document.head.appendChild(l)}</script>
-<link rel="stylesheet" href="style.css?v=20261220b">
+<link rel="stylesheet" href="style.css?v=20261220c">
 </head>
 <body>
 <header class="top">
@@ -50,7 +50,7 @@
 
   <section class="offer wrap" id="offer" hidden></section>
 
-  <div class="wrap svc-cta"><a class="svc-btn" href="services/">Services &amp; packages</a></div>
+  <div class="wrap svc-cta" id="svc-cta"><p class="svc-ask">Need a 3D video for your product?</p><a class="svc-btn svc-hot" href="services/">See packages &amp; services</a></div>
 
   <nav class="tabs" aria-label="Sections">
     <div class="wrap tabs-bar">
@@ -94,8 +94,13 @@
       <a class="svc-card" href="services/#fooh"><b>03</b><h3>FOOH and 3D billboards</h3><p>Your product, giant, in a real city, and anamorphic LED content.</p></a>
       <a class="svc-card" href="services/#ai"><b>04</b><h3>AI ads</h3><p>UGC-style videos and AI presenters for fast testing.</p></a>
     </div>
-    <a class="svc-btn" href="services/">See all packages</a>
+    <a class="svc-btn svc-hot" href="services/">See all packages</a>
   </section>
+  <a class="svc-float" id="svc-float" href="services/" aria-label="See studio packages">Packages</a>
+  <script>
+  // The floating Packages button shows once the top button has scrolled away, and hides at the packages block
+  (function(){var f=document.getElementById('svc-float'),top=document.getElementById('svc-cta'),end=document.querySelector('.svc-teaser');if(!f||!top||!('IntersectionObserver' in window))return;var a=true,b=false;var set=function(){f.classList.toggle('on',!a&&!b)};new IntersectionObserver(function(e){a=e[0].isIntersecting||e[0].boundingClientRect.top>0;set()}).observe(top);new IntersectionObserver(function(e){b=e[0].isIntersecting;set()}).observe(end)})();
+  </script>
 </main>
 
 <footer class="foot" id="contact">
@@ -116,6 +121,6 @@
   </div>
 </dialog>
 
-<script src="app.js?v=20261220b"></script>
+<script src="app.js?v=20261220c"></script>
 </body>
 </html>
