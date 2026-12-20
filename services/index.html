@@ -72,7 +72,7 @@ footer{padding:32px 0 48px;color:var(--muted);font-size:13px;border-top:1px soli
 .pkgs{display:grid;gap:0}
 .pkg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;padding:36px 0;border-bottom:1px solid var(--line);align-items:start}
 .pkg:last-child{border-bottom:0}
-.pkg{scroll-margin-top:72px}
+.pkg{scroll-margin-top:16px}
 .pkg .no{font:600 14px var(--display);color:var(--pink);margin:0 0 10px}
 .pkg h3{font-size:clamp(22px,2.8vw,28px);margin-bottom:12px}
 .pkg ul{margin:0 0 14px;padding-left:18px}.pkg li{margin-bottom:4px}
@@ -83,13 +83,14 @@ footer{padding:32px 0 48px;color:var(--muted);font-size:13px;border-top:1px soli
 .pkg .v{aspect-ratio:9/16}.pkg .w{aspect-ratio:16/9}.pkg .sq{aspect-ratio:1/1}
 .price{background:var(--tile);border-radius:18px;padding:24px;max-width:62ch}
 @media (max-width:720px){.pkg{grid-template-columns:1fr}}
+.backbar{padding-top:24px}.backbar.bottom{padding:8px clamp(20px,5vw,48px) 32px}
+.back{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line);text-decoration:none;font-weight:600}
+.back:hover{border-color:var(--pink);color:var(--pink)}
+.hero{padding-top:clamp(32px,6vw,72px)}
 </style>
 </head>
 <body>
-<header><div class="wrap top">
-  <a class="logo" href="../">Eugene K.</a>
-  <nav class="nav"><a href="../">Portfolio</a><a href="#packages">Packages</a><a class="cta" href="#contact">Contact</a></nav>
-</div></header>
+<div class="wrap backbar"><a class="back" href="../">← Back to portfolio</a></div>
 
 <main>
 <div class="wrap hero">
@@ -176,6 +177,7 @@ footer{padding:32px 0 48px;color:var(--muted);font-size:13px;border-top:1px soli
 </div></section>
 </main>
 
+<div class="wrap backbar bottom"><a class="back" href="../">← Back to portfolio</a></div>
 <footer><div class="wrap">Full portfolio at <a href="../">noctulake.com</a>. View count as shown on iS Clinical's Instagram, December 2026.</div></footer>
 </body>
 </html>
