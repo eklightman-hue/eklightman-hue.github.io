@@ -271,3 +271,12 @@ img,video,iframe{display:block}
 .svc-float.on{opacity:1;transform:none;pointer-events:auto}
 .svc-float:hover{background:#e6204c}
 @media(prefers-reduced-motion:reduce){.svc-btn.svc-hot,.svc-float{animation:none}.svc-float{transition:none}}
+
+/* Header Services link as an outlined pink pill with a pulsing ring and a small badge, next to the filled Contact button */
+.top-links .svc{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px 0 20px;border-radius:999px;border:1.5px solid var(--pink);color:var(--pink);font:600 14px/1 var(--display);animation:svcpulse 2.4s ease-in-out infinite;transition:background .15s,color .15s}
+.top-links .svc:hover{background:var(--pink);color:#fff;animation-play-state:paused}
+.svc-badge{font:700 10px/1 var(--display);letter-spacing:.06em;text-transform:uppercase;background:var(--pink);color:#fff;border-radius:999px;padding:4px 7px}
+.top-links .svc:hover .svc-badge{background:#fff;color:var(--pink)}
+.hire{animation:svcpulse 2.4s ease-in-out 1.2s infinite}
+@media(max-width:420px){.svc-badge{display:none}.top-links .svc{padding:0 14px}}
+@media(prefers-reduced-motion:reduce){.top-links .svc,.hire{animation:none}}
