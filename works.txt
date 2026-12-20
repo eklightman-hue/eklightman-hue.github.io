@@ -75,15 +75,9 @@ Zip Superagents — SaaS Video | media/mg-zip-superagents.mp4 | Studio: Motion G
 LinkSquares — SaaS Video | media/mg-linksquares.mp4 | Studio: Motion Graphix | media/mg-linksquares.jpg | half
 
 [3D Renders]
-## 3D Product Renders
-Skynova Vitamin C Serum — 3D Product Render | media/render-skynova-serum.jpg | | | tall
-Shalimar Perfume — 3D Product Render | media/render-shalimar-perfume.jpg | | | tall
-Smartwatch — 3D Product Render | media/render-smartwatch.jpg | | | tall
-Elpis Gold — 3D Product Render | media/render-elpis-gold.jpg | | | quarter
-VidaGlow Supplements — 3D Product Render | media/render-vidaglow.jpg | | | quarter
-Ahomelas Face Cream — 3D Product Render | media/render-ahomelas-cream.jpg | | | quarter
-Lip Stick — 3D Product Render | media/render-lip-stick.jpg | | | quarter
-## 3D Jewellery Renders
+Elpis Gold — 3D Product Render | media/render-elpis-gold.jpg | | | tall
+VidaGlow Supplements — 3D Product Render | media/render-vidaglow.jpg | | | tall
+Lip Stick — 3D Product Render | media/render-lip-stick.jpg | | | tall
 Domus Savage Bracelets — 3D Jewellery Render | media/render-bracelets-hero.jpg | | | full
 Domus Savage Clear Bracelet — 3D Jewellery Render | media/render-bracelet-clear.jpg | | | tall
 Domus Savage Light Blue Bracelet — 3D Jewellery Render | media/render-bracelet-light-blue.jpg | | | tall
