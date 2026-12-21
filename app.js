@@ -379,14 +379,15 @@
 function offer(s) {
   const box = document.getElementById('offer');
   if (!box) return;
-  const parts = (s.client ? '' : s.offer || '').split('|').map((x) => x.trim()).filter(Boolean);
-  box.hidden = parts.length < 2;
+  // "offer: lead | word | word": the lead stays put (it can be empty), the words roll
+  const parts = (s.client ? '' : s.offer || '').split('|').map((x) => x.trim());
+  const lead = parts[0] || '', words = parts.slice(1).filter(Boolean);
+  box.hidden = !words.length;
   if (box.hidden) return;
-  const [lead, ...words] = parts;
   const e = (t) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   // with no big heading above, this line is the page's h1
   const tag = document.getElementById('name') && !document.getElementById('name').hidden ? 'p' : 'h1';
-  box.innerHTML = `<${tag} class="offer-line"><span class="sr">${e(lead + ' ' + words.join(', '))}</span><span aria-hidden="true"><span class="offer-lead">${e(lead)}</span> <span class="roll"><span class="flip">${e(words[0])}</span><canvas class="px"></canvas></span></span></${tag}>`;
+  box.innerHTML = `<${tag} class="offer-line"><span class="sr">${e((lead ? lead + ' ' : '') + words.join(', '))}</span><span aria-hidden="true">${lead ? `<span class="offer-lead">${e(lead)}</span> ` : ''}<span class="roll"><span class="flip">${e(words[0])}</span><canvas class="px"></canvas></span></span></${tag}>`;
   const roll = box.querySelector('.roll'), flip = box.querySelector('.flip'), cv = box.querySelector('.px');
   const ctx = cv.getContext ? cv.getContext('2d') : null;
   const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
