@@ -78,17 +78,18 @@ Sauna by Wordware — SaaS Video | media/mg-sauna-wordware.mp4 | Studio: Motion 
 Zip Superagents — SaaS Video | media/mg-zip-superagents.mp4 | Studio: Motion Graphix | media/mg-zip-superagents.jpg | half
 LinkSquares — SaaS Video | media/mg-linksquares.mp4 | Studio: Motion Graphix | media/mg-linksquares.jpg | half
 
-[3D Renders]
-Elpis Gold — 3D Product Render | media/render-elpis-gold.jpg | | | tall
-VidaGlow Supplements — 3D Product Render | media/render-vidaglow.jpg | | | tall
-Lip Stick — 3D Product Render | media/render-lip-stick.jpg | | | tall
-Domus Savage Bracelets — 3D Jewellery Render | media/render-bracelets-hero.jpg | | | full
-Domus Savage Clear Bracelet — 3D Jewellery Render | media/render-bracelet-clear.jpg | | | tall
-Domus Savage Light Blue Bracelet — 3D Jewellery Render | media/render-bracelet-light-blue.jpg | | | tall
-Domus Savage Pink Bracelet — 3D Jewellery Render | media/pink-bracelet.jpg | | | tall
-Domus Savage Clasp, Clear — Engraving Detail | media/render-clasp-clear.jpg | |
-Domus Savage Clasp, Light Blue — Engraving Detail | media/render-clasp-blue.jpg | |
-Domus Savage Clasp, Pink — Engraving Detail | media/pink-bracelet-clasp.jpg | |
+# Вкладка 3D Renders убрана с сайта 21 декабря. Чтобы вернуть, убери "# " в начале строк ниже.
+# [3D Renders]
+# Elpis Gold — 3D Product Render | media/render-elpis-gold.jpg | | | tall
+# VidaGlow Supplements — 3D Product Render | media/render-vidaglow.jpg | | | tall
+# Lip Stick — 3D Product Render | media/render-lip-stick.jpg | | | tall
+# Domus Savage Bracelets — 3D Jewellery Render | media/render-bracelets-hero.jpg | | | full
+# Domus Savage Clear Bracelet — 3D Jewellery Render | media/render-bracelet-clear.jpg | | | tall
+# Domus Savage Light Blue Bracelet — 3D Jewellery Render | media/render-bracelet-light-blue.jpg | | | tall
+# Domus Savage Pink Bracelet — 3D Jewellery Render | media/pink-bracelet.jpg | | | tall
+# Domus Savage Clasp, Clear — Engraving Detail | media/render-clasp-clear.jpg | |
+# Domus Savage Clasp, Light Blue — Engraving Detail | media/render-clasp-blue.jpg | |
+# Domus Savage Clasp, Pink — Engraving Detail | media/pink-bracelet-clasp.jpg | |
 
 [3D Billboards & VFX]
 Anamorphic 3D Billboard — Tropical Room | media/anamorphic-billboard.mp4 | | media/anamorphic-billboard.jpg | quarter
