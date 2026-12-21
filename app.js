@@ -133,7 +133,7 @@
   }
 
   // Old tab links keep working after tabs were merged
-  const ALIAS = { '3d-animation': 'animation-for-business', 'saas-animation': 'animation-for-business', 'ai-video': 'motion-design' };
+  const ALIAS = { '3d-animation': 'animation-for-business', 'ai-video': 'motion-design' };
   function show(slugName) {
     if (!DATA || !DATA.tabs.length) return;
     slugName = ALIAS[slugName] || slugName;
