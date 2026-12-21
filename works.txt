@@ -129,7 +129,8 @@ Outdoor Lifestyle — AI Brand Film | media/ai-outdoor-film.mp4 | | media/ai-out
 App Logo Reveal — AI Animation | media/ai-app-logo.mp4 | | media/ai-app-logo.jpg | tall
 AI Presenter — Talking Head | media/ai-presenter-1.mp4 | | media/ai-presenter-1.jpg | tall
 AI Presenter — Talking Head 2 | media/ai-presenter-2.mp4 | | media/ai-presenter-2.jpg | tall
-## Video Editing
+
+[Video Editing]
 Editor Pricing Explained — Vertical Edit | media/editing-editor-pricing.mp4 | | media/editing-editor-pricing.jpg | tall
 Stadium Before & After — Vertical Edit | media/editing-stadium-before-after.mp4 | | media/editing-stadium-before-after.jpg | tall
 Editor Intro — Vertical Edit | media/editing-intro-vertical.mp4 | | media/editing-intro-vertical.jpg | tall
