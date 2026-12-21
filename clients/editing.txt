@@ -1,0 +1,6 @@
+# Страница noctulake.com/editing: Motion Design и Video Editing целиком из works.txt.
+# На главной эти вкладки скрыты строкой elsewhere: в [site] works.txt.
+
+[Motion Design]
+
+[Video Editing]

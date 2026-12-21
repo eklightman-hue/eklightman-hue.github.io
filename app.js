@@ -344,7 +344,18 @@
     .then(async (t) => {
       MAN = await manifest;
       const main = parse(t);
-      if (!/^[a-z0-9][a-z0-9-]{0,60}$/.test(who)) return render(main);
+      if (!/^[a-z0-9][a-z0-9-]{0,60}$/.test(who)) {
+        // "elsewhere: page | Tab | Tab" in [site]: those tabs live on their own page, not on the main one
+        const [page, ...names] = (main.site.elsewhere || '').split('|').map((x) => x.trim());
+        if (page && /^[a-z0-9-]+$/.test(page) && names.length) {
+          const off = main.tabs.filter((x) => names.some((n) => n.toLowerCase() === x.name.toLowerCase())).map((x) => x.slug);
+          const h = decodeURIComponent(location.hash.slice(1));
+          const hs = ({ 'ai-video': 'motion-design' })[h] || h;
+          if (off.includes(hs)) { location.replace(page + '/#' + hs); return; }
+          main.tabs = main.tabs.filter((x) => !off.includes(x.slug));
+        }
+        return render(main);
+      }
       try {
         const data = personal(main, parse(await get(`clients/${who}.txt`)));
         render(data);

@@ -46,6 +46,8 @@ def block(s, name, body):
 
 def main():
     site, tabs = parse(open('works.txt', encoding='utf-8').read())
+    off = [x.strip().lower() for x in site.get('elsewhere', '').split('|')[1:] if x.strip()]
+    tabs = [x for x in tabs if x['name'].lower() not in off]
     e = lambda t: html.escape(t, quote=True)
     name = site.get('name') or 'Portfolio'
     title = site.get('title') or name
@@ -102,7 +104,7 @@ def main():
     s = block(s, 'works', works)
     open('index.html', 'w', encoding='utf-8').write(s)
     today = datetime.date.today().isoformat()
-    open('sitemap.xml', 'w').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>{SITE}</loc><lastmod>{today}</lastmod></url>\n  <url><loc>{SITE}producer/</loc><lastmod>{today}</lastmod></url>\n  <url><loc>{SITE}services/</loc><lastmod>{today}</lastmod></url>\n</urlset>\n')
+    open('sitemap.xml', 'w').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>{SITE}</loc><lastmod>{today}</lastmod></url>\n  <url><loc>{SITE}producer/</loc><lastmod>{today}</lastmod></url>\n  <url><loc>{SITE}services/</loc><lastmod>{today}</lastmod></url>\n  <url><loc>{SITE}editing/</loc><lastmod>{today}</lastmod></url>\n</urlset>\n')
     print('seo: %d tabs, %d works, %d links in sameAs' % (len(tabs), sum(len(t['works']) for t in tabs), len(person['sameAs'])))
 
 if __name__ == '__main__':

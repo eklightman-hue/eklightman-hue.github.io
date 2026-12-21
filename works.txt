@@ -41,6 +41,8 @@ mascot: off
 email: noctulawork@gmail.com
 telegram: https://t.me/noctulake
 whatsapp: https://wa.me/995574256214
+# elsewhere: папка страницы | вкладки, которые показываются только там, а не на главной
+elsewhere: editing | Motion Design | Video Editing
 instagram: https://www.instagram.com/noctulake/
 linkedin: https://www.linkedin.com/in/eknoctula/
 contra: https://contra.com/eugene_k_diimecik
