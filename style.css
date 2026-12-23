@@ -275,3 +275,7 @@ img,video,iframe{display:block}
 /* Contact button in the header pulses softly */
 .hire{animation:svcpulse 2.4s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){.hire{animation:none}}
+
+/* The rolling word is centred by flex, so even a word wider than its box stays centred instead of running off to the right */
+.roll{display:flex;justify-content:center;align-items:flex-start;width:100%;text-align:center}
+.flip{flex:none;letter-spacing:0;margin:0}
