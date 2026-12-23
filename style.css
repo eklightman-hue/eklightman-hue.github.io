@@ -280,4 +280,4 @@ img,video,iframe{display:block}
 .roll{display:flex;justify-content:center;align-items:flex-start;width:100%;text-align:center}
 .flip{flex:none;letter-spacing:0;margin:0}
 /* Less empty space above the rolling word, so the gap above it matches the gap below it to the tabs */
-.offer{padding-top:clamp(4px,1vw,12px)}
+.offer{padding-top:clamp(16px,2.2vw,40px)}
