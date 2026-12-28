@@ -58,10 +58,9 @@ Aigner Timepieces — 3D Product Animation | media/aigner-timepieces.mp4 | | med
 DanForce Bold-S — 3D Product Animation | media/danforce.mp4 | | media/danforce.jpg | big
 Headphones — 3D Product Animation | media/headphones.mp4 | | media/headphones.jpg
 AI-Powered Makeup Mask — 3D Product Animation | media/mask.mp4 | | media/mask.jpg
-Mercedes — 3D TV Spot | media/mercedes.mp4 | | media/mercedes.jpg | half
-Bluecube — 3D Product Animation | media/bluecube.mp4 | | media/bluecube.jpg | half
-Meridian Filling Line — 3D Mechanical Animation | media/meridian.mp4 | | media/meridian.jpg | half
-Tray Transfer Machine — 3D Mechanical Animation | media/tray-transfer.mp4 | | media/tray-transfer.jpg | half
+Bluecube — 3D Product Animation | media/bluecube.mp4 | | media/bluecube.jpg
+Meridian Filling Line — 3D Mechanical Animation | media/meridian.mp4 | | media/meridian.jpg
+Tray Transfer Machine — 3D Mechanical Animation | media/tray-transfer.mp4 | | media/tray-transfer.jpg
 ## Vertical Reels
 Sneakers — 3D Product Animation | media/sneakers.mp4 | | media/sneakers.jpg | quarter
 Piggu — 3D Product Reel | media/piggu.mp4 | | media/piggu.jpg | quarter
@@ -69,6 +68,7 @@ Saffron — Winter 3D Product Reel | media/snow.mp4 | | media/snow.jpg | quarter
 Nivea Aloe & Hydration — 3D Product Reel | media/nivea.mp4 | | media/nivea.jpg | quarter
 
 [Automotive]
+Mercedes — 3D TV Spot | media/mercedes.mp4 | | media/mercedes.jpg | full
 ## Jeep Grand Cherokee Trackhawk
 Jeep Trackhawk — Film | media/trackhawk-film.mp4 | | media/trackhawk-film.jpg | half
 Jeep Trackhawk — Client Clip | media/trackhawk-clip.mp4 | | media/trackhawk-clip.jpg | half
