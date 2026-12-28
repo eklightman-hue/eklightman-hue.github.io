@@ -5,6 +5,7 @@
 title: Eugene K. — Postiz × Grok Bot Opening
 
 [Postiz × Grok Bot]
-## Postiz × Grok Bot — Opening
-Opening — My Part Only | media/peppermint-opening.mp4 | | media/peppermint-opening.jpg | full
-Opening — Inside Your Draft | media/peppermint-opening-in-draft.mp4 | | media/peppermint-opening-in-draft.jpg | full
+## 1. My Opening Only
+Postiz × Grok Bot — Opening, my part (16 s) | media/peppermint-opening.mp4 | Underwater selfie, Memories card, Grok Bot prompt, glitch. | media/peppermint-opening.jpg | full
+## 2. My Opening Inside Your Draft
+Postiz × Grok Bot — Opening + your draft (40 s) | media/peppermint-opening-in-draft.mp4 | My opening placed before "Finding" in your Part 1 draft. | media/peppermint-opening-in-draft.jpg | full
