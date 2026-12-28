@@ -68,6 +68,18 @@ Piggu — 3D Product Reel | media/piggu.mp4 | | media/piggu.jpg | quarter
 Saffron — Winter 3D Product Reel | media/snow.mp4 | | media/snow.jpg | quarter
 Nivea Aloe & Hydration — 3D Product Reel | media/nivea.mp4 | | media/nivea.jpg | quarter
 
+[Automotive]
+## Jeep Grand Cherokee Trackhawk
+Jeep Trackhawk — Film | media/trackhawk-film.mp4 | | media/trackhawk-film.jpg | half
+Jeep Trackhawk — Client Clip | media/trackhawk-clip.mp4 | | media/trackhawk-clip.jpg | half
+Jeep Trackhawk — Mountain Road, Front | media/trackhawk-01-mountain-front.jpg | | | tall
+Jeep Trackhawk — Mountain Road, Rear | media/trackhawk-02-mountain-rear.jpg | | | tall
+Jeep Trackhawk — Mountain Road, Line-Up | media/trackhawk-03-mountain-line-up.jpg | | | tall
+Jeep Trackhawk — Container Port, Front | media/trackhawk-04-port-front.jpg | | | quarter
+Jeep Trackhawk — Container Port, Rear | media/trackhawk-05-port-rear.jpg | | | quarter
+Jeep Trackhawk — Container Port, Wheel Detail | media/trackhawk-06-port-detail.jpg | | | quarter
+Jeep Trackhawk — Container Port, Backlight | media/trackhawk-07-port-backlight.jpg | | | quarter
+
 [SaaS Animation]
 n8n — SaaS Product Video | media/n8n.mp4 | Studio: Really Good Videos | media/n8n.jpg | big
 Dropbox — 3D SaaS Video | media/dropbox.mp4 | | media/dropbox.jpg
