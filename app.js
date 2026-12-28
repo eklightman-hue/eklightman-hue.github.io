@@ -273,11 +273,17 @@
     // An empty role line means no big heading at all
     $('name').innerHTML = esc(s.role || '').replace(/\*([^*]+)\*/g, '<em>$1</em>');
     $('name').hidden = !s.role;
-    document.querySelector('.intro').hidden = !s.role && !s.about;
+    document.querySelector('.intro').hidden = !s.role && !s.about && !safe(s.files || '');
     $('logo').textContent = name;
     $('role').hidden = true;
     $('about').innerHTML = esc(s.about || '').replace(/\*([^*]+)\*/g, '<em>$1</em>');
     $('about').hidden = !s.about;
+    // "files: link" in [site]: a clear button to all source files (for example a Google Drive folder)
+    let fl = document.getElementById('files');
+    if (!fl) { fl = document.createElement('p'); fl.id = 'files'; fl.className = 'files'; $('about').after(fl); }
+    const fu = safe(s.files || '');
+    fl.hidden = !fu;
+    fl.innerHTML = fu ? `<a class="files-btn" href="${esc(fu)}" target="_blank" rel="noopener">${esc(s.files_label || 'All source files')}</a>` : '';
     offer(s);
     if (/^(on|yes|true|1)$/i.test(s.mascot || '') && !document.querySelector('.edge')) addMascot();
     reel(local(s.showreel || ""));

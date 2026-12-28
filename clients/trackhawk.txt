@@ -1,8 +1,15 @@
 # Страница для тестового: рендеры Jeep Grand Cherokee Trackhawk. Ссылка: noctulake.com/trackhawk
 # Без обращения к клиенту: наверху стоит обычный текст с главной.
 
+[site]
+title: Eugene K. — Jeep Grand Cherokee Trackhawk
+files: https://drive.google.com/drive/folders/1XLmXzReOXpnoElVnM4mUmZF0OV-eQJ4d?usp=sharing
+files_label: All source files on Google Drive
+
 [Jeep Trackhawk]
 ## Jeep Grand Cherokee Trackhawk
+Jeep Trackhawk — Film | media/trackhawk-film.mp4 | | media/trackhawk-film.jpg | half
+Jeep Trackhawk — Client Clip | media/trackhawk-clip.mp4 | | media/trackhawk-clip.jpg | half
 Jeep Trackhawk — Mountain Road, Front | media/trackhawk-01-mountain-front.jpg | | | tall
 Jeep Trackhawk — Mountain Road, Rear | media/trackhawk-02-mountain-rear.jpg | | | tall
 Jeep Trackhawk — Mountain Road, Line-Up | media/trackhawk-03-mountain-line-up.jpg | | | tall
