@@ -140,8 +140,8 @@ dialog::backdrop{background:rgba(10,10,10,.93)}
 .alt a:hover{color:var(--pink-text)}
 .alt button{border:0;background:none;padding:11px 0;font:inherit;font-weight:500;color:var(--ink);text-decoration:underline;text-decoration-color:var(--pink);text-underline-offset:4px;cursor:pointer}
 .terms{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 26px;margin:26px 0 0;padding:0;font-weight:500}
-.terms li{display:flex;align-items:center;gap:9px}
-.terms li::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--pink)}
+.terms li{text-align:left;white-space:nowrap;display:flex;align-items:center;gap:9px}
+.terms li::before{content:"";flex:none;width:8px;height:8px;border-radius:2px;background:var(--pink)}
 
 .task h3{font-size:clamp(20px,2.1vw,25px);margin-bottom:8px}
 .task>p{margin:0 0 18px;max-width:46ch}
@@ -186,7 +186,7 @@ details p{margin:0 0 20px;max-width:52ch}
   .hero{padding-top:20px}
   .hero .lead{margin-top:14px}
   .ask{margin-top:20px}
-  .terms{display:grid;grid-template-columns:auto auto;justify-content:center;justify-items:start;gap:4px 20px;margin-top:18px;font-size:15px}
+  .terms{display:grid;grid-template-columns:auto auto;justify-content:center;justify-items:start;gap:4px 16px;margin-top:18px;font-size:15px}
   .flow{grid-template-columns:minmax(0,1fr)}
   .next{min-height:200px}
 }
@@ -211,7 +211,7 @@ details p{margin:0 0 20px;max-width:52ch}
       <div class="bar"><input type="text" inputmode="url" autocapitalize="off" spellcheck="false" autocomplete="url" placeholder="yourproduct.com" aria-label="Link to your product" id="link1"><button class="btn" type="submit">Get a plan and a price</button></div>
       <p class="alt" aria-live="polite">Opens an email. Or send it on <a data-chat="https://wa.me/995574256214" href="https://wa.me/995574256214">WhatsApp</a> or <a data-chat="https://t.me/noctulake" href="https://t.me/noctulake">Telegram</a>.</p>
     </form>
-  <ul class="terms"><li>Ready in 7–10 days</li><li>Two rounds of changes</li><li>Sound design included</li><li>No calls needed</li></ul>
+  <ul class="terms"><li>Ready in 7–10 days</li><li>2 rounds of changes</li><li>Sound design</li><li>No calls needed</li></ul>
 </div>
 <div class="wrap">
     <article class="work lead-work" id="biasafe">

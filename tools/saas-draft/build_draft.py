@@ -73,7 +73,7 @@ page = f'''<!DOCTYPE html>
   <p class="kinds" aria-hidden="true">{e(', '.join(WORDS))}</p>
   <p class="lead">Paste a link to your product and I’ll write back with a plan and a price.</p>
   {ask(1)}
-  <ul class="terms"><li>Ready in 7–10 days</li><li>Two rounds of changes</li><li>Sound design included</li><li>No calls needed</li></ul>
+  <ul class="terms"><li>Ready in 7–10 days</li><li>2 rounds of changes</li><li>Sound design</li><li>No calls needed</li></ul>
 </div>
 <div class="wrap">
     <article class="work lead-work" id="{HERO[0]}">
