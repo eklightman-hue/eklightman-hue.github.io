@@ -127,21 +127,8 @@ dialog::backdrop{background:rgba(10,10,10,.93)}
 
 /* --- blocks that exist only in this draft --- */
 .lead-work .shot{aspect-ratio:16/9}
-.hero .lead{margin:18px auto 0;max-width:none;text-wrap:balance}
-.ask{margin:26px auto 0;width:min(560px,100%)}
-.bar{display:flex;align-items:center;gap:6px;padding:6px;border-radius:999px;background:var(--bg);border:2px solid var(--pink)}
-.bar input{flex:1;min-width:0;height:52px;border:0;background:none;color:inherit;font:500 18px/1 var(--font);padding:0 8px 0 20px;border-radius:999px}
-.bar input::placeholder{color:var(--muted);opacity:1}
-.bar input:focus{outline:none}
-.bar:focus-within{outline:3px solid color-mix(in srgb,var(--pink) 35%,transparent);outline-offset:3px}
-.bar .btn{border:0;cursor:pointer;min-height:52px;white-space:nowrap;padding:0 24px}
-.alt{margin:12px 0 0;font-size:16px;color:var(--muted)}
-.alt a{color:var(--ink);font-weight:500;text-underline-offset:4px;text-decoration-color:var(--pink);padding-block:11px}
-.alt a:hover{color:var(--pink-text)}
-.alt button{border:0;background:none;padding:11px 0;font:inherit;font-weight:500;color:var(--ink);text-decoration:underline;text-decoration-color:var(--pink);text-underline-offset:4px;cursor:pointer}
-.terms{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 26px;margin:26px 0 0;padding:0;font-weight:500}
-.terms li{text-align:left;white-space:nowrap;display:flex;align-items:center;gap:9px}
-.terms li::before{content:"";flex:none;width:8px;height:8px;border-radius:2px;background:var(--pink)}
+.ways{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:30px 0 0}
+.ways .btn{min-height:60px;padding:0 34px;font-size:17px}
 
 .task h3{font-size:clamp(20px,2.1vw,25px);margin-bottom:8px}
 .task>p{margin:0 0 18px;max-width:46ch}
@@ -184,19 +171,15 @@ details p{margin:0 0 20px;max-width:52ch}
 @media(max-width:860px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.quotes{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){
   .hero{padding-top:20px}
-  .hero .lead{margin-top:14px}
-  .ask{margin-top:20px}
-  .terms{display:grid;grid-template-columns:auto auto;justify-content:center;justify-items:start;gap:4px 16px;margin-top:18px;font-size:15px}
   .flow{grid-template-columns:minmax(0,1fr)}
   .next{min-height:200px}
 }
 @media(max-width:460px){
-  .bar{flex-direction:column;border-radius:24px;align-items:stretch;padding:6px}
-  .bar input{flex:none;text-align:center;padding:0 12px}
+  .ways{flex-direction:column}
 }
 </style>
 </head>
-<body data-mail="noctulawork@gmail.com">
+<body>
 <header><div class="wrap top">
   <a class="logo" href="../">Eugene K.</a>
   <nav><a class="txt" href="#work">Work</a><a class="txt" href="#reviews">Reviews</a><a class="txt" href="#how">How it works</a><a class="btn" href="#contact">Get a price</a></nav>
@@ -206,12 +189,6 @@ details p{margin:0 0 20px;max-width:52ch}
 <div class="wrap hero">
   <h1><span class="sr">Launch Videos, Explainer Videos, Product Demos, Feature Videos, UI Animation for SaaS</span><span aria-hidden="true"><span class="roll" data-words="Launch Videos|Explainer Videos|Product Demos|Feature Videos|UI Animation"><span class="flip">Launch Videos</span><canvas class="px"></canvas></span>for SaaS</span></h1>
   <p class="kinds" aria-hidden="true">Launch Videos, Explainer Videos, Product Demos, Feature Videos, UI Animation</p>
-  <p class="lead">Paste a link to your product and I’ll write back with a plan and a price.</p>
-  <form class="ask" novalidate>
-      <div class="bar"><input type="text" inputmode="url" autocapitalize="off" spellcheck="false" autocomplete="url" placeholder="yourproduct.com" aria-label="Link to your product" id="link1"><button class="btn" type="submit">Get a plan and a price</button></div>
-      <p class="alt" aria-live="polite">Opens an email. Or send it on <a data-chat="https://wa.me/995574256214" href="https://wa.me/995574256214">WhatsApp</a> or <a data-chat="https://t.me/noctulake" href="https://t.me/noctulake">Telegram</a>.</p>
-    </form>
-  <ul class="terms"><li>Ready in 7–10 days</li><li>2 rounds of changes</li><li>Sound design</li><li>No calls needed</li></ul>
 </div>
 <div class="wrap">
     <article class="work lead-work" id="biasafe">
@@ -310,10 +287,7 @@ details p{margin:0 0 20px;max-width:52ch}
 <section id="contact"><div class="wrap end">
   <h2 class="big">When do you launch?</h2>
   <p class="lead">Send the link and the date. I’ll write back with a plan and a price.</p>
-  <form class="ask" novalidate>
-      <div class="bar"><input type="text" inputmode="url" autocapitalize="off" spellcheck="false" autocomplete="url" placeholder="yourproduct.com" aria-label="Link to your product" id="link2"><button class="btn" type="submit">Get a plan and a price</button></div>
-      <p class="alt" aria-live="polite">Opens an email. Or send it on <a data-chat="https://wa.me/995574256214" href="https://wa.me/995574256214">WhatsApp</a> or <a data-chat="https://t.me/noctulake" href="https://t.me/noctulake">Telegram</a>.</p>
-    </form>
+  <p class="ways"><a class="btn" href="mailto:noctulawork@gmail.com?subject=SaaS%20video&amp;body=Hi%20Eugene%2C%0A%0AProduct%20link%3A%20%0AWhat%20the%20video%20is%20for%3A%20%0ALaunch%20date%3A%20%0A">Email</a><a class="btn" href="https://wa.me/995574256214?text=Hi%20Eugene%2C%0A%0AProduct%20link%3A%20%0AWhat%20the%20video%20is%20for%3A%20%0ALaunch%20date%3A%20%0A">WhatsApp</a><a class="btn" href="https://t.me/noctulake?text=Hi%20Eugene%2C%0A%0AProduct%20link%3A%20%0AWhat%20the%20video%20is%20for%3A%20%0ALaunch%20date%3A%20%0A">Telegram</a></p>
   <p class="links"><a href="mailto:noctulawork@gmail.com">noctulawork@gmail.com</a><a href="https://www.linkedin.com/in/eknoctula/">LinkedIn</a></p>
 </div></section>
 </main>
@@ -359,29 +333,6 @@ details p{margin:0 0 20px;max-width:52ch}
   }));
   dlg.addEventListener('close', () => { stage.replaceChildren(); watching = false; sync(); });
   dlg.addEventListener('click', (ev) => { if (ev.target === dlg || ev.target.closest('.close')) dlg.close(); });
-
-  // The link field: puts the product link into a ready message. Nothing is stored or sent by the page itself
-  const MAIL = document.body.dataset.mail;
-  const note = (link) => `Hi Eugene,\n\nProduct link: ${link}\nWhat the video is for: \nLaunch date: \n`;
-  document.querySelectorAll('.ask').forEach((f) => {
-    const field = f.querySelector('input'), alt = f.querySelector('.alt'), first = alt.innerHTML;
-    f.addEventListener('submit', (ev) => {
-      ev.preventDefault();
-      location.href = `mailto:${MAIL}?subject=${encodeURIComponent('SaaS video')}&body=${encodeURIComponent(note(field.value.trim()))}`;
-      alt.innerHTML = `Your email app should open now. If it doesn't, write to <button type="button">${MAIL}</button>`;
-      const b = alt.querySelector('button');
-      b.addEventListener('click', async () => {
-        try { await navigator.clipboard.writeText(MAIL); b.textContent = 'Address copied'; }
-        catch { getSelection().selectAllChildren(b); }
-        setTimeout(() => { b.textContent = MAIL; }, 2000);
-      });
-    });
-    field.addEventListener('input', () => { if (alt.querySelector('button')) alt.innerHTML = first; });
-    f.addEventListener('click', (ev) => {
-      const a = ev.target.closest('[data-chat]');
-      if (a) a.href = `${a.dataset.chat}?text=${encodeURIComponent(note(field.value.trim()))}`;
-    });
-  });
 
   // Headline: the pink word breaks into pixels and comes back as the next one (same effect as on the main page)
   const roll = document.querySelector('.roll'), flip = roll.querySelector('.flip'), cv = roll.querySelector('.px');

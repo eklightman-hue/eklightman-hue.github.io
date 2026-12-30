@@ -32,29 +32,6 @@
   dlg.addEventListener('close', () => { stage.replaceChildren(); watching = false; sync(); });
   dlg.addEventListener('click', (ev) => { if (ev.target === dlg || ev.target.closest('.close')) dlg.close(); });
 
-  // The link field: puts the product link into a ready message. Nothing is stored or sent by the page itself
-  const MAIL = document.body.dataset.mail;
-  const note = (link) => `Hi Eugene,\n\nProduct link: ${link}\nWhat the video is for: \nLaunch date: \n`;
-  document.querySelectorAll('.ask').forEach((f) => {
-    const field = f.querySelector('input'), alt = f.querySelector('.alt'), first = alt.innerHTML;
-    f.addEventListener('submit', (ev) => {
-      ev.preventDefault();
-      location.href = `mailto:${MAIL}?subject=${encodeURIComponent('SaaS video')}&body=${encodeURIComponent(note(field.value.trim()))}`;
-      alt.innerHTML = `Your email app should open now. If it doesn't, write to <button type="button">${MAIL}</button>`;
-      const b = alt.querySelector('button');
-      b.addEventListener('click', async () => {
-        try { await navigator.clipboard.writeText(MAIL); b.textContent = 'Address copied'; }
-        catch { getSelection().selectAllChildren(b); }
-        setTimeout(() => { b.textContent = MAIL; }, 2000);
-      });
-    });
-    field.addEventListener('input', () => { if (alt.querySelector('button')) alt.innerHTML = first; });
-    f.addEventListener('click', (ev) => {
-      const a = ev.target.closest('[data-chat]');
-      if (a) a.href = `${a.dataset.chat}?text=${encodeURIComponent(note(field.value.trim()))}`;
-    });
-  });
-
   // Headline: the pink word breaks into pixels and comes back as the next one (same effect as on the main page)
   const roll = document.querySelector('.roll'), flip = roll.querySelector('.flip'), cv = roll.querySelector('.px');
   const words = roll.dataset.words.split('|'), ctx = cv.getContext('2d');

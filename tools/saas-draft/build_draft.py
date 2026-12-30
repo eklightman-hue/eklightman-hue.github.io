@@ -3,6 +3,7 @@
 Run from the repo root: python3 tools/saas-draft/build_draft.py
 The page is noindex and is not in sitemap.xml. It borrows the short clips from saas/clips/."""
 import html, sys
+from urllib.parse import quote
 e = lambda s: html.escape(s, quote=True)
 MAIL = 'noctulawork@gmail.com'
 UPWORK = 'https://www.upwork.com/freelancers/~0177b6b767ed53a4f9'
@@ -40,11 +41,9 @@ def task(name, where, w):
       {shot(w)}
       <div class="cap"><p><strong>{e(w[1])}.</strong> {e(w[4])}</p><p class="by">Studio: {e(w[5])}</p></div>
     </article>'''
-def ask(n):
-    return f'''<form class="ask" novalidate>
-      <div class="bar"><input type="text" inputmode="url" autocapitalize="off" spellcheck="false" autocomplete="url" placeholder="yourproduct.com" aria-label="Link to your product" id="link{n}"><button class="btn" type="submit">Get a plan and a price</button></div>
-      <p class="alt" aria-live="polite">Opens an email. Or send it on <a data-chat="https://wa.me/995574256214" href="https://wa.me/995574256214">WhatsApp</a> or <a data-chat="https://t.me/noctulake" href="https://t.me/noctulake">Telegram</a>.</p>
-    </form>'''
+NOTE = 'Hi Eugene,\n\nProduct link: \nWhat the video is for: \nLaunch date: \n'
+MSG = quote(NOTE)
+CONTACT = f'''<p class="ways"><a class="btn" href="mailto:{MAIL}?subject={quote('SaaS video')}&amp;body={MSG}">Email</a><a class="btn" href="https://wa.me/995574256214?text={MSG}">WhatsApp</a><a class="btn" href="https://t.me/noctulake?text={MSG}">Telegram</a></p>'''
 d = sys.path[0]
 CSS, JS = open(d + '/draft.css', encoding='utf-8').read(), open(d + '/draft.js', encoding='utf-8').read()
 page = f'''<!DOCTYPE html>
@@ -61,7 +60,7 @@ page = f'''<!DOCTYPE html>
 <style>
 {CSS}</style>
 </head>
-<body data-mail="{MAIL}">
+<body>
 <header><div class="wrap top">
   <a class="logo" href="../">Eugene K.</a>
   <nav><a class="txt" href="#work">Work</a><a class="txt" href="#reviews">Reviews</a><a class="txt" href="#how">How it works</a><a class="btn" href="#contact">Get a price</a></nav>
@@ -71,9 +70,6 @@ page = f'''<!DOCTYPE html>
 <div class="wrap hero">
   <h1><span class="sr">{e(', '.join(WORDS))} for SaaS</span><span aria-hidden="true"><span class="roll" data-words="{e('|'.join(WORDS))}"><span class="flip">{e(WORDS[0])}</span><canvas class="px"></canvas></span>for SaaS</span></h1>
   <p class="kinds" aria-hidden="true">{e(', '.join(WORDS))}</p>
-  <p class="lead">Paste a link to your product and I’ll write back with a plan and a price.</p>
-  {ask(1)}
-  <ul class="terms"><li>Ready in 7–10 days</li><li>2 rounds of changes</li><li>Sound design</li><li>No calls needed</li></ul>
 </div>
 <div class="wrap">
     <article class="work lead-work" id="{HERO[0]}">
@@ -130,7 +126,7 @@ page = f'''<!DOCTYPE html>
 <section id="contact"><div class="wrap end">
   <h2 class="big">When do you launch?</h2>
   <p class="lead">Send the link and the date. I’ll write back with a plan and a price.</p>
-  {ask(2)}
+  {CONTACT}
   <p class="links"><a href="mailto:{MAIL}">{MAIL}</a><a href="https://www.linkedin.com/in/eknoctula/">LinkedIn</a></p>
 </div></section>
 </main>

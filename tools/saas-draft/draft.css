@@ -115,21 +115,8 @@ dialog::backdrop{background:rgba(10,10,10,.93)}
 
 /* --- blocks that exist only in this draft --- */
 .lead-work .shot{aspect-ratio:16/9}
-.hero .lead{margin:18px auto 0;max-width:none;text-wrap:balance}
-.ask{margin:26px auto 0;width:min(560px,100%)}
-.bar{display:flex;align-items:center;gap:6px;padding:6px;border-radius:999px;background:var(--bg);border:2px solid var(--pink)}
-.bar input{flex:1;min-width:0;height:52px;border:0;background:none;color:inherit;font:500 18px/1 var(--font);padding:0 8px 0 20px;border-radius:999px}
-.bar input::placeholder{color:var(--muted);opacity:1}
-.bar input:focus{outline:none}
-.bar:focus-within{outline:3px solid color-mix(in srgb,var(--pink) 35%,transparent);outline-offset:3px}
-.bar .btn{border:0;cursor:pointer;min-height:52px;white-space:nowrap;padding:0 24px}
-.alt{margin:12px 0 0;font-size:16px;color:var(--muted)}
-.alt a{color:var(--ink);font-weight:500;text-underline-offset:4px;text-decoration-color:var(--pink);padding-block:11px}
-.alt a:hover{color:var(--pink-text)}
-.alt button{border:0;background:none;padding:11px 0;font:inherit;font-weight:500;color:var(--ink);text-decoration:underline;text-decoration-color:var(--pink);text-underline-offset:4px;cursor:pointer}
-.terms{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 26px;margin:26px 0 0;padding:0;font-weight:500}
-.terms li{text-align:left;white-space:nowrap;display:flex;align-items:center;gap:9px}
-.terms li::before{content:"";flex:none;width:8px;height:8px;border-radius:2px;background:var(--pink)}
+.ways{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:30px 0 0}
+.ways .btn{min-height:60px;padding:0 34px;font-size:17px}
 
 .task h3{font-size:clamp(20px,2.1vw,25px);margin-bottom:8px}
 .task>p{margin:0 0 18px;max-width:46ch}
@@ -172,13 +159,9 @@ details p{margin:0 0 20px;max-width:52ch}
 @media(max-width:860px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.quotes{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){
   .hero{padding-top:20px}
-  .hero .lead{margin-top:14px}
-  .ask{margin-top:20px}
-  .terms{display:grid;grid-template-columns:auto auto;justify-content:center;justify-items:start;gap:4px 16px;margin-top:18px;font-size:15px}
   .flow{grid-template-columns:minmax(0,1fr)}
   .next{min-height:200px}
 }
 @media(max-width:460px){
-  .bar{flex-direction:column;border-radius:24px;align-items:stretch;padding:6px}
-  .bar input{flex:none;text-align:center;padding:0 12px}
+  .ways{flex-direction:column}
 }
