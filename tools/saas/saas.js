@@ -32,13 +32,6 @@
   dlg.addEventListener('close', () => { stage.replaceChildren(); watching = false; sync(); });
   dlg.addEventListener('click', (ev) => { if (ev.target === dlg || ev.target.closest('.close')) dlg.close(); });
 
-  const copy = document.querySelector('[data-copy]'), note = copy.querySelector('small');
-  copy.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(copy.dataset.copy); note.textContent = 'Copied'; }
-    catch { getSelection().selectAllChildren(copy.firstElementChild); note.textContent = 'Selected'; }
-    setTimeout(() => { note.textContent = 'Copy'; }, 2000);
-  });
-
   // Headline: the pink word breaks into pixels and comes back as the next one (same effect as on the main page)
   const roll = document.querySelector('.roll'), flip = roll.querySelector('.flip'), cv = roll.querySelector('.px');
   const words = roll.dataset.words.split('|'), ctx = cv.getContext('2d');
