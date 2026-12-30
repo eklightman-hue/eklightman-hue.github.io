@@ -38,4 +38,43 @@
     catch { getSelection().selectAllChildren(copy.firstElementChild); note.textContent = 'Selected'; }
     setTimeout(() => { note.textContent = 'Copy'; }, 2000);
   });
+
+  // Headline: the pink word breaks into pixels and comes back as the next one (same effect as on the main page)
+  const roll = document.querySelector('.roll'), flip = roll.querySelector('.flip'), cv = roll.querySelector('.px');
+  const words = roll.dataset.words.split('|'), ctx = cv.getContext('2d');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const big = document.createElement('canvas'), tiny = document.createElement('canvas');
+  const bctx = big.getContext('2d'), tctx = tiny.getContext('2d');
+  const frame = (word, block) => {
+    const r = cv.getBoundingClientRect(), f = flip.getBoundingClientRect(), cs = getComputedStyle(flip);
+    const dpr = Math.min(2, devicePixelRatio || 1), size = parseFloat(cs.fontSize) * dpr;
+    const W = Math.max(1, Math.round(r.width * dpr)), H = Math.max(1, Math.round(r.height * dpr));
+    cv.width = big.width = W; cv.height = big.height = H;
+    bctx.font = `${cs.fontWeight} ${size}px ${cs.fontFamily}`;
+    bctx.fillStyle = cs.color; bctx.textAlign = 'center'; bctx.textBaseline = 'alphabetic';
+    const m = bctx.measureText(word), asc = m.fontBoundingBoxAscent || size * 0.8, desc = m.fontBoundingBoxDescent || size * 0.2;
+    bctx.fillText(word, W / 2, (f.top - r.top) * dpr + (f.height * dpr - asc - desc) / 2 + asc);
+    tiny.width = Math.max(1, Math.round(W / (block * dpr))); tiny.height = Math.max(1, Math.round(H / (block * dpr)));
+    tctx.drawImage(big, 0, 0, tiny.width, tiny.height);
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(tiny, 0, 0, W, H);
+  };
+  const swap = (next) => {
+    const cur = flip.textContent, steps = [3, 6, 10, 15, 22];
+    const seq = [...steps.map((b) => [cur, b]), ...steps.slice().reverse().map((b) => [next, b])];
+    const done = () => { flip.textContent = next; flip.style.opacity = ''; cv.style.opacity = '0'; };
+    let k = 0;
+    (function tick() {
+      if (k === seq.length) return done();
+      try { frame(...seq[k++]); } catch { return done(); }
+      cv.style.opacity = '1'; flip.style.opacity = '0';
+      setTimeout(tick, 50);
+    })();
+  };
+  let n = 0;
+  setInterval(() => {
+    if (document.hidden || calm.matches || watching || roll.getBoundingClientRect().bottom < 0) return;
+    n = (n + 1) % words.length;
+    swap(words[n]);
+  }, 2400);
 })();

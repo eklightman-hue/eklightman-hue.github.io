@@ -22,6 +22,8 @@ WORKS = [
  ('n8n', 'n8n', 'n8n', 68, 'Product video: one prompt becomes a working automation.', 'Really Good Videos', '2026-12-14'),
  ('dropbox', 'Dropbox', 'dropbox', 16, 'Short 3D video about sharing large files.', '', '2026-12-14'),
 ]
+# words that change in the headline: only kinds of video that the works above show. Longest that fits a phone: about 16 letters
+WORDS = ['Launch Videos', 'Explainer Videos', 'Product Demos', 'Feature Videos', 'UI Animation']
 mmss = lambda s: f'{s//60}:{s%60:02d}'
 def card(w, hero=False):
     i, t, f, s, line, st, _ = w
@@ -84,7 +86,8 @@ page = f'''<!DOCTYPE html>
 
 <main>
 <div class="wrap hero">
-  <h1>Launch and explainer videos for <em>SaaS</em></h1>
+  <h1><span class="sr">{e(', '.join(WORDS))} for SaaS</span><span aria-hidden="true"><span class="roll" data-words="{e('|'.join(WORDS))}"><span class="flip">{e(WORDS[0])}</span><canvas class="px"></canvas></span>for SaaS</span></h1>
+  <p class="kinds" aria-hidden="true">{e(', '.join(WORDS))}</p>
 </div>
 <div class="wrap">
     {card(WORKS[0], True)}

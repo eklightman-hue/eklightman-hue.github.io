@@ -49,10 +49,16 @@ nav{display:flex;align-items:center;gap:clamp(16px,2.5vw,28px)}
 .btn.xl{min-height:60px;padding:0 34px;font-size:17px}
 
 h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.12;margin:0;letter-spacing:-.015em;text-wrap:balance}
-.hero{position:relative;isolation:isolate;padding-block:clamp(24px,3.6vw,48px) clamp(24px,2.8vw,36px)}
+.hero{position:relative;isolation:isolate;padding-block:clamp(24px,3.2vw,44px) clamp(24px,2.8vw,38px)}
 .hero::before{content:"";position:absolute;z-index:-1;left:50%;top:0;width:min(620px,90vw);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,51,95,.17),rgba(255,51,95,0) 68%);pointer-events:none}
-h1{font-size:clamp(31px,4.1vw,50px);line-height:1.08;letter-spacing:-.025em;max-width:15em}
-h1 em{font-style:normal;color:var(--pink)}
+/* Headline: the pink word changes through pixels, as on the main page. The size is set so that the longest word (10.4em) always fits on one line, and both lines have a fixed height, so nothing below moves */
+.hero{text-align:center}
+h1{font-size:min(70px,calc((100vw - 2*clamp(20px,5vw,48px) - 8px)/10.6));line-height:1.16;letter-spacing:-.01em;font-weight:700}
+.roll{position:relative;display:flex;justify-content:center;height:1.16em;color:var(--pink);white-space:nowrap;letter-spacing:0}
+.px{position:absolute;left:0;top:-.3em;width:100%;height:1.76em;pointer-events:none;opacity:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.kinds{display:none;margin:16px auto 0;font-size:clamp(16px,1.6vw,19px)}
+@media(prefers-reduced-motion:reduce){.kinds{display:block}}
 .lead{margin:0;font-size:clamp(17px,1.6vw,20px);line-height:1.5;max-width:44ch;text-wrap:pretty}
 
 .work{scroll-margin-top:92px}
@@ -143,7 +149,8 @@ dialog::backdrop{background:rgba(10,10,10,.93)}
 
 <main>
 <div class="wrap hero">
-  <h1>Launch and explainer videos for <em>SaaS</em></h1>
+  <h1><span class="sr">Launch Videos, Explainer Videos, Product Demos, Feature Videos, UI Animation for SaaS</span><span aria-hidden="true"><span class="roll" data-words="Launch Videos|Explainer Videos|Product Demos|Feature Videos|UI Animation"><span class="flip">Launch Videos</span><canvas class="px"></canvas></span>for SaaS</span></h1>
+  <p class="kinds" aria-hidden="true">Launch Videos, Explainer Videos, Product Demos, Feature Videos, UI Animation</p>
 </div>
 <div class="wrap">
     <article class="work lead-work" id="biasafe">
@@ -289,6 +296,45 @@ dialog::backdrop{background:rgba(10,10,10,.93)}
     catch { getSelection().selectAllChildren(copy.firstElementChild); note.textContent = 'Selected'; }
     setTimeout(() => { note.textContent = 'Copy'; }, 2000);
   });
+
+  // Headline: the pink word breaks into pixels and comes back as the next one (same effect as on the main page)
+  const roll = document.querySelector('.roll'), flip = roll.querySelector('.flip'), cv = roll.querySelector('.px');
+  const words = roll.dataset.words.split('|'), ctx = cv.getContext('2d');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const big = document.createElement('canvas'), tiny = document.createElement('canvas');
+  const bctx = big.getContext('2d'), tctx = tiny.getContext('2d');
+  const frame = (word, block) => {
+    const r = cv.getBoundingClientRect(), f = flip.getBoundingClientRect(), cs = getComputedStyle(flip);
+    const dpr = Math.min(2, devicePixelRatio || 1), size = parseFloat(cs.fontSize) * dpr;
+    const W = Math.max(1, Math.round(r.width * dpr)), H = Math.max(1, Math.round(r.height * dpr));
+    cv.width = big.width = W; cv.height = big.height = H;
+    bctx.font = `${cs.fontWeight} ${size}px ${cs.fontFamily}`;
+    bctx.fillStyle = cs.color; bctx.textAlign = 'center'; bctx.textBaseline = 'alphabetic';
+    const m = bctx.measureText(word), asc = m.fontBoundingBoxAscent || size * 0.8, desc = m.fontBoundingBoxDescent || size * 0.2;
+    bctx.fillText(word, W / 2, (f.top - r.top) * dpr + (f.height * dpr - asc - desc) / 2 + asc);
+    tiny.width = Math.max(1, Math.round(W / (block * dpr))); tiny.height = Math.max(1, Math.round(H / (block * dpr)));
+    tctx.drawImage(big, 0, 0, tiny.width, tiny.height);
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(tiny, 0, 0, W, H);
+  };
+  const swap = (next) => {
+    const cur = flip.textContent, steps = [3, 6, 10, 15, 22];
+    const seq = [...steps.map((b) => [cur, b]), ...steps.slice().reverse().map((b) => [next, b])];
+    const done = () => { flip.textContent = next; flip.style.opacity = ''; cv.style.opacity = '0'; };
+    let k = 0;
+    (function tick() {
+      if (k === seq.length) return done();
+      try { frame(...seq[k++]); } catch { return done(); }
+      cv.style.opacity = '1'; flip.style.opacity = '0';
+      setTimeout(tick, 50);
+    })();
+  };
+  let n = 0;
+  setInterval(() => {
+    if (document.hidden || calm.matches || watching || roll.getBoundingClientRect().bottom < 0) return;
+    n = (n + 1) % words.length;
+    swap(words[n]);
+  }, 2400);
 })();
 </script>
 </body>
