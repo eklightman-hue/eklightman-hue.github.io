@@ -24,7 +24,7 @@ nav{display:flex;align-items:center;gap:clamp(16px,2.5vw,28px)}
 h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.12;margin:0;letter-spacing:-.015em;text-wrap:balance}
 .hero{position:relative;isolation:isolate;padding-block:clamp(24px,3.6vw,48px) clamp(24px,2.8vw,36px);display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:20px clamp(28px,4vw,56px);align-items:end}
 .hero::before{content:"";position:absolute;z-index:-1;left:50%;top:0;width:min(620px,90vw);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,51,95,.17),rgba(255,51,95,0) 68%);pointer-events:none}
-h1{font-size:clamp(31px,4.5vw,56px);line-height:1.08;letter-spacing:-.025em}
+h1{font-size:clamp(31px,4.1vw,50px);line-height:1.08;letter-spacing:-.025em}
 h1 em{font-style:normal;color:var(--pink)}
 .lead{margin:0;font-size:clamp(17px,1.6vw,20px);line-height:1.5;max-width:44ch;text-wrap:pretty}
 
