@@ -85,7 +85,6 @@ page = f'''<!DOCTYPE html>
 <main>
 <div class="wrap hero">
   <h1>Launch and explainer videos for <em>SaaS</em></h1>
-  <p class="lead">I'm Eugene, a motion designer. I turn product screens into short animated videos for launches, websites and sales pages.</p>
 </div>
 <div class="wrap">
     {card(WORKS[0], True)}
