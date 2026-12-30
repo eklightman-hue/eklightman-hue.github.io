@@ -43,7 +43,7 @@ def task(name, where, w):
     </article>'''
 NOTE = 'Hi Eugene,\n\nProduct link: \nWhat the video is for: \nLaunch date: \n'
 MSG = quote(NOTE)
-CONTACT = f'''<p class="ways"><a class="btn" href="mailto:{MAIL}?subject={quote('SaaS video')}&amp;body={MSG}">Email</a><a class="btn" href="https://wa.me/995574256214?text={MSG}">WhatsApp</a><a class="btn" href="https://t.me/noctulake?text={MSG}">Telegram</a></p>'''
+CONTACT = f'''<p class="links" id="contact"><a href="mailto:{MAIL}?subject={quote('SaaS video')}&amp;body={MSG}">{MAIL}</a><a href="https://wa.me/995574256214?text={MSG}">WhatsApp</a><a href="https://t.me/noctulake?text={MSG}">Telegram</a><a href="https://www.linkedin.com/in/eknoctula/">LinkedIn</a></p>'''
 d = sys.path[0]
 CSS, JS = open(d + '/draft.css', encoding='utf-8').read(), open(d + '/draft.js', encoding='utf-8').read()
 page = f'''<!DOCTYPE html>
@@ -63,7 +63,7 @@ page = f'''<!DOCTYPE html>
 <body>
 <header><div class="wrap top">
   <a class="logo" href="../">Eugene K.</a>
-  <nav><a class="txt" href="#work">Work</a><a class="txt" href="#reviews">Reviews</a><a class="txt" href="#how">How it works</a><a class="btn" href="#contact">Get a price</a></nav>
+  <a class="btn" href="#contact">Get a price</a>
 </div></header>
 
 <main>
@@ -106,32 +106,9 @@ page = f'''<!DOCTYPE html>
   </ol>
 </div></section>
 
-<section id="about"><div class="wrap two">
-  <div class="me">
-    <h2>You work directly with me</h2>
-    <p>I’m Eugene, a motion designer in Batumi, Georgia (UTC+4). I do the animation and the sound design myself, so the person who answers your message is the one who makes your video.</p>
-    <p>I also work in 3D, for the moments when an interface alone isn’t enough.</p>
-    <p>So far I’ve delivered 121 projects on Upwork, where I’m Top Rated.</p>
-  </div>
-  <div>
-    <h2>Before you write</h2>
-    <details open><summary>What does it cost?</summary><p>It depends on the length and on how much there is to animate. You see the price before any work starts, and it’s open to discussion.</p></details>
-    <details><summary>How long does it take?</summary><p>Usually 7–10 days from brief to final files. If you have a launch date, put it in your first message.</p></details>
-    <details><summary>Do we need a call?</summary><p>No. Everything goes in writing, by email, WhatsApp or Telegram, so all decisions stay in one place and nobody has to match time zones.</p></details>
-    <details><summary>How many changes can I ask for?</summary><p>Two rounds are included. Collect the notes from your team, send them in one message, and I check each one.</p></details>
-    <details><summary>What do you need to start?</summary><p>A link to the product, what the video is for and your launch date.</p></details>
-  </div>
-</div></section>
-
-<section id="contact"><div class="wrap end">
-  <h2 class="big">When do you launch?</h2>
-  <p class="lead">Send the link and the date. I’ll write back with a plan and a price.</p>
-  {CONTACT}
-  <p class="links"><a href="mailto:{MAIL}">{MAIL}</a><a href="https://www.linkedin.com/in/eknoctula/">LinkedIn</a></p>
-</div></section>
 </main>
 
-<footer><div class="wrap"><span>© 2026 Eugene K.</span><a href="../">Full portfolio: 3D, VFX and more</a></div></footer>
+<footer><div class="wrap">{CONTACT}<span>© 2026 Eugene K.</span><a href="../">Full portfolio: 3D, VFX and more</a></div></footer>
 
 <dialog id="viewer" aria-label="Video player">
   <button class="close" type="button" aria-label="Close">×</button>
