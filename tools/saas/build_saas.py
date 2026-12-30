@@ -1,8 +1,5 @@
 #!/usr/bin/env python3
-"""Builds two pages from the same works and texts. Run from the repo root: python3 tools/saas/build_saas.py [--draft]
-  saas/index.html       noctulake.com/saas/       for clients, with contacts
-  saas-work/index.html  noctulake.com/saas-work/  for Upwork proposals: no contacts, no links to other pages, noindex
-    (Upwork doesn't allow contact details before a contract; keep email, messengers and profile links out of it)
+"""Builds saas/index.html (noctulake.com/saas/). Run from the repo root: python3 tools/saas/build_saas.py [--draft]
 To add a work: put a line in WORKS, a short silent loop <id>.mp4 and its first frame <id>.webp in saas/clips/."""
 import html, json, sys
 from urllib.parse import quote
@@ -28,12 +25,12 @@ WORKS = [
 # words that change in the headline: only kinds of video that the works above show. Longest that fits a phone: about 16 letters
 WORDS = ['Launch Videos', 'Explainer Videos', 'Product Demos', 'Feature Videos', 'UI Animation']
 mmss = lambda s: f'{s//60}:{s%60:02d}'
-def card(w, hero=False, clips='clips/'):
+def card(w, hero=False):
     i, t, f, s, line, st, _ = w
     credit = f'<p class="by">Studio: {e(st)}</p>' if st else ''
     dims = 'width="1280" height="720"' if hero else 'width="960" height="540"'
     # the hero clip loads at once, the others only when they come near the screen
-    src = f'src="{clips}{i}.mp4" poster="{clips}{i}.webp" autoplay preload="auto"' if hero else f'data-src="{clips}{i}.mp4" data-poster="{clips}{i}.webp" preload="none"'
+    src = f'src="clips/{i}.mp4" poster="clips/{i}.webp" autoplay preload="auto"' if hero else f'data-src="clips/{i}.mp4" data-poster="clips/{i}.webp" preload="none"'
     btn = f'<span class="snd"><i></i>Watch with sound<span class="len">{mmss(s)}</span></span>' if hero else f'<span class="snd small"><i></i>{mmss(s)}</span>'
     return f'''<article class="work{' lead-work' if hero else ''}" id="{i}">
       <a class="shot" href="../media/{f}.mp4" data-play data-title="{e(t)}" data-line="{e(line)}" data-by="{e('Studio: '+st if st else '')}" aria-label="Watch {e(t)} with sound, {mmss(s)}">
@@ -52,34 +49,17 @@ ld = {'@context': 'https://schema.org', '@graph': [
 robots = 'noindex, nofollow' if DRAFT else 'index, follow, max-image-preview:large, max-video-preview:-1'
 CSS = open(sys.path[0] + '/saas.css', encoding='utf-8').read()
 JS = open(sys.path[0] + '/saas.js', encoding='utf-8').read()
-def build(upwork=False):
-    if upwork:
-        url, clips, canonical, schema = BASE + 'saas-work/', '../saas/clips/', '', ''
-        logo, nav_btn, full = '<span class="logo">Eugene K.</span>', '', ''
-        next_line, where = 'Send me a link in our Upwork chat', 'in our Upwork chat'
-        contact = '''  <h2 class="big">Like what you see?</h2>
-  <p class="lead">Reply in our Upwork chat with a link to your product. I'll write back with a plan and a price.</p>
-'''
-    else:
-        url, clips, canonical = URL, 'clips/', f'<link rel="canonical" href="{URL}">\n'
-        schema = '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace('</', '<\\/') + '</script>\n'
-        logo, nav_btn, full = '<a class="logo" href="../">Eugene K.</a>', '<a class="btn" href="#contact">Contact</a>', '<a href="../">Full portfolio: 3D, VFX and more</a>'
-        next_line, where = 'Send me a link', 'by email or chat'
-        contact = f'''  <h2 class="big">Send me a link to your product</h2>
-  <p class="lead">Add a few lines about the launch. I'll write back with a plan and a price.</p>
-  <div class="mail"><a class="btn xl" href="{e(mailto)}">Write an email</a><button class="copy" type="button" data-copy="{MAIL}"><span>{MAIL}</span><small aria-live="polite">Copy</small></button></div>
-  <p class="links"><a href="https://t.me/noctulake">Telegram</a><a href="https://wa.me/995574256214">WhatsApp</a><a href="https://www.linkedin.com/in/eknoctula/">LinkedIn</a><a href="https://www.upwork.com/freelancers/~0177b6b767ed53a4f9">Upwork</a></p>
-'''
-    return f'''<!DOCTYPE html>
+page = f'''<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(TITLE)}</title>
 <meta name="description" content="{e(DESC)}">
-{canonical}<meta name="robots" content="{'noindex, nofollow' if upwork else robots}">
+<link rel="canonical" href="{URL}">
+<meta name="robots" content="{robots}">
 <meta property="og:type" content="website">
-<meta property="og:url" content="{url}">
+<meta property="og:url" content="{URL}">
 <meta property="og:site_name" content="Eugene K.">
 <meta property="og:title" content="{e(TITLE)}">
 <meta property="og:description" content="{e(DESC)}">
@@ -91,16 +71,17 @@ def build(upwork=False):
 <meta name="twitter:title" content="{e(TITLE)}">
 <meta name="twitter:description" content="{e(DESC)}">
 <meta name="twitter:image" content="{BASE}saas/og.jpg">
-{schema}<link rel="preload" href="../fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace('</', '<\\/')}</script>
+<link rel="preload" href="../fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="{clips}biasafe.webp" as="image" fetchpriority="high">
+<link rel="preload" href="clips/biasafe.webp" as="image" fetchpriority="high">
 <style>
 {CSS}</style>
 </head>
 <body>
 <header><div class="wrap top">
-  {logo}
-  <nav><a class="txt" href="#work">Work</a><a class="txt" href="#how">How it works</a>{nav_btn}</nav>
+  <a class="logo" href="../">Eugene K.</a>
+  <nav><a class="txt" href="#work">Work</a><a class="txt" href="#how">How it works</a><a class="btn" href="#contact">Contact</a></nav>
 </div></header>
 
 <main>
@@ -109,14 +90,14 @@ def build(upwork=False):
   <p class="kinds" aria-hidden="true">{e(', '.join(WORDS))}</p>
 </div>
 <div class="wrap">
-    {card(WORKS[0], True, clips)}
+    {card(WORKS[0], True)}
 </div>
 
 <section id="work"><div class="wrap">
   <h2>More SaaS work</h2>
   <div class="grid">
-    {chr(10).join('    ' + card(w, clips=clips) for w in WORKS[1:]).strip()}
-    <a class="next" href="#contact"><strong>Your product could be next</strong><span>{next_line}</span></a>
+    {chr(10).join('    ' + card(w) for w in WORKS[1:]).strip()}
+    <a class="next" href="#contact"><strong>Your product could be next</strong><span>Send me a link</span></a>
   </div>
 </div></section>
 
@@ -136,17 +117,21 @@ def build(upwork=False):
     <dl class="facts">
       <dt>Price</dt><dd>Depends on the length and how much there is to animate. It's always open to discussion.</dd>
       <dt>Timing</dt><dd>Usually 7–10 days from brief to final files.</dd>
-      <dt>Communication</dt><dd>Everything in writing, {where}, so there are no calls to schedule. I'm in Batumi, Georgia (UTC+4).</dd>
+      <dt>Communication</dt><dd>Everything in writing, by email or chat, so there are no calls to schedule. I'm in Batumi, Georgia (UTC+4).</dd>
       <dt>Experience</dt><dd>Top Rated on Upwork, with 121 projects delivered there.</dd>
     </dl>
   </div>
 </div></section>
 
 <section id="contact"><div class="wrap">
-{contact}</div></section>
+  <h2 class="big">Send me a link to your product</h2>
+  <p class="lead">Add a few lines about the launch. I'll write back with a plan and a price.</p>
+  <div class="mail"><a class="btn xl" href="{e(mailto)}">Write an email</a><button class="copy" type="button" data-copy="{MAIL}"><span>{MAIL}</span><small aria-live="polite">Copy</small></button></div>
+  <p class="links"><a href="https://t.me/noctulake">Telegram</a><a href="https://wa.me/995574256214">WhatsApp</a><a href="https://www.linkedin.com/in/eknoctula/">LinkedIn</a><a href="https://www.upwork.com/freelancers/~0177b6b767ed53a4f9">Upwork</a></p>
+</div></section>
 </main>
 
-<footer><div class="wrap"><span>© 2026 Eugene K.</span>{full}</div></footer>
+<footer><div class="wrap"><span>© 2026 Eugene K.</span><a href="../">Full portfolio: 3D, VFX and more</a></div></footer>
 
 <dialog id="viewer" aria-label="Video player">
   <button class="close" type="button" aria-label="Close">×</button>
@@ -158,12 +143,5 @@ def build(upwork=False):
 </body>
 </html>
 '''
-import os
-for path, upwork in (('saas/index.html', False), ('saas-work/index.html', True)):
-    page = build(upwork)
-    if upwork:
-        for bad in ('@', 'mailto', 't.me', 'wa.me', 'linkedin', 'upwork.com', '995', 'href="../"', 'noctulawork', 'instagram'):
-            assert bad not in page.replace('@media', '').replace('@font-face', ''), f'contact on the Upwork page: {bad}'
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    open(path, 'w', encoding='utf-8').write(page)
-    print(path, len(page), 'draft' if DRAFT else 'final')
+open('saas/index.html', 'w', encoding='utf-8').write(page)
+print('saas/index.html', len(page), 'draft' if DRAFT else 'final')

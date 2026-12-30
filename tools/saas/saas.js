@@ -21,7 +21,7 @@
     ev.preventDefault();
     const v = document.createElement('video');
     v.src = a.href; v.controls = v.autoplay = v.playsInline = true;
-    v.poster = a.querySelector('video').poster;
+    v.poster = 'clips/' + a.closest('.work').id + '.webp';
     stage.replaceChildren(v);
     name.textContent = a.dataset.title;
     line.textContent = [a.dataset.line, a.dataset.by].filter(Boolean).join(' ');
@@ -32,8 +32,8 @@
   dlg.addEventListener('close', () => { stage.replaceChildren(); watching = false; sync(); });
   dlg.addEventListener('click', (ev) => { if (ev.target === dlg || ev.target.closest('.close')) dlg.close(); });
 
-  const copy = document.querySelector('[data-copy]'), note = copy && copy.querySelector('small');
-  if (copy) copy.addEventListener('click', async () => {
+  const copy = document.querySelector('[data-copy]'), note = copy.querySelector('small');
+  copy.addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(copy.dataset.copy); note.textContent = 'Copied'; }
     catch { getSelection().selectAllChildren(copy.firstElementChild); note.textContent = 'Selected'; }
     setTimeout(() => { note.textContent = 'Copy'; }, 2000);
