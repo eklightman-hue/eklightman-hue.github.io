@@ -143,11 +143,11 @@ page = f'''<!DOCTYPE html>
 
 <section id="reviews"><div class="wrap">
   <h2>What clients say</h2>
-  <p class="rate">4.88 out of 5 on average, across 56 client ratings <a href="{UPWORK}">on Upwork</a>. My name there is Evgenii.</p>
+  <p class="rate">4.88 out of 5 on average, across 56 client ratings <a href="{UPWORK}">on Upwork</a>.</p>
   <div class="quotes">
     <figure class="q big-q"><blockquote>“He gracefully iterated the work product according to our feedback, and we are left with a final product that has a great impact on the people who see his work.”</blockquote><figcaption>Startup client, explainer video for investors and customers, 2023</figcaption></figure>
-    <figure class="q"><blockquote>“Evgenii is a great communicator who works diligently, to make sure that you are 100% happy with the deliverable.”</blockquote><figcaption>Repeat client, 3D animation for AI, 2024</figcaption></figure>
-    <figure class="q"><blockquote>“Evgenii quickly understood what we've tried to accomplish and delivered on time without any issues.”</blockquote><figcaption>3D assets for a card game, 2023</figcaption></figure>
+    <figure class="q"><blockquote>“My first choice for any 3D or animation work. His textures and final touches are second to none.”</blockquote><figcaption>Repeat client, 3D animation for AI, 2024</figcaption></figure>
+    <figure class="q"><blockquote>“Eugene was a pleasure to work with. He is a true professional. Great communicator, worked to our deadline, and delivered amazing work.”</blockquote><figcaption>3D product animation video, 2023</figcaption></figure>
   </div>
 </div></section>
 
