@@ -27,6 +27,6 @@ dialog{--r:1.7778;width:min(1280px,94vw,calc(80vh*var(--r)))}
 @media(max-width:860px){.tall-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){
   .s-wide,.s-half,.s-side{grid-column:1/-1}
-  .s-side .pic{height:auto;aspect-ratio:5/4}
-  .set .pic{border-radius:10px;aspect-ratio:1}
+  .s-side .pic{height:auto;aspect-ratio:5/7}
+  .set .pic{border-radius:10px}
 }
