@@ -61,7 +61,7 @@ def shot(w, hero=False, tall=False):
     src = f'src="clips/{i}.mp4" poster="clips/{i}.webp" autoplay preload="auto"' if hero else f'data-src="clips/{i}.mp4" data-poster="clips/{i}.webp" preload="none"'
     dims = 'width="1440" height="810"' if hero else 'width="720" height="1280"' if tall else 'width="960" height="540"'
     btn = f'<span class="snd"><i></i>Play the video<span class="len">{mmss(s)}</span></span>' if hero else f'<span class="snd small"><i></i>{mmss(s)}</span>'
-    return f'''<a class="shot" href="../media/{f}.mp4" data-play data-ratio="{'.5625' if tall else '1.7778'}" data-title="{e(t)}" data-line="{e(line)}" data-by="" aria-label="Watch {e(t)}, {mmss(s)}">
+    return f'''<a class="shot" href="../media/{f}.mp4" data-play data-ratio="{'.5625' if tall else '1.7778'}" data-title="{e(t)}" data-line="{e(line)}" data-by="" aria-label="Play video: {e(t)}, {mmss(s)}">
         <video {src} {dims} muted loop playsinline tabindex="-1" aria-hidden="true"></video>
         {btn}
       </a>'''
