@@ -110,13 +110,41 @@ figure{margin:0}
 .q.big-q{grid-row:span 2;background:var(--pink-soft)}
 .q.big-q blockquote{font:500 clamp(20px,2.2vw,28px)/1.38 var(--font);letter-spacing:-.01em}
 
-.flow{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,2.6vw,36px)}
-.flow li{counter-increment:s;border-top:3px solid var(--pink);padding-top:16px}
-.flow b{display:block;font:600 17px/1.25 var(--display);margin-bottom:8px}
 
-@media(max-width:860px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.quotes{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.quotes{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){
   .hero{padding-top:20px}
-  .flow{grid-template-columns:minmax(0,1fr)}
   .next{min-height:200px}
 }
+
+/* The process as a road. Computer: stops go up and down along one winding road, words above the upper stops and below the lower ones. Up to 860px: the same road winds down the page */
+.road{--stop:56px;--lane:34px;list-style:none;counter-reset:s;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto 216px auto;isolation:isolate}
+.road li{counter-increment:s;position:relative;padding-inline:14px;text-align:center}
+.road li:nth-child(1){grid-column:1}.road li:nth-child(2){grid-column:2}.road li:nth-child(3){grid-column:3}.road li:nth-child(4){grid-column:4}
+.road li:nth-child(odd){grid-row:1;align-self:end}
+.road li:nth-child(even){grid-row:3;align-self:start}
+.road li::before{content:counter(s);position:absolute;z-index:1;left:50%;width:var(--stop);height:var(--stop);margin-left:calc(var(--stop)/-2);border-radius:50%;display:grid;place-items:center;background:var(--pink);color:#fff;font:700 20px/1 var(--display);box-shadow:0 0 0 6px var(--bg)}
+.road li:nth-child(odd)::before{top:calc(100% + 20px)}
+.road li:nth-child(even)::before{bottom:calc(100% + 20px)}
+.road b{display:block;font:600 19px/1.25 var(--display);text-wrap:balance}
+.road p{margin:8px auto 0;max-width:27ch;text-wrap:balance}
+.road svg{position:absolute;overflow:visible;fill:none;pointer-events:none}
+.road path{stroke:light-dark(#ffe0e7,#3d1a23);stroke-width:var(--lane);vector-effect:non-scaling-stroke}
+.road .dash{stroke:var(--pink);stroke-width:3px;stroke-dasharray:10 12;animation:drive 1.6s linear infinite}
+@keyframes drive{to{stroke-dashoffset:-22}}
+.road .across{left:50%;width:100%;height:120px}
+.road li:nth-child(odd) .across{top:calc(100% + 48px)}
+.road li:nth-child(even) .across{bottom:calc(100% + 48px)}
+.road .down{display:none}
+@media(max-width:860px){
+  .road{--stop:48px;--lane:28px;display:block}
+  .road li{padding:0 0 52px 100px;text-align:left;min-height:132px}
+  .road li:last-child{padding-bottom:0;min-height:0}
+  .road li::before,.road li:nth-child(odd)::before,.road li:nth-child(even)::before{top:0;bottom:auto;left:0;margin:0;font-size:18px}
+  .road li:nth-child(even)::before{left:32px}
+  .road b{padding-top:12px;font-size:18px;text-wrap:wrap}
+  .road p{margin:6px 0 0;max-width:40ch;text-wrap:pretty}
+  .road .across{display:none}
+  .road .down{display:block;left:24px;top:24px;width:32px;height:100%}
+}
+@media(prefers-reduced-motion:reduce){.road .dash{animation:none}}

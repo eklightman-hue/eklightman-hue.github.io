@@ -57,6 +57,20 @@ def task(name, where, w):
       <div class="cap"><p><strong>{e(w[1])}.</strong> {e(w[4])}</p><p class="by">Studio: {e(w[5])}</p></div>
     </article>'''
 CONTACT = f'''<p class="links" id="contact"><a href="{e(mailto)}">{MAIL}</a><a href="https://wa.me/995574256214?text={MSG}">WhatsApp</a><a href="https://t.me/noctulake?text={MSG}">Telegram</a><a href="https://www.linkedin.com/in/eknoctula/">LinkedIn</a></p>'''
+# the four steps as one road: every step but the last draws the stretch to the next one (across on a computer, down on a phone)
+STEPS = [
+ ('You send a link', 'And a few lines on what the video is for and when you launch.'),
+ ('You get a plan and a price', 'With the stages and review dates agreed before work starts.'),
+ ('I animate, you review', 'You send notes in writing, and I check every one of them.'),
+ ('You get the files', 'In the formats you need for your site and social.'),
+]
+def stretch(cls, d):
+    return f'<svg class="{cls}" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="{d}"/><path class="dash" d="{d}"/></svg>'
+def step(n, t, line):
+    odd = n % 2 == 0
+    road = '' if n == len(STEPS) - 1 else stretch('across', 'M0 0C50 0 50 100 100 100' if odd else 'M0 100C50 100 50 0 100 0') + stretch('down', 'M0 0C0 50 100 50 100 100' if odd else 'M100 0C100 50 0 50 0 100')
+    return f'<li>{road}<b>{e(t)}</b><p>{e(line)}</p></li>'
+ROAD = '<ol class="road">\n    ' + '\n    '.join(step(n, *x) for n, x in enumerate(STEPS)) + '\n  </ol>'
 ld = {'@context': 'https://schema.org', '@graph': [
   {'@type': 'WebPage', '@id': URL, 'url': URL, 'name': TITLE, 'description': DESC, 'inLanguage': 'en', 'about': {'@id': URL + '#service'}},
   {'@type': 'Service', '@id': URL + '#service', 'name': 'SaaS launch and explainer videos', 'serviceType': 'SaaS animation', 'url': URL,
@@ -122,6 +136,11 @@ page = f'''<!DOCTYPE html>
   </div>
 </div></section>
 
+<section id="how"><div class="wrap">
+  <h2>How it works</h2>
+  {ROAD}
+</div></section>
+
 <section id="reviews"><div class="wrap">
   <h2>What clients say</h2>
   <p class="rate">4.88 out of 5 on average, across 56 client ratings <a href="{UPWORK}">on Upwork</a>. My name there is Evgenii.</p>
@@ -130,16 +149,6 @@ page = f'''<!DOCTYPE html>
     <figure class="q"><blockquote>“Evgenii is a great communicator who works diligently, to make sure that you are 100% happy with the deliverable.”</blockquote><figcaption>Repeat client, 3D animation for AI, 2024</figcaption></figure>
     <figure class="q"><blockquote>“Evgenii quickly understood what we've tried to accomplish and delivered on time without any issues.”</blockquote><figcaption>3D assets for a card game, 2023</figcaption></figure>
   </div>
-</div></section>
-
-<section id="how"><div class="wrap">
-  <h2>How it works</h2>
-  <ol class="flow">
-    <li><b>You send a link</b>And a few lines on what the video is for and when you launch.</li>
-    <li><b>You get a plan and a price</b>With the stages and review dates agreed before work starts.</li>
-    <li><b>I animate, you review</b>You send notes in writing, and I check every one of them.</li>
-    <li><b>You get the files</b>In the formats you need for your site and social.</li>
-  </ol>
 </div></section>
 
 </main>
