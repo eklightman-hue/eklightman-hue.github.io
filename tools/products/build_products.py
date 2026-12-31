@@ -20,6 +20,7 @@ ASK = quote('Hi Eugene,\n\nProduct link or photos: \nWhere I will use the visual
 mailto = f'mailto:{MAIL}?subject={quote("3D for my product")}&body={ASK}'
 # words that change in the headline: only what the page shows. Longest that fits a phone: about 16 letters
 WORDS = ['3D Animation', '3D Renders', 'Launch Videos', 'Vertical Ads']
+# The watch film has no sound, so its button doesn't promise any
 # id (also the clip), name, file in media/, seconds, line, uploaded to the site
 HERO = ('watch', 'Watch', 'aigner-timepieces', 11, 'Everything in the shot is 3D, from the dial to the links of the band.', '2026-12-14')
 TASKS = [
@@ -30,7 +31,7 @@ TASKS = [
  ('Explain a new device', 'For people who have never seen anything like it.',
   ('beauty-device', 'Makeup mask', 'mask', 30, 'What it is, which cartridges go in, how it scans the face and how it sprays.', '2026-12-14')),
  ('Tease the launch', 'For the waitlist page and the first post.',
-  ('teaser', 'Cold plunge tub', 'bluecube', 9, 'Ice breaks off and the product comes out of it.', '2026-12-15')),
+  ('teaser', 'Cold plunge tub', 'bluecube', 9, 'Ice cracks, falls away and leaves the product standing, all in nine seconds.', '2026-12-15')),
  ('Show a machine at work', 'For trade fairs, sales emails and your website.',
   ('machine', 'Tray transfer machine', 'tray-transfer', 59, 'Follows the trays through the machine, from places where a camera won’t fit.', '2026-12-15')),
 ]
@@ -59,7 +60,7 @@ def shot(w, hero=False, tall=False):
     i, t, f, s, line, _ = w
     src = f'src="clips/{i}.mp4" poster="clips/{i}.webp" autoplay preload="auto"' if hero else f'data-src="clips/{i}.mp4" data-poster="clips/{i}.webp" preload="none"'
     dims = 'width="1440" height="810"' if hero else 'width="720" height="1280"' if tall else 'width="960" height="540"'
-    btn = f'<span class="snd"><i></i>Watch with sound<span class="len">{mmss(s)}</span></span>' if hero else f'<span class="snd small"><i></i>{mmss(s)}</span>'
+    btn = f'<span class="snd"><i></i>Play the video<span class="len">{mmss(s)}</span></span>' if hero else f'<span class="snd small"><i></i>{mmss(s)}</span>'
     return f'''<a class="shot" href="../media/{f}.mp4" data-play data-ratio="{'.5625' if tall else '1.7778'}" data-title="{e(t)}" data-line="{e(line)}" data-by="" aria-label="Watch {e(t)}, {mmss(s)}">
         <video {src} {dims} muted loop playsinline tabindex="-1" aria-hidden="true"></video>
         {btn}
