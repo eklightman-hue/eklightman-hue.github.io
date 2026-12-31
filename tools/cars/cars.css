@@ -1,0 +1,23 @@
+/* Added to tools/saas/saas.css for the cars page: still renders in the task cards, the gallery, a viewer that takes any shape */
+.lede{margin:0 0 clamp(24px,3vw,40px);max-width:52ch;text-wrap:balance}
+h2:has(+.lede){margin-bottom:12px}
+.pic{position:relative;display:block;border-radius:16px;overflow:hidden;background:var(--tile);cursor:zoom-in;transition:box-shadow .3s}
+.pic img{display:block;width:100%;height:100%;object-fit:cover}
+.pic:hover{box-shadow:0 22px 48px -22px rgba(255,51,95,.6)}
+.pic::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px light-dark(rgba(0,0,0,.08),rgba(255,255,255,.1));pointer-events:none}
+.task .pic{aspect-ratio:16/9}
+.lead-work .by{color:var(--muted)}
+.stills{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
+.stills .pic{grid-column:span 2;aspect-ratio:3/4}
+.stills .big{grid-column:span 3;aspect-ratio:1}
+
+dialog{--r:1.7778;width:min(1280px,94vw,calc(80vh*var(--r)))}
+.stage{aspect-ratio:var(--r)}
+.stage img{display:block;width:100%;height:100%;object-fit:contain}
+
+@media(max-width:640px){
+  .stills{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .stills .pic{grid-column:span 1;border-radius:12px}
+  .stills .big,.stills .last{grid-column:1/-1}
+  .stills .last{aspect-ratio:1}
+}
