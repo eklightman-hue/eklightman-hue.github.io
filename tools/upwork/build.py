@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Builds the two sites for Upwork replies. They look and work like the main page (same style.css and app.js),
-with two tabs each and only the works: on Jan 1, 2027 he asked to take the production process and the reviews off.
+and show only the works, the 3D one in two tabs, the SaaS one all on one page: on Jan 1, 2027 he asked to take the production process and the reviews off.
 To bring those two blocks back on a site, set its 'blocks' to True below and run this again.
 Run from the repo root:  python3 tools/upwork/build.py
   products/works.txt -> products/index.html   noctulake.com/products/

@@ -25,7 +25,7 @@
 <link rel="preload" href="../fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../media/manifest.json?v=20261228a" as="fetch" crossorigin>
 <link rel="preload" href="../media/web/biasafe.webp" as="image" fetchpriority="high">
-<link rel="stylesheet" href="../style.css?v=20270101e">
+<link rel="stylesheet" href="../style.css?v=20270101h">
 <style>
 /* SaaS: no closing block, only one line of contacts (his choice of Dec 30) */
 .foot.line{padding-block:24px 36px}
@@ -53,7 +53,7 @@
   <nav class="tabs" aria-label="Sections"><div class="wrap tabs-bar"><div class="tabs-row" id="tabs" role="tablist"></div></div></nav>
   <section class="wrap">
     <div class="grid" id="grid" aria-live="polite"><p class="empty">Loading works…</p></div>
-    <noscript><h2>Launch Videos</h2><ul><li><a href="../media/biasafe.mp4">BIASafe AI — SaaS Product Launch Video</a></li><li><a href="../media/mg-zip-superagents.mp4">Zip Superagents — SaaS Launch Video — Studio: Motion Graphix</a></li><li><a href="../media/mg-linksquares.mp4">LinkSquares — SaaS Feature Launch — Studio: Motion Graphix</a></li></ul><h2>Explainer Videos</h2><ul><li><a href="../media/mg-multiplier.mp4">Multiplier — Employer of Record Explainer — Studio: Motion Graphix</a></li><li><a href="../media/mg-zip-procure-to-pay.mp4">Zip Procure-to-Pay — SaaS Product Walkthrough — Studio: Motion Graphix</a></li><li><a href="../media/mg-sauna-wordware.mp4">Sauna by Wordware — SaaS Product Story — Studio: Motion Graphix</a></li></ul></noscript>
+    <noscript><h2>SaaS Videos</h2><ul><li><a href="../media/biasafe.mp4">BIASafe AI — SaaS Product Launch Video</a></li><li><a href="../media/mg-zip-superagents.mp4">Zip Superagents — SaaS Launch Video — Studio: Motion Graphix</a></li><li><a href="../media/mg-linksquares.mp4">LinkSquares — SaaS Feature Launch — Studio: Motion Graphix</a></li><li><a href="../media/mg-multiplier.mp4">Multiplier — Employer of Record Explainer — Studio: Motion Graphix</a></li><li><a href="../media/mg-zip-procure-to-pay.mp4">Zip Procure-to-Pay — SaaS Product Walkthrough — Studio: Motion Graphix</a></li><li><a href="../media/mg-sauna-wordware.mp4">Sauna by Wordware — SaaS Product Story — Studio: Motion Graphix</a></li></ul></noscript>
   </section>
 </main>
 
@@ -73,8 +73,8 @@
 <script>
 // this site's own works.txt, put in by tools/upwork/build.py, takes the place of the main one
 window.ROOT = '../';
-window.EARLY = { 'works.txt': Promise.resolve("# Сайт про SaaS для откликов на Upwork (черновик noctulake.com/saas-new/, потом noctulake.com/saas/)\n# Правила те же, что в главном works.txt: Название | файл | описание | обложка | размер.\n# После правки запусти из корня: python3 tools/upwork/build.py\n\n[site]\nname: Eugene K.\ntitle: Eugene K. — SaaS Launch & Explainer Videos\ndescription: SaaS animation by motion designer Eugene K.: launch videos, explainers and product walkthroughs for software and AI tools. Price open to discussion.\noffer: SaaS | Launch Videos | Explainer Videos\nemail: noctulawork@gmail.com\ntelegram: https://t.me/noctulake\nwhatsapp: https://wa.me/995574256214\nlinkedin: https://www.linkedin.com/in/eknoctula/\n\n[Launch Videos]\nBIASafe AI — SaaS Product Launch Video | media/biasafe.mp4 | | media/biasafe.jpg | full\nZip Superagents — SaaS Launch Video | media/mg-zip-superagents.mp4 | Studio: Motion Graphix | media/mg-zip-superagents.jpg | half\nLinkSquares — SaaS Feature Launch | media/mg-linksquares.mp4 | Studio: Motion Graphix | media/mg-linksquares.jpg | half\n\n[Explainer Videos]\nMultiplier — Employer of Record Explainer | media/mg-multiplier.mp4 | Studio: Motion Graphix | media/mg-multiplier.jpg | full\nZip Procure-to-Pay — SaaS Product Walkthrough | media/mg-zip-procure-to-pay.mp4 | Studio: Motion Graphix | media/mg-zip-procure-to-pay.jpg | half\nSauna by Wordware — SaaS Product Story | media/mg-sauna-wordware.mp4 | Studio: Motion Graphix | media/mg-sauna-wordware.jpg | half\n") };
-window.AT = {"biasafe": ["launch-videos", "BIASafe AI — SaaS Product Launch Video"], "zip-superagents": ["launch-videos", "Zip Superagents — SaaS Launch Video"], "linksquares": ["launch-videos", "LinkSquares — SaaS Feature Launch"], "multiplier": ["explainer-videos", "Multiplier — Employer of Record Explainer"], "zip-procure-to-pay": ["explainer-videos", "Zip Procure-to-Pay — SaaS Product Walkthrough"], "sauna": ["explainer-videos", "Sauna by Wordware — SaaS Product Story"]};
+window.EARLY = { 'works.txt': Promise.resolve("# Сайт про SaaS для откликов на Upwork (черновик noctulake.com/saas-new/, потом noctulake.com/saas/)\n# Правила те же, что в главном works.txt: Название | файл | описание | обложка | размер.\n# После правки запусти из корня: python3 tools/upwork/build.py\n\n[site]\nname: Eugene K.\ntitle: Eugene K. — SaaS Launch & Explainer Videos\ndescription: SaaS animation by motion designer Eugene K.: launch videos, explainers and product walkthroughs for software and AI tools. Price open to discussion.\noffer: SaaS | Launch Videos | Explainer Videos\nemail: noctulawork@gmail.com\ntelegram: https://t.me/noctulake\nwhatsapp: https://wa.me/995574256214\nlinkedin: https://www.linkedin.com/in/eknoctula/\n\n# одна вкладка = все работы на одной странице, без переключателя (просьба Юджина 1 января)\n[SaaS Videos]\nBIASafe AI — SaaS Product Launch Video | media/biasafe.mp4 | | media/biasafe.jpg | full\nZip Superagents — SaaS Launch Video | media/mg-zip-superagents.mp4 | Studio: Motion Graphix | media/mg-zip-superagents.jpg | half\nLinkSquares — SaaS Feature Launch | media/mg-linksquares.mp4 | Studio: Motion Graphix | media/mg-linksquares.jpg | half\nMultiplier — Employer of Record Explainer | media/mg-multiplier.mp4 | Studio: Motion Graphix | media/mg-multiplier.jpg | full\nZip Procure-to-Pay — SaaS Product Walkthrough | media/mg-zip-procure-to-pay.mp4 | Studio: Motion Graphix | media/mg-zip-procure-to-pay.jpg | half\nSauna by Wordware — SaaS Product Story | media/mg-sauna-wordware.mp4 | Studio: Motion Graphix | media/mg-sauna-wordware.jpg | half\n") };
+window.AT = {"biasafe": ["saas-videos", "BIASafe AI — SaaS Product Launch Video"], "zip-superagents": ["saas-videos", "Zip Superagents — SaaS Launch Video"], "linksquares": ["saas-videos", "LinkSquares — SaaS Feature Launch"], "multiplier": ["saas-videos", "Multiplier — Employer of Record Explainer"], "zip-procure-to-pay": ["saas-videos", "Zip Procure-to-Pay — SaaS Product Walkthrough"], "sauna": ["saas-videos", "Sauna by Wordware — SaaS Product Story"]};
 // Links to one work, like /saas/#multiplier: open its tab, scroll to it, keep the address
 (() => {
   const at = window.AT, grid = document.getElementById('grid');
@@ -98,6 +98,6 @@ window.AT = {"biasafe": ["launch-videos", "BIASafe AI — SaaS Product Launch Vi
   ask(location.hash.slice(1));
 })();
 </script>
-<script src="../app.js?v=20270101e"></script>
+<script src="../app.js?v=20270101h"></script>
 </body>
 </html>
