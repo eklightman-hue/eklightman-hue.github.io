@@ -38,7 +38,7 @@
         if (i > 0) site[line.slice(0, i).trim().toLowerCase()] = line.slice(i + 1).trim();
       } else if (cur) {
         const [title = '', link = '', desc = '', cover = '', size = ''] = line.split('|').map((s) => s.trim());
-        if (title || link) cur.works.push({ title, link: local(safe(link)), desc, cover: local(safe(cover)), size: /^(big|big-r|half|mid|wide|quarter|full|tall)$/i.test(size) ? size.toLowerCase() : '', group: cur.group || '' });
+        if (title || link) cur.works.push({ title, link: local(safe(link)), desc, cover: local(safe(cover)), size: /^(big|big-r|half|mid|wide|quarter|poster|full|tall)$/i.test(size) ? size.toLowerCase() : '', group: cur.group || '' });
       }
     }
     return { site, tabs };
@@ -111,9 +111,9 @@
     // size from the 5th field of the line: big, big-r (big on the right), half, quarter, full or tall (a vertical video)
     // the card gets its shape from the manifest at once, so nothing jumps when the video loads later
     const mi = md.kind === 'video' || md.kind === 'image' ? info(md.src) : null;
-    const vert = md.vert || w.size === 'tall' || !!(mi && md.kind === 'video' && mi.h > mi.w) || (w.size === 'quarter' && md.kind === 'image' && !!mi);
-    const cls = tall ? 'card' : ['card', w.size === 'tall' ? '' : w.size, vert ? 'vert' : ''].filter(Boolean).join(' ');
-    const st = !tall && vert && mi ? ` style="--ar:${mi.w} / ${mi.h}"` : '';
+    const vert = md.vert || w.size === 'tall' || !!(mi && md.kind === 'video' && mi.h > mi.w) || (/^(quarter|poster)$/.test(w.size) && md.kind === 'image' && !!mi);
+    const cls = tall ? 'card' : ['card', w.size === 'tall' ? '' : w.size === 'poster' ? 'quarter' : w.size, vert ? 'vert' : ''].filter(Boolean).join(' ');
+    const st = !tall && vert && mi ? ` style="--ar:${w.size === 'poster' ? '.65' : `${mi.w} / ${mi.h}`}"` : '';
     let inner = '';
     const cover = w.cover || (md.kind === 'image' ? md.src : md.thumb || '');
     // a video loads nothing until its card comes near the screen (see show)
@@ -133,7 +133,7 @@
   }
 
   // Old tab links keep working after tabs were merged
-  const ALIAS = { '3d-animation': 'animation-for-business', 'ai-video': 'motion-design' };
+  const ALIAS = { '3d-animation': 'animation-for-business', 'ai-video': 'editing', 'motion-design': 'editing', 'video-editing': 'editing', 'automotive': 'animation-for-business' };
   function show(slugName) {
     if (!DATA || !DATA.tabs.length) return;
     slugName = ALIAS[slugName] || slugName;
@@ -351,15 +351,16 @@
       MAN = await manifest;
       const main = parse(t);
       if (!/^[a-z0-9][a-z0-9-]{0,60}$/.test(who)) {
-        // "merge: page | Tab | Tab" in [site]: on the main page the works of the later tabs follow those of the first one, in one tab;
-        // on their own page the tabs stay separate, and old links to the later tabs open there
-        const [mpage, into, ...adds] = (main.site.merge || '').split('|').map((x) => x.trim());
-        const named = (n) => main.tabs.find((x) => x.name.toLowerCase() === (n || '').toLowerCase());
+        // "hide: Tab or block | ..." in [site]: kept in works.txt but not shown
+        const hidden = (main.site.hide || '').split('|').map((x) => x.trim().toLowerCase()).filter(Boolean);
+        main.tabs = main.tabs.filter((x) => !hidden.includes(x.name.toLowerCase()));
+        for (const x of main.tabs) x.works = x.works.filter((w) => !hidden.includes(w.group.toLowerCase()));
+        // "merge: Tab | Tab" in [site]: the works of the later tabs follow those of the first one, in one tab
+        const [into, ...adds] = (main.site.merge || '').split('|').map((x) => x.trim().toLowerCase());
+        const named = (n) => main.tabs.find((x) => x.name.toLowerCase() === n);
         const base = named(into);
-        if (base && /^[a-z0-9-]+$/.test(mpage)) {
+        if (base) {
           const extra = adds.map(named).filter((x) => x && x !== base);
-          const h = decodeURIComponent(location.hash.slice(1)), hs = ALIAS[h] || h;
-          if (extra.some((x) => x.slug === hs)) { location.replace(mpage + '/#' + hs); return; }
           base.works = [...base.works, ...extra.flatMap((x) => x.works)];
           main.tabs = main.tabs.filter((x) => !extra.includes(x));
         }

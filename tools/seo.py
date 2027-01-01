@@ -48,8 +48,13 @@ def main():
     site, tabs = parse(open('works.txt', encoding='utf-8').read())
     off = [x.strip().lower() for x in site.get('elsewhere', '').split('|')[1:] if x.strip()]
     tabs = [x for x in tabs if x['name'].lower() not in off]
-    # merge: page | Tab | Tab — on the main page the later tabs' works follow the first one's, in one tab
-    mg = [x.strip().lower() for x in site.get('merge', '').split('|')[1:] if x.strip()]
+    # hide: Tab or block — not on the main page
+    hid = [x.strip().lower() for x in site.get('hide', '').split('|') if x.strip()]
+    for x in tabs:
+        x['works'] = [w for w in x['works'] if w['group'].lower() not in hid]
+    tabs = [x for x in tabs if x['works'] and x['name'].lower() not in hid]
+    # merge: Tab | Tab — the later tabs' works follow the first one's, in one tab
+    mg = [x.strip().lower() for x in site.get('merge', '').split('|') if x.strip()]
     base = next((x for x in tabs if mg and x['name'].lower() == mg[0]), None)
     if base:
         extra = [x for n in mg[1:] for x in tabs if x['name'].lower() == n and x is not base]
@@ -111,7 +116,7 @@ def main():
     s = block(s, 'works', works)
     open('index.html', 'w', encoding='utf-8').write(s)
     today = datetime.date.today().isoformat()
-    open('sitemap.xml', 'w').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>{SITE}</loc><lastmod>{today}</lastmod></url>\n  <url><loc>{SITE}producer/</loc><lastmod>{today}</lastmod></url>\n  <url><loc>{SITE}services/</loc><lastmod>{today}</lastmod></url>\n  <url><loc>{SITE}editing/</loc><lastmod>{today}</lastmod></url>\n  <url><loc>{SITE}saas/</loc><lastmod>{today}</lastmod></url>\n</urlset>\n')
+    open('sitemap.xml', 'w').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>{SITE}</loc><lastmod>{today}</lastmod></url>\n  <url><loc>{SITE}producer/</loc><lastmod>{today}</lastmod></url>\n  <url><loc>{SITE}services/</loc><lastmod>{today}</lastmod></url>\n  <url><loc>{SITE}saas/</loc><lastmod>{today}</lastmod></url>\n</urlset>\n')
     print('seo: %d tabs, %d works, %d links in sameAs' % (len(tabs), sum(len(t['works']) for t in tabs), len(person['sameAs'])))
 
 if __name__ == '__main__':

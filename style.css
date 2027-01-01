@@ -192,6 +192,8 @@ img,video,iframe{display:block}
   .card.vert{grid-row:span 2}
   .card.vert .media{aspect-ratio:var(--ar,9/16);flex:none;min-height:0}
   .card.quarter.vert{grid-row:auto}
+  /* products and cars are mixed here: lets a tall card fill the free place left of a big-r one */
+  .grid[data-tab="animation-for-business"]{grid-auto-flow:dense}
 }
 @media(max-width:640px){.grid{grid-template-columns:minmax(0,1fr)}}
 /* No white band behind the tabs at rest: the pink background shows through.

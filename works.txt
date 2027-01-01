@@ -25,7 +25,7 @@ name: Eugene K.
 # title: заголовок сайта во вкладке браузера и в Google. description: описание под ним в поиске (до ~155 знаков).
 # После правки этих строк или списка работ запусти: python3 tools/seo.py
 title: Eugene K. — 3D Product Animation, SaaS Animation & Motion Design
-description: Freelance motion designer Eugene K.: 3D product animation, SaaS explainer animation, VFX, iGaming motion design and video editing for brands.
+description: Freelance motion designer Eugene K.: 3D product animation, SaaS explainer animation, VFX, motion design and video editing for brands.
 # Шоурил наверху сайта: вставь ссылку на YouTube, Vimeo или media/showreel.mp4. Пусто — блока нет.
 showreel:
 # role: большой заголовок над шоурилом. Пусто — заголовка нет. Слова между *звёздочками* будут розовыми,
@@ -41,45 +41,42 @@ mascot: off
 email: noctulawork@gmail.com
 telegram: https://t.me/noctulake
 whatsapp: https://wa.me/995574256214
-# merge: папка страницы | вкладка на главной | вкладки, которые в неё добавляются.
-# На главной они стоят одной вкладкой, а на странице noctulake.com/editing остаются раздельными.
-merge: editing | Video Editing | Motion Design
+# hide: вкладки или блоки ("## Название"), которые не показываются на сайте.
+hide: iGaming
+# merge: вкладка | вкладки, работы которых добавляются в неё. Страницы noctulake.com/editing больше нет, адрес открывает эту вкладку.
+merge: Editing | Motion Design
 instagram: https://www.instagram.com/noctulake/
 linkedin: https://www.linkedin.com/in/eknoctula/
 contra: https://contra.com/eugene_k_diimecik
 upwork: https://www.upwork.com/freelancers/~0177b6b767ed53a4f9
 
 [Animation for Business]
-# Размер карточки: 5-е поле строки. big = крупная слева, big-r = крупная справа (рядом с ней две обычные), half = половина ряда, mid = половина ряда по центру, wide = две трети ряда по центру, quarter = четверть, full = на всю ширину, tall = вертикальное видео.
+# Размер карточки: 5-е поле строки. big = крупная слева, big-r = крупная справа (рядом с ней две обычные), half = половина ряда, poster = четверть ряда, вертикальная (все одной высоты), mid = половина ряда по центру, wide = две трети ряда по центру, quarter = четверть, full = на всю ширину, tall = вертикальное видео.
 # Строка "## Название" начинает внутри вкладки отдельный блок со своим заголовком.
 # Наушники на Vimeo, если захочешь вернуть плеер Vimeo вместо файла:
 # Product Animation for Headphones | https://vimeo.com/1157761024
-## Product Films
+# Машины стоят вперемешку с продуктом (с 1 января), отдельной вкладки Automotive больше нет. Порядок строк: продукт, машина, продукт, машина.
 Aigner Timepieces — 3D Product Animation | media/aigner-timepieces.mp4 | | media/aigner-timepieces.jpg | full
 DanForce Bold-S — 3D Product Animation | media/danforce.mp4 | | media/danforce.jpg | big
-Headphones — 3D Product Animation | media/headphones.mp4 | | media/headphones.jpg
-AI-Powered Makeup Mask — 3D Product Animation | media/mask.mp4 | | media/mask.jpg
-Bluecube — 3D Product Animation | media/bluecube.mp4 | | media/bluecube.jpg
-Meridian Filling Line — 3D Mechanical Animation | media/meridian.mp4 | | media/meridian.jpg
-Tray Transfer Machine — 3D Mechanical Animation | media/tray-transfer.mp4 | | media/tray-transfer.jpg
-## Vertical Reels
-Sneakers — 3D Product Animation | media/sneakers.mp4 | | media/sneakers.jpg | quarter
-Piggu — 3D Product Reel | media/piggu.mp4 | | media/piggu.jpg | quarter
-Saffron — Winter 3D Product Reel | media/snow.mp4 | | media/snow.jpg | quarter
-Nivea Aloe & Hydration — 3D Product Reel | media/nivea.mp4 | | media/nivea.jpg | quarter
-
-[Automotive]
-Mercedes — 3D TV Spot | media/mercedes.mp4 | | media/mercedes.jpg | full
-## Jeep Grand Cherokee Trackhawk
-Jeep Trackhawk — Film | media/trackhawk-film.mp4 | | media/trackhawk-film.jpg | half
-Jeep Trackhawk — Client Clip | media/trackhawk-clip.mp4 | | media/trackhawk-clip.jpg | half
-Jeep Trackhawk — Mountain Road, Front | media/trackhawk-01-mountain-front.jpg | | | tall
-Jeep Trackhawk — Mountain Road, Rear | media/trackhawk-02-mountain-rear.jpg | | | tall
-Jeep Trackhawk — Mountain Road, Line-Up | media/trackhawk-03-mountain-line-up.jpg | | | tall
-Jeep Trackhawk — Container Port, Front | media/trackhawk-04-port-front.jpg | | | quarter
-Jeep Trackhawk — Container Port, Rear | media/trackhawk-05-port-rear.jpg | | | quarter
-Jeep Trackhawk — Container Port, Wheel Detail | media/trackhawk-06-port-detail.jpg | | | quarter
-Jeep Trackhawk — Container Port, Backlight | media/trackhawk-07-port-backlight.jpg | | | quarter
+Jeep Trackhawk — Film | media/trackhawk-film.mp4 | Concept film | media/trackhawk-film.jpg | tall
+Headphones — 3D Product Animation | media/headphones.mp4 | | media/headphones.jpg | big-r
+Jeep Trackhawk — Clip | media/trackhawk-clip.mp4 | Concept clip | media/trackhawk-clip.jpg | tall
+AI-Powered Makeup Mask — 3D Product Animation | media/mask.mp4 | | media/mask.jpg | half
+Mercedes — 3D TV Spot | media/mercedes.mp4 | Concept | media/mercedes.jpg | half
+Bluecube — 3D Product Animation | media/bluecube.mp4 | | media/bluecube.jpg | big-r
+Jeep Trackhawk — Mountain Road, Rear | media/trackhawk-02-mountain-rear.jpg | Concept render | | tall
+Sneakers — 3D Product Animation | media/sneakers.mp4 | | media/sneakers.jpg | poster
+Jeep Trackhawk — Mountain Road, Front | media/trackhawk-01-mountain-front.jpg | Concept render | | poster
+Piggu — 3D Product Reel | media/piggu.mp4 | | media/piggu.jpg | poster
+Jeep Trackhawk — Container Port, Rear | media/trackhawk-05-port-rear.jpg | Concept render | | poster
+Meridian Filling Line — 3D Mechanical Animation | media/meridian.mp4 | | media/meridian.jpg | big-r
+Jeep Trackhawk — Container Port, Front | media/trackhawk-04-port-front.jpg | Concept render | | tall
+Saffron — Winter 3D Product Reel | media/snow.mp4 | | media/snow.jpg | poster
+Jeep Trackhawk — Mountain Road, Line-Up | media/trackhawk-03-mountain-line-up.jpg | Concept render | | poster
+Nivea Aloe & Hydration — 3D Product Reel | media/nivea.mp4 | | media/nivea.jpg | poster
+Jeep Trackhawk — Container Port, Wheel Detail | media/trackhawk-06-port-detail.jpg | Concept render | | poster
+Tray Transfer Machine — 3D Mechanical Animation | media/tray-transfer.mp4 | | media/tray-transfer.jpg | big-r
+Jeep Trackhawk — Container Port, Backlight | media/trackhawk-07-port-backlight.jpg | Concept render | | tall
 
 [SaaS Animation]
 n8n — SaaS Product Video | media/n8n.mp4 | Studio: Really Good Videos | media/n8n.jpg | big
@@ -148,7 +145,7 @@ App Logo Reveal — AI Animation | media/ai-app-logo.mp4 | | media/ai-app-logo.j
 AI Presenter — Talking Head | media/ai-presenter-1.mp4 | | media/ai-presenter-1.jpg | tall
 AI Presenter — Talking Head 2 | media/ai-presenter-2.mp4 | | media/ai-presenter-2.jpg | tall
 
-[Video Editing]
+[Editing]
 Editor Pricing Explained — Vertical Edit | media/editing-editor-pricing.mp4 | | media/editing-editor-pricing.jpg | tall
 Stadium Before & After — Vertical Edit | media/editing-stadium-before-after.mp4 | | media/editing-stadium-before-after.jpg | tall
 Editor Intro — Vertical Edit | media/editing-intro-vertical.mp4 | | media/editing-intro-vertical.jpg | tall
