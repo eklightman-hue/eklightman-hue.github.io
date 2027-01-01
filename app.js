@@ -351,6 +351,18 @@
       MAN = await manifest;
       const main = parse(t);
       if (!/^[a-z0-9][a-z0-9-]{0,60}$/.test(who)) {
+        // "merge: page | Tab | Tab" in [site]: on the main page the works of the later tabs follow those of the first one, in one tab;
+        // on their own page the tabs stay separate, and old links to the later tabs open there
+        const [mpage, into, ...adds] = (main.site.merge || '').split('|').map((x) => x.trim());
+        const named = (n) => main.tabs.find((x) => x.name.toLowerCase() === (n || '').toLowerCase());
+        const base = named(into);
+        if (base && /^[a-z0-9-]+$/.test(mpage)) {
+          const extra = adds.map(named).filter((x) => x && x !== base);
+          const h = decodeURIComponent(location.hash.slice(1)), hs = ALIAS[h] || h;
+          if (extra.some((x) => x.slug === hs)) { location.replace(mpage + '/#' + hs); return; }
+          base.works = [...base.works, ...extra.flatMap((x) => x.works)];
+          main.tabs = main.tabs.filter((x) => !extra.includes(x));
+        }
         // "elsewhere: page | Tab | Tab" in [site]: those tabs live on their own page, not on the main one
         const [page, ...names] = (main.site.elsewhere || '').split('|').map((x) => x.trim());
         if (page && /^[a-z0-9-]+$/.test(page) && names.length) {

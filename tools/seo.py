@@ -48,6 +48,13 @@ def main():
     site, tabs = parse(open('works.txt', encoding='utf-8').read())
     off = [x.strip().lower() for x in site.get('elsewhere', '').split('|')[1:] if x.strip()]
     tabs = [x for x in tabs if x['name'].lower() not in off]
+    # merge: page | Tab | Tab — on the main page the later tabs' works follow the first one's, in one tab
+    mg = [x.strip().lower() for x in site.get('merge', '').split('|')[1:] if x.strip()]
+    base = next((x for x in tabs if mg and x['name'].lower() == mg[0]), None)
+    if base:
+        extra = [x for n in mg[1:] for x in tabs if x['name'].lower() == n and x is not base]
+        base['works'] = base['works'] + [w for x in extra for w in x['works']]
+        tabs = [x for x in tabs if not any(x is y for y in extra)]
     e = lambda t: html.escape(t, quote=True)
     name = site.get('name') or 'Portfolio'
     title = site.get('title') or name
