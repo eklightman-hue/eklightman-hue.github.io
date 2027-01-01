@@ -63,13 +63,14 @@ Headphones — 3D Product Animation | media/headphones.mp4 | | media/headphones.
 AI-Powered Makeup Mask — 3D Product Animation | media/mask.mp4 | | media/mask.jpg | half
 Bluecube — 3D Product Animation | media/bluecube.mp4 | | media/bluecube.jpg | big-r
 Jeep Trackhawk — Clip | media/trackhawk-clip.mp4 | Concept clip | media/trackhawk-clip.jpg | tall
-Sneakers — 3D Product Animation | media/sneakers.mp4 | | media/sneakers.jpg | quarter
-Piggu — 3D Product Reel | media/piggu.mp4 | | media/piggu.jpg | quarter
-Saffron — Winter 3D Product Reel | media/snow.mp4 | | media/snow.jpg | quarter
-Nivea Aloe & Hydration — 3D Product Reel | media/nivea.mp4 | | media/nivea.jpg | quarter
-Mercedes — 3D TV Spot | media/mercedes.mp4 | Concept | media/mercedes.jpg | full
 Meridian Filling Line — 3D Mechanical Animation | media/meridian.mp4 | | media/meridian.jpg | half
 Tray Transfer Machine — 3D Mechanical Animation | media/tray-transfer.mp4 | | media/tray-transfer.jpg | half
+Mercedes — 3D TV Spot | media/mercedes.mp4 | Concept | media/mercedes.jpg | full
+# Вертикальные ролики убраны с сайта 1 января. Чтобы вернуть, убери "# " в начале строк:
+# Sneakers — 3D Product Animation | media/sneakers.mp4 | | media/sneakers.jpg | quarter
+# Piggu — 3D Product Reel | media/piggu.mp4 | | media/piggu.jpg | quarter
+# Saffron — Winter 3D Product Reel | media/snow.mp4 | | media/snow.jpg | quarter
+# Nivea Aloe & Hydration — 3D Product Reel | media/nivea.mp4 | | media/nivea.jpg | quarter
 # Рендеры машин убраны с сайта 1 января, остались только ролики. Чтобы вернуть, убери "# " в начале строк:
 # Jeep Trackhawk — Mountain Road, Rear | media/trackhawk-02-mountain-rear.jpg | Concept render | | tall
 # Jeep Trackhawk — Mountain Road, Front | media/trackhawk-01-mountain-front.jpg | Concept render | | quarter
