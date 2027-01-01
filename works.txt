@@ -44,13 +44,13 @@ whatsapp: https://wa.me/995574256214
 # hide: вкладки или блоки ("## Название"), которые не показываются на сайте.
 hide: iGaming | 3D Billboards & VFX
 # merge: вкладка | вкладки, работы которых добавляются в неё. Страницы noctulake.com/editing больше нет, адрес открывает эту вкладку.
-merge: Editing | Ads and AI
+merge: Reels Editing | Ads and AI
 instagram: https://www.instagram.com/noctulake/
 linkedin: https://www.linkedin.com/in/eknoctula/
 contra: https://contra.com/eugene_k_diimecik
 upwork: https://www.upwork.com/freelancers/~0177b6b767ed53a4f9
 
-[Animation for Business]
+[3D Animation]
 # Размер карточки: 5-е поле строки. big = крупная слева, big-r = крупная справа (рядом с ней две обычные), half = половина ряда, mid = половина ряда по центру, wide = две трети ряда по центру, quarter = четверть, full = на всю ширину, tall = вертикальное видео.
 # Строка "## Название" начинает внутри вкладки отдельный блок со своим заголовком.
 # Наушники на Vimeo, если захочешь вернуть плеер Vimeo вместо файла:
@@ -146,7 +146,7 @@ App Logo Reveal — AI Animation | media/ai-app-logo.mp4 | | media/ai-app-logo.j
 AI Presenter — Talking Head | media/ai-presenter-1.mp4 | | media/ai-presenter-1.jpg | tall
 AI Presenter — Talking Head 2 | media/ai-presenter-2.mp4 | | media/ai-presenter-2.jpg | tall
 
-[Editing]
+[Reels Editing]
 Editor Pricing Explained — Vertical Edit | media/editing-editor-pricing.mp4 | | media/editing-editor-pricing.jpg | tall
 Stadium Before & After — Vertical Edit | media/editing-stadium-before-after.mp4 | | media/editing-stadium-before-after.jpg | tall
 Editor Intro — Vertical Edit | media/editing-intro-vertical.mp4 | | media/editing-intro-vertical.jpg | tall

@@ -102,8 +102,8 @@
   let DATA = null;
   const grid = $('grid'), tabsEl = $('tabs');
 
-  // a tab named Social Media, Reels, Shorts, Vertical or TikTok shows its works as a row of tall 9:16 cards
-  const isTall = (tab) => /reel|short|vertical|tiktok|social|рилс|вертик/i.test(tab.name);
+  // a tab named Social Media, Reels, Shorts, Vertical or TikTok shows its works as a row of tall 9:16 cards, unless the works have sizes of their own
+  const isTall = (tab) => /reel|short|vertical|tiktok|social|рилс|вертик/i.test(tab.name) && !tab.works.some((w) => w.size);
   let tall = false;
 
   function card(w, i) {
@@ -133,7 +133,7 @@
   }
 
   // Old tab links keep working after tabs were merged
-  const ALIAS = { '3d-animation': 'animation-for-business', 'ai-video': 'editing', 'saas-animation': 'motion-design', 'video-editing': 'editing', 'automotive': 'animation-for-business' };
+  const ALIAS = { 'animation-for-business': '3d-animation', 'automotive': '3d-animation', 'saas-animation': 'motion-design', 'editing': 'reels-editing', 'video-editing': 'reels-editing', 'ai-video': 'reels-editing' };
   function show(slugName) {
     if (!DATA || !DATA.tabs.length) return;
     slugName = ALIAS[slugName] || slugName;
