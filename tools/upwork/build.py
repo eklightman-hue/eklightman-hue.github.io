@@ -6,6 +6,7 @@ Run from the repo root:  python3 tools/upwork/build.py
   saas-new/works.txt -> saas-new/index.html   draft of the new noctulake.com/saas/, closed to search engines
 Works, tab names, title and headline words are in each works.txt; the steps and the reviews are below."""
 import html, json, os, re, sys
+sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.join(sys.path[0], '..'))
 from seo import parse
 e = lambda s: html.escape(s, quote=True)

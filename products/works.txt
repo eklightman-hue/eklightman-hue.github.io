@@ -19,7 +19,7 @@ upwork: https://www.upwork.com/freelancers/~0177b6b767ed53a4f9
 [3D Renders]
 Lip Stick — 3D Product Render | media/render-lip-stick.jpg | | | tall
 VidaGlow Supplements — 3D Product Render | media/render-vidaglow.jpg | | | tall
-Elpis Gold — 3D Product Render | media/render-elpis-gold.jpg | | | tall
+Elpis Gold — 3D Product Render | media/render-elpis-gold-clean.jpg | | | tall
 Domus Savage Clasp, Pink — Engraving Detail | media/pink-bracelet-clasp.jpg | | | big
 Domus Savage Clasp, Clear — Engraving Detail | media/render-clasp-clear.jpg | |
 Domus Savage Clasp, Light Blue — Engraving Detail | media/render-clasp-blue.jpg | |
