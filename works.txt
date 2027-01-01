@@ -59,12 +59,12 @@ upwork: https://www.upwork.com/freelancers/~0177b6b767ed53a4f9
 Aigner Timepieces — 3D Product Animation | media/aigner-timepieces.mp4 | | media/aigner-timepieces.jpg | full
 DanForce Bold-S — 3D Product Animation | media/danforce.mp4 | | media/danforce.jpg | big
 Jeep Trackhawk — Film | media/trackhawk-film.mp4 | Concept film | media/trackhawk-film.jpg | tall
-Headphones — 3D Product Animation | media/headphones.mp4 | | media/headphones.jpg | half
-AI-Powered Makeup Mask — 3D Product Animation | media/mask.mp4 | | media/mask.jpg | half
-Bluecube — 3D Product Animation | media/bluecube.mp4 | | media/bluecube.jpg | big-r
-Jeep Trackhawk — Clip | media/trackhawk-clip.mp4 | Concept clip | media/trackhawk-clip.jpg | tall
 Meridian Filling Line — 3D Mechanical Animation | media/meridian.mp4 | | media/meridian.jpg | half
 Tray Transfer Machine — 3D Mechanical Animation | media/tray-transfer.mp4 | | media/tray-transfer.jpg | half
+Bluecube — 3D Product Animation | media/bluecube.mp4 | | media/bluecube.jpg | big-r
+Jeep Trackhawk — Clip | media/trackhawk-clip.mp4 | Concept clip | media/trackhawk-clip.jpg | tall
+Headphones — 3D Product Animation | media/headphones.mp4 | | media/headphones.jpg | half
+AI-Powered Makeup Mask — 3D Product Animation | media/mask.mp4 | | media/mask.jpg | half
 Mercedes — 3D TV Spot | media/mercedes.mp4 | Concept | media/mercedes.jpg | full
 # Вертикальные ролики убраны с сайта 1 января. Чтобы вернуть, убери "# " в начале строк:
 # Sneakers — 3D Product Animation | media/sneakers.mp4 | | media/sneakers.jpg | quarter
