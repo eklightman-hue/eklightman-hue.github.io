@@ -1,0 +1,23 @@
+# Сайт про SaaS для откликов на Upwork (черновик noctulake.com/saas-new/, потом noctulake.com/saas/)
+# Правила те же, что в главном works.txt: Название | файл | описание | обложка | размер.
+# После правки запусти из корня: python3 tools/upwork/build.py
+
+[site]
+name: Eugene K.
+title: Eugene K. — SaaS Launch & Explainer Videos
+description: SaaS animation by motion designer Eugene K.: launch videos, explainers and product walkthroughs for software and AI tools. Price open to discussion.
+offer: SaaS | Launch Videos | Explainer Videos
+email: noctulawork@gmail.com
+telegram: https://t.me/noctulake
+whatsapp: https://wa.me/995574256214
+linkedin: https://www.linkedin.com/in/eknoctula/
+
+[Launch Videos]
+BIASafe AI — SaaS Product Launch Video | media/biasafe.mp4 | | media/biasafe.jpg | full
+Zip Superagents — SaaS Launch Video | media/mg-zip-superagents.mp4 | Studio: Motion Graphix | media/mg-zip-superagents.jpg | half
+LinkSquares — SaaS Feature Launch | media/mg-linksquares.mp4 | Studio: Motion Graphix | media/mg-linksquares.jpg | half
+
+[Explainer Videos]
+Multiplier — Employer of Record Explainer | media/mg-multiplier.mp4 | Studio: Motion Graphix | media/mg-multiplier.jpg | full
+Zip Procure-to-Pay — SaaS Product Walkthrough | media/mg-zip-procure-to-pay.mp4 | Studio: Motion Graphix | media/mg-zip-procure-to-pay.jpg | half
+Sauna by Wordware — SaaS Product Story | media/mg-sauna-wordware.mp4 | Studio: Motion Graphix | media/mg-sauna-wordware.jpg | half
