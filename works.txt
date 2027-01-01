@@ -24,8 +24,8 @@
 name: Eugene K.
 # title: заголовок сайта во вкладке браузера и в Google. description: описание под ним в поиске (до ~155 знаков).
 # После правки этих строк или списка работ запусти: python3 tools/seo.py
-title: Eugene K. — 3D Animation, Motion Design & Reels Editing
-description: Freelance motion designer Eugene K.: 3D product animation, motion design and reels editing for brands.
+title: Eugene K. — 3D Animation, Motion Design, Reels Editing & AI Video
+description: Freelance motion designer Eugene K.: 3D product animation, motion design, reels editing and AI video for brands.
 # Шоурил наверху сайта: вставь ссылку на YouTube, Vimeo или media/showreel.mp4. Пусто — блока нет.
 showreel:
 # role: большой заголовок над шоурилом. Пусто — заголовка нет. Слова между *звёздочками* будут розовыми,
@@ -35,7 +35,7 @@ role:
 about:
 # Прежний текст (убран 15 декабря, можно вернуть): about: I'm Eugene, a *3D motion designer* and *video editor*.
 # offer: строка над вкладками. Первая часть (до первой |) стоит на месте, её можно оставить пустой, следующие через | сменяют друг друга, как счётчик. Пусто — строки нет.
-offer: | 3D Animation | Motion Design | Reels Editing
+offer: | 3D Animation | Motion Design | Reels Editing | AI Video
 # mascot: on — милый маскот выглядывает сбоку, из-за правого края сайта. off — без маскота.
 mascot: off
 email: noctulawork@gmail.com
@@ -44,7 +44,7 @@ whatsapp: https://wa.me/995574256214
 # hide: вкладки или блоки ("## Название"), которые не показываются на сайте.
 hide: iGaming | 3D Billboards & VFX
 # merge: вкладка | вкладки, работы которых добавляются в неё. Страницы noctulake.com/editing больше нет, адрес открывает эту вкладку.
-merge: Reels Editing | Ads and AI
+merge: Reels Editing | Ads
 instagram: https://www.instagram.com/noctulake/
 linkedin: https://www.linkedin.com/in/eknoctula/
 contra: https://contra.com/eugene_k_diimecik
@@ -117,7 +117,7 @@ Giant Plush at the Merlion — VFX Reel | media/merlion.mp4 | | media/merlion.jp
 Cowboy Hats at Harbour Town — VFX Reel | media/cowboy-hats.mp4 | | media/cowboy-hats.jpg | tall
 iS Clinical — Paris Film | media/isclinical-paris-film.mp4 | | media/isclinical-paris-film.jpg | full
 
-[Ads and AI]
+[Ads]
 # Гемблинг и рекламные ролики: слоты, бонусы, CGI и VFX реклама.
 ## iGaming
 GoCrypto — Animated App Ad | media/gocrypto.mp4 | | media/gocrypto.jpg | big
@@ -135,7 +135,16 @@ Plinko — UGC Game Ad (UK) | media/plinko-uk.mp4 | | media/plinko-uk.jpg | tall
 ## Ad Creatives
 VPNochka — Animated Banner | media/vpnochka.mp4 | | media/vpnochka.jpg | big
 Tvoya Pizza — Mascot Ad | media/tvoya-pizza.mp4 | | media/tvoya-pizza.jpg | tall
-## AI Video
+
+[Reels Editing]
+Editor Pricing Explained — Vertical Edit | media/editing-editor-pricing.mp4 | | media/editing-editor-pricing.jpg | tall
+Stadium Before & After — Vertical Edit | media/editing-stadium-before-after.mp4 | | media/editing-stadium-before-after.jpg | tall
+Editor Intro — Vertical Edit | media/editing-intro-vertical.mp4 | | media/editing-intro-vertical.jpg | tall
+Editor Intro — YouTube Edit | media/editing-intro.mp4 | | media/editing-intro.jpg
+Studio Intro — Motion Graphics | media/editing-studio-intro.mp4 | | media/editing-studio-intro.jpg
+Fever Explainer — YouTube Edit | media/editing-fever-explainer.mp4 | | media/editing-fever-explainer.jpg
+
+[AI Video]
 Black & Yellow Cream — AI Beauty Ad | media/ai-black-yellow-cream.mp4 | | media/ai-black-yellow-cream.jpg | big
 Wild Roman Perfume — AI Product Ad | media/ai-wild-roman-perfume.mp4 | | media/ai-wild-roman-perfume.jpg
 Carpathia Tea — AI Mascot Ad | media/ai-carpathia-tea.mp4 | | media/ai-carpathia-tea.jpg
@@ -146,14 +155,6 @@ Outdoor Lifestyle — AI Brand Film | media/ai-outdoor-film.mp4 | | media/ai-out
 App Logo Reveal — AI Animation | media/ai-app-logo.mp4 | | media/ai-app-logo.jpg | tall
 AI Presenter — Talking Head | media/ai-presenter-1.mp4 | | media/ai-presenter-1.jpg | tall
 AI Presenter — Talking Head 2 | media/ai-presenter-2.mp4 | | media/ai-presenter-2.jpg | tall
-
-[Reels Editing]
-Editor Pricing Explained — Vertical Edit | media/editing-editor-pricing.mp4 | | media/editing-editor-pricing.jpg | tall
-Stadium Before & After — Vertical Edit | media/editing-stadium-before-after.mp4 | | media/editing-stadium-before-after.jpg | tall
-Editor Intro — Vertical Edit | media/editing-intro-vertical.mp4 | | media/editing-intro-vertical.jpg | tall
-Editor Intro — YouTube Edit | media/editing-intro.mp4 | | media/editing-intro.jpg
-Studio Intro — Motion Graphics | media/editing-studio-intro.mp4 | | media/editing-studio-intro.jpg
-Fever Explainer — YouTube Edit | media/editing-fever-explainer.mp4 | | media/editing-fever-explainer.jpg
 
 # Вкладка Character Animation убрана с сайта 1 января. Чтобы вернуть, убери "# " в начале строк ниже и запусти python3 tools/seo.py.
 # [Character Animation]
