@@ -24,8 +24,8 @@
 name: Eugene K.
 # title: заголовок сайта во вкладке браузера и в Google. description: описание под ним в поиске (до ~155 знаков).
 # После правки этих строк или списка работ запусти: python3 tools/seo.py
-title: Eugene K. — 3D Product Animation, SaaS Animation & Motion Design
-description: Freelance motion designer Eugene K.: 3D product animation, SaaS explainer animation, motion design and video editing for brands.
+title: Eugene K. — 3D Animation, Motion Design & Reels Editing
+description: Freelance motion designer Eugene K.: 3D product animation, motion design and reels editing for brands.
 # Шоурил наверху сайта: вставь ссылку на YouTube, Vimeo или media/showreel.mp4. Пусто — блока нет.
 showreel:
 # role: большой заголовок над шоурилом. Пусто — заголовка нет. Слова между *звёздочками* будут розовыми,
@@ -35,7 +35,7 @@ role:
 about:
 # Прежний текст (убран 15 декабря, можно вернуть): about: I'm Eugene, a *3D motion designer* and *video editor*.
 # offer: строка над вкладками. Первая часть (до первой |) стоит на месте, её можно оставить пустой, следующие через | сменяют друг друга, как счётчик. Пусто — строки нет.
-offer: | 3D Product Animation | SaaS Animation | Motion Design | Video Editing
+offer: | 3D Animation | Motion Design | Reels Editing
 # mascot: on — милый маскот выглядывает сбоку, из-за правого края сайта. off — без маскота.
 mascot: off
 email: noctulawork@gmail.com
