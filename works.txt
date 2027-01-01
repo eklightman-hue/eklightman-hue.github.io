@@ -137,9 +137,10 @@ Plinko — UGC Game Ad (UK) | media/plinko-uk.mp4 | | media/plinko-uk.jpg | tall
 Triceps Pushdown — Fitness Reel | media/reels-triceps-pushdown.mp4 | | media/reels-triceps-pushdown.jpg | tall
 Crypto Explainer — Talking Head Reel | media/reels-crypto-explainer.mp4 | | media/reels-crypto-explainer.jpg | tall
 Family Home — Real Estate Reel | media/reels-family-home.mp4 | | media/reels-family-home.jpg | tall
-Walk & Talk — Kinetic Text Reel | media/reels-walk-and-talk.mp4 | | media/reels-walk-and-talk.jpg | quarter
-Steel Watches — Review Reel | media/reels-steel-watches.mp4 | | media/reels-steel-watches.jpg | quarter
-Modern House — Real Estate Reel | media/reels-modern-house.mp4 | | media/reels-modern-house.jpg | quarter
+# Три ролика в низком качестве (360x640) убраны 1 января. Вернуть, когда будут файлы в 1080p: убери "# " и поставь tall вместо quarter:
+# Walk & Talk — Kinetic Text Reel | media/reels-walk-and-talk.mp4 | | media/reels-walk-and-talk.jpg | quarter
+# Steel Watches — Review Reel | media/reels-steel-watches.mp4 | | media/reels-steel-watches.jpg | quarter
+# Modern House — Real Estate Reel | media/reels-modern-house.mp4 | | media/reels-modern-house.jpg | quarter
 # Прежние работы этой вкладки убраны 1 января. Чтобы вернуть, убери "# " в начале строк:
 # Editor Pricing Explained — Vertical Edit | media/editing-editor-pricing.mp4 | | media/editing-editor-pricing.jpg | tall
 # Stadium Before & After — Vertical Edit | media/editing-stadium-before-after.mp4 | | media/editing-stadium-before-after.jpg | tall

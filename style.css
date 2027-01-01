@@ -196,14 +196,15 @@ img,video,iframe{display:block}
   .grid[data-tab="3d-animation"]{grid-auto-flow:dense}
 }
 @media(max-width:640px){.grid{grid-template-columns:minmax(0,1fr)}}
-/* Reels Editing: all vertical. The sharp files (tall) make the first row, the small 360x640 ones (quarter) a smaller centred row; two in a row on a phone */
+/* Reels Editing: all vertical. The sharp files (tall) make the first row, the small 360x640 ones (quarter) a smaller centred row. On a phone: sharp ones one per row, small ones two */
 .grid[data-tab="reels-editing"]{--g:clamp(20px,3vw,32px);display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;column-gap:var(--g)}
 .grid[data-tab="reels-editing"]>.card{flex:none;width:calc((100% - 2*var(--g))/3 - .1px)}
 .grid[data-tab="reels-editing"]>.card.quarter{width:min(248px,calc((100% - 2*var(--g))/3 - .1px))}
 .grid[data-tab="reels-editing"]>.card .media{aspect-ratio:9/16}
 @media(max-width:640px){
   .grid[data-tab="reels-editing"]{--g:14px;row-gap:24px}
-  .grid[data-tab="reels-editing"]>.card,.grid[data-tab="reels-editing"]>.card.quarter{width:calc((100% - var(--g))/2 - .1px)}
+  .grid[data-tab="reels-editing"]>.card{width:100%}
+  .grid[data-tab="reels-editing"]>.card.quarter{width:calc((100% - var(--g))/2 - .1px)}
 }
 /* A very wide banner at full width keeps its own shape instead of being cropped to 16:9 */
 .card.full[style*="--ar"] .media{aspect-ratio:var(--ar)}
