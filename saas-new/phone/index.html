@@ -1,4 +1,4 @@
 <!DOCTYPE html><meta charset="utf-8"><meta name="robots" content="noindex"><title>check</title>
 <style>body{margin:8px;background:#888;display:flex;gap:10px}iframe{width:375px;height:880px;border:0;background:#fff}</style>
-<script>const q=new URLSearchParams(location.search).get('u')||'products';const hs=(new URLSearchParams(location.search).get('h')||',process,reviews,contact').split(',');
+<body><script>const q=new URLSearchParams(location.search).get('u')||'products';const hs=(new URLSearchParams(location.search).get('h')||',process,reviews,contact').split(',');
 for(const h of hs){const f=document.createElement('iframe');f.src='/'+q+'/?'+Date.now()+(h?'#'+h:'');document.body.append(f)}</script>
