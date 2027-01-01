@@ -207,12 +207,13 @@
   const dlg = $('viewer'), stage = $('stage');
   function open(w) {
     const md = media(w.link);
+    stage.style.maxHeight = '';
     stage.className = 'stage' + (md.vert ? ' vert' : '') + (md.kind === 'image' ? ' free' : '');
     if (md.kind === 'youtube' || md.kind === 'vimeo') {
       stage.innerHTML = `<iframe src="${esc(md.embed)}" title="${esc(w.title)}" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe>`;
     } else if (md.kind === 'video') {
       stage.innerHTML = `<video src="${esc(md.src)}" controls autoplay playsinline></video>`;
-      stage.firstElementChild.addEventListener('loadedmetadata', (e) => { if (e.target.videoHeight > e.target.videoWidth) stage.classList.add('vert'); }, { once: true });
+      stage.firstElementChild.addEventListener('loadedmetadata', (e) => { const v = e.target; if (v.videoHeight > v.videoWidth) { stage.classList.add('vert'); if (v.videoHeight < 900) stage.style.maxHeight = `min(80vh, ${Math.round(v.videoHeight * 1.15)}px)`; } }, { once: true });
     } else {
       stage.innerHTML = `<img src="${esc(md.src)}" alt="${esc(w.title)}">`;
     }

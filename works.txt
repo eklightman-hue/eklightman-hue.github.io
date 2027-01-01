@@ -132,16 +132,22 @@ Chicken Road 2 — UGC Game Ad (UK) | media/chicken-road-2-uk.mp4 | | media/chic
 Chicken Road — Animated Story Ad | media/chicken-road-story.mp4 | | media/chicken-road-story.jpg | tall
 Chicken Road — Halloween Game Ad | media/chicken-road-halloween.mp4 | | media/chicken-road-halloween.jpg | tall
 Plinko — UGC Game Ad (UK) | media/plinko-uk.mp4 | | media/plinko-uk.jpg | tall
-## Ad Creatives
-VPNochka — Animated Banner | media/vpnochka.mp4 | | media/vpnochka.jpg | full
 
 [Reels Editing]
-Editor Pricing Explained — Vertical Edit | media/editing-editor-pricing.mp4 | | media/editing-editor-pricing.jpg | tall
-Stadium Before & After — Vertical Edit | media/editing-stadium-before-after.mp4 | | media/editing-stadium-before-after.jpg | tall
-Editor Intro — Vertical Edit | media/editing-intro-vertical.mp4 | | media/editing-intro-vertical.jpg | tall
-Editor Intro — YouTube Edit | media/editing-intro.mp4 | | media/editing-intro.jpg
-Studio Intro — Motion Graphics | media/editing-studio-intro.mp4 | | media/editing-studio-intro.jpg
-Fever Explainer — YouTube Edit | media/editing-fever-explainer.mp4 | | media/editing-fever-explainer.jpg
+Triceps Pushdown — Fitness Reel | media/reels-triceps-pushdown.mp4 | | media/reels-triceps-pushdown.jpg | tall
+Crypto Explainer — Talking Head Reel | media/reels-crypto-explainer.mp4 | | media/reels-crypto-explainer.jpg | tall
+Family Home — Real Estate Reel | media/reels-family-home.mp4 | | media/reels-family-home.jpg | tall
+Walk & Talk — Kinetic Text Reel | media/reels-walk-and-talk.mp4 | | media/reels-walk-and-talk.jpg | quarter
+Steel Watches — Review Reel | media/reels-steel-watches.mp4 | | media/reels-steel-watches.jpg | quarter
+Modern House — Real Estate Reel | media/reels-modern-house.mp4 | | media/reels-modern-house.jpg | quarter
+# Прежние работы этой вкладки убраны 1 января. Чтобы вернуть, убери "# " в начале строк:
+# Editor Pricing Explained — Vertical Edit | media/editing-editor-pricing.mp4 | | media/editing-editor-pricing.jpg | tall
+# Stadium Before & After — Vertical Edit | media/editing-stadium-before-after.mp4 | | media/editing-stadium-before-after.jpg | tall
+# Editor Intro — Vertical Edit | media/editing-intro-vertical.mp4 | | media/editing-intro-vertical.jpg | tall
+# Editor Intro — YouTube Edit | media/editing-intro.mp4 | | media/editing-intro.jpg
+# Studio Intro — Motion Graphics | media/editing-studio-intro.mp4 | | media/editing-studio-intro.jpg
+# Fever Explainer — YouTube Edit | media/editing-fever-explainer.mp4 | | media/editing-fever-explainer.jpg
+# VPNochka — Animated Banner | media/vpnochka.mp4 | | media/vpnochka.jpg | full
 
 [AI Video]
 Black & Yellow Cream — AI Beauty Ad | media/ai-black-yellow-cream.mp4 | | media/ai-black-yellow-cream.jpg | big
