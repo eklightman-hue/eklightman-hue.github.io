@@ -51,32 +51,33 @@ contra: https://contra.com/eugene_k_diimecik
 upwork: https://www.upwork.com/freelancers/~0177b6b767ed53a4f9
 
 [Animation for Business]
-# Размер карточки: 5-е поле строки. big = крупная слева, big-r = крупная справа (рядом с ней две обычные), half = половина ряда, poster = четверть ряда, вертикальная (все одной высоты), mid = половина ряда по центру, wide = две трети ряда по центру, quarter = четверть, full = на всю ширину, tall = вертикальное видео.
+# Размер карточки: 5-е поле строки. big = крупная слева, big-r = крупная справа (рядом с ней две обычные), half = половина ряда, mid = половина ряда по центру, wide = две трети ряда по центру, quarter = четверть, full = на всю ширину, tall = вертикальное видео.
 # Строка "## Название" начинает внутри вкладки отдельный блок со своим заголовком.
 # Наушники на Vimeo, если захочешь вернуть плеер Vimeo вместо файла:
 # Product Animation for Headphones | https://vimeo.com/1157761024
-# Машины стоят вперемешку с продуктом (с 1 января), отдельной вкладки Automotive больше нет. Порядок строк: продукт, машина, продукт, машина.
+# Ролики с машинами стоят вперемешку с продуктом (с 1 января), отдельной вкладки Automotive больше нет.
 Aigner Timepieces — 3D Product Animation | media/aigner-timepieces.mp4 | | media/aigner-timepieces.jpg | full
 DanForce Bold-S — 3D Product Animation | media/danforce.mp4 | | media/danforce.jpg | big
 Jeep Trackhawk — Film | media/trackhawk-film.mp4 | Concept film | media/trackhawk-film.jpg | tall
-Headphones — 3D Product Animation | media/headphones.mp4 | | media/headphones.jpg | big-r
-Jeep Trackhawk — Clip | media/trackhawk-clip.mp4 | Concept clip | media/trackhawk-clip.jpg | tall
+Headphones — 3D Product Animation | media/headphones.mp4 | | media/headphones.jpg | half
 AI-Powered Makeup Mask — 3D Product Animation | media/mask.mp4 | | media/mask.jpg | half
-Mercedes — 3D TV Spot | media/mercedes.mp4 | Concept | media/mercedes.jpg | half
 Bluecube — 3D Product Animation | media/bluecube.mp4 | | media/bluecube.jpg | big-r
-Jeep Trackhawk — Mountain Road, Rear | media/trackhawk-02-mountain-rear.jpg | Concept render | | tall
-Sneakers — 3D Product Animation | media/sneakers.mp4 | | media/sneakers.jpg | poster
-Jeep Trackhawk — Mountain Road, Front | media/trackhawk-01-mountain-front.jpg | Concept render | | poster
-Piggu — 3D Product Reel | media/piggu.mp4 | | media/piggu.jpg | poster
-Jeep Trackhawk — Container Port, Rear | media/trackhawk-05-port-rear.jpg | Concept render | | poster
-Meridian Filling Line — 3D Mechanical Animation | media/meridian.mp4 | | media/meridian.jpg | big-r
-Jeep Trackhawk — Container Port, Front | media/trackhawk-04-port-front.jpg | Concept render | | tall
-Saffron — Winter 3D Product Reel | media/snow.mp4 | | media/snow.jpg | poster
-Jeep Trackhawk — Mountain Road, Line-Up | media/trackhawk-03-mountain-line-up.jpg | Concept render | | poster
-Nivea Aloe & Hydration — 3D Product Reel | media/nivea.mp4 | | media/nivea.jpg | poster
-Jeep Trackhawk — Container Port, Wheel Detail | media/trackhawk-06-port-detail.jpg | Concept render | | poster
-Tray Transfer Machine — 3D Mechanical Animation | media/tray-transfer.mp4 | | media/tray-transfer.jpg | big-r
-Jeep Trackhawk — Container Port, Backlight | media/trackhawk-07-port-backlight.jpg | Concept render | | tall
+Jeep Trackhawk — Clip | media/trackhawk-clip.mp4 | Concept clip | media/trackhawk-clip.jpg | tall
+Sneakers — 3D Product Animation | media/sneakers.mp4 | | media/sneakers.jpg | quarter
+Piggu — 3D Product Reel | media/piggu.mp4 | | media/piggu.jpg | quarter
+Saffron — Winter 3D Product Reel | media/snow.mp4 | | media/snow.jpg | quarter
+Nivea Aloe & Hydration — 3D Product Reel | media/nivea.mp4 | | media/nivea.jpg | quarter
+Mercedes — 3D TV Spot | media/mercedes.mp4 | Concept | media/mercedes.jpg | full
+Meridian Filling Line — 3D Mechanical Animation | media/meridian.mp4 | | media/meridian.jpg | half
+Tray Transfer Machine — 3D Mechanical Animation | media/tray-transfer.mp4 | | media/tray-transfer.jpg | half
+# Рендеры машин убраны с сайта 1 января, остались только ролики. Чтобы вернуть, убери "# " в начале строк:
+# Jeep Trackhawk — Mountain Road, Rear | media/trackhawk-02-mountain-rear.jpg | Concept render | | tall
+# Jeep Trackhawk — Mountain Road, Front | media/trackhawk-01-mountain-front.jpg | Concept render | | quarter
+# Jeep Trackhawk — Container Port, Rear | media/trackhawk-05-port-rear.jpg | Concept render | | quarter
+# Jeep Trackhawk — Container Port, Front | media/trackhawk-04-port-front.jpg | Concept render | | tall
+# Jeep Trackhawk — Mountain Road, Line-Up | media/trackhawk-03-mountain-line-up.jpg | Concept render | | quarter
+# Jeep Trackhawk — Container Port, Wheel Detail | media/trackhawk-06-port-detail.jpg | Concept render | | quarter
+# Jeep Trackhawk — Container Port, Backlight | media/trackhawk-07-port-backlight.jpg | Concept render | | tall
 
 [SaaS Animation]
 n8n — SaaS Product Video | media/n8n.mp4 | Studio: Really Good Videos | media/n8n.jpg | big

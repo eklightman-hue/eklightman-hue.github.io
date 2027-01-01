@@ -38,7 +38,7 @@
         if (i > 0) site[line.slice(0, i).trim().toLowerCase()] = line.slice(i + 1).trim();
       } else if (cur) {
         const [title = '', link = '', desc = '', cover = '', size = ''] = line.split('|').map((s) => s.trim());
-        if (title || link) cur.works.push({ title, link: local(safe(link)), desc, cover: local(safe(cover)), size: /^(big|big-r|half|mid|wide|quarter|poster|full|tall)$/i.test(size) ? size.toLowerCase() : '', group: cur.group || '' });
+        if (title || link) cur.works.push({ title, link: local(safe(link)), desc, cover: local(safe(cover)), size: /^(big|big-r|half|mid|wide|quarter|full|tall)$/i.test(size) ? size.toLowerCase() : '', group: cur.group || '' });
       }
     }
     return { site, tabs };
@@ -111,9 +111,9 @@
     // size from the 5th field of the line: big, big-r (big on the right), half, quarter, full or tall (a vertical video)
     // the card gets its shape from the manifest at once, so nothing jumps when the video loads later
     const mi = md.kind === 'video' || md.kind === 'image' ? info(md.src) : null;
-    const vert = md.vert || w.size === 'tall' || !!(mi && md.kind === 'video' && mi.h > mi.w) || (/^(quarter|poster)$/.test(w.size) && md.kind === 'image' && !!mi);
-    const cls = tall ? 'card' : ['card', w.size === 'tall' ? '' : w.size === 'poster' ? 'quarter' : w.size, vert ? 'vert' : ''].filter(Boolean).join(' ');
-    const st = !tall && vert && mi ? ` style="--ar:${w.size === 'poster' ? '.65' : `${mi.w} / ${mi.h}`}"` : '';
+    const vert = md.vert || w.size === 'tall' || !!(mi && md.kind === 'video' && mi.h > mi.w) || (w.size === 'quarter' && md.kind === 'image' && !!mi);
+    const cls = tall ? 'card' : ['card', w.size === 'tall' ? '' : w.size, vert ? 'vert' : ''].filter(Boolean).join(' ');
+    const st = !tall && vert && mi ? ` style="--ar:${mi.w} / ${mi.h}"` : '';
     let inner = '';
     const cover = w.cover || (md.kind === 'image' ? md.src : md.thumb || '');
     // a video loads nothing until its card comes near the screen (see show)
