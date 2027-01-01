@@ -1,4 +1,4 @@
-# Сайт про SaaS для откликов на Upwork (черновик noctulake.com/saas-new/, потом noctulake.com/saas/)
+# Сайт про SaaS для откликов на Upwork: noctulake.com/saas/
 # Правила те же, что в главном works.txt: Название | файл | описание | обложка | размер.
 # После правки запусти из корня: python3 tools/upwork/build.py
 

@@ -3,6 +3,7 @@
 The selling version since Dec 30, 2026: works sorted by what the client needs, reviews, contacts in the footer.
 To add a work: put a line in WORKS (for search engines) and in TASKS (for the page), a short silent loop <id>.mp4 and its first frame <id>.webp in saas/clips/."""
 import html, json, sys
+if '--old' not in sys.argv: sys.exit("This is the OLD SaaS page (process and reviews). Since Jan 1, 2027 noctulake.com/saas/ is built by tools/upwork/build.py from saas/works.txt. The old page is whole in git: git checkout e5fdedc -- saas tools/saas. Add --old only to bring it back.")
 from urllib.parse import quote
 DRAFT = '--draft' in sys.argv
 e = lambda s: html.escape(s, quote=True)

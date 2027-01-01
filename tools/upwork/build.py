@@ -4,7 +4,7 @@ and show only the works, the 3D one in two tabs, the SaaS one all on one page: o
 To bring those two blocks back on a site, set its 'blocks' to True below and run this again.
 Run from the repo root:  python3 tools/upwork/build.py
   products/works.txt -> products/index.html   noctulake.com/products/
-  saas-new/works.txt -> saas-new/index.html   draft of the new noctulake.com/saas/, closed to search engines
+  saas/works.txt -> saas/index.html           noctulake.com/saas/ (since Jan 1, 2027; /saas-new/ was its draft and leads there)
 Works, tab names, title and headline words are in each works.txt; the steps and the reviews (switched off) are below."""
 import html, json, os, re, sys
 sys.dont_write_bytecode = True
@@ -30,7 +30,7 @@ SITES = [
    ('He always responded promptly. Any requested changes were handled quickly. We would highly recommend and will be working with him in the future!', 'Amazon product renders, 2023'),
    ('He delivered top notch quality work. On top of that, communication was a pleasure and constantly updated throughout the project. Revisions were quick.', '3D rendering and animation video, 2023')],
   'ids': {}},
- {'dir': 'saas-new', 'url': BASE + 'saas/', 'draft': True, 'blocks': False, 'service': 'SaaS launch and explainer videos', 'line': True,
+ {'dir': 'saas', 'url': BASE + 'saas/', 'draft': False, 'blocks': False, 'service': 'SaaS launch and explainer videos', 'line': True,
   'steps': [
    ('You send a link', 'And a few lines on what the video is for and when you launch.'),
    ('You get a plan and a price', 'Stages and review dates are agreed before work starts.'),

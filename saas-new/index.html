@@ -3,101 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Eugene K. — SaaS Launch &amp; Explainer Videos</title>
-<meta name="description" content="SaaS animation by motion designer Eugene K.: launch videos, explainers and product walkthroughs for software and AI tools. Price open to discussion.">
+<title>SaaS videos by Eugene K.</title>
+<meta name="robots" content="noindex">
 <link rel="canonical" href="https://noctulake.com/saas/">
-<meta name="robots" content="noindex, nofollow">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://noctulake.com/saas/">
-<meta property="og:site_name" content="Eugene K.">
-<meta property="og:title" content="Eugene K. — SaaS Launch &amp; Explainer Videos">
-<meta property="og:description" content="SaaS animation by motion designer Eugene K.: launch videos, explainers and product walkthroughs for software and AI tools. Price open to discussion.">
-<meta property="og:image" content="https://noctulake.com/saas-new/og.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Eugene K. — SaaS Launch &amp; Explainer Videos">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Eugene K. — SaaS Launch &amp; Explainer Videos">
-<meta name="twitter:description" content="SaaS animation by motion designer Eugene K.: launch videos, explainers and product walkthroughs for software and AI tools. Price open to discussion.">
-<meta name="twitter:image" content="https://noctulake.com/saas-new/og.jpg">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://noctulake.com/saas/", "url": "https://noctulake.com/saas/", "name": "Eugene K. — SaaS Launch & Explainer Videos", "description": "SaaS animation by motion designer Eugene K.: launch videos, explainers and product walkthroughs for software and AI tools. Price open to discussion.", "inLanguage": "en", "about": {"@id": "https://noctulake.com/saas/#service"}}, {"@type": "Service", "@id": "https://noctulake.com/saas/#service", "name": "SaaS launch and explainer videos", "serviceType": "SaaS launch and explainer videos", "url": "https://noctulake.com/saas/", "provider": {"@type": "Person", "@id": "https://noctulake.com/#me", "name": "Eugene K.", "url": "https://noctulake.com/", "jobTitle": "Motion Designer", "email": "mailto:noctulawork@gmail.com"}}]}</script>
-<link rel="preload" href="../fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../media/manifest.json?v=20261228a" as="fetch" crossorigin>
-<link rel="preload" href="../media/web/biasafe.webp" as="image" fetchpriority="high">
-<link rel="stylesheet" href="../style.css?v=20270101k">
-<style>
-/* SaaS: no closing block, only one line of contacts (his choice of Dec 30) */
-.foot.line{padding-block:24px 36px}
-.foot.line .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:0 28px}
-.foot.line .mail,.foot.line .links{margin:0}
-.foot.line .links{gap:0 28px}
-.foot.line .links a{color:var(--ink);font-weight:500}
-.foot.line .links a:hover{color:var(--pink)}
-.foot.line .small{margin-left:auto}
-.card{scroll-margin-top:96px}
-/* both tabs fit a narrow phone whole */
-@media(max-width:480px){.tab{padding:0 10px;font-size:12px}.foot.line .small{margin-left:0;flex-basis:100%;padding-top:6px}}
-</style>
+<meta http-equiv="refresh" content="1; url=../saas/">
+<script>location.replace("../saas/" + location.hash)</script>
 </head>
-<body>
-<header class="top"><div class="wrap top-row">
-  <a class="logo" id="logo" href="#">Eugene K.</a>
-  <div class="top-links"><a class="hire" id="hire" href="#contact">Contact</a></div>
-</div></header>
-
-<main>
-  <section class="intro wrap" hidden><h1 id="name" hidden></h1><p class="role" id="role"></p><p class="about" id="about"></p></section>
-  <section class="reel wrap" id="reel" hidden></section>
-  <section class="offer wrap" id="offer" hidden></section>
-  <nav class="tabs" aria-label="Sections"><div class="wrap tabs-bar"><div class="tabs-row" id="tabs" role="tablist"></div></div></nav>
-  <section class="wrap">
-    <div class="grid" id="grid" aria-live="polite"><p class="empty">Loading works…</p></div>
-    <noscript><h2>SaaS Videos</h2><ul><li><a href="../media/biasafe.mp4">BIASafe AI — SaaS Product Launch Video</a></li><li><a href="../media/mg-zip-superagents.mp4">Zip Superagents — SaaS Launch Video — Studio: Motion Graphix</a></li><li><a href="../media/mg-linksquares.mp4">LinkSquares — SaaS Feature Launch — Studio: Motion Graphix</a></li><li><a href="../media/mg-multiplier.mp4">Multiplier — Employer of Record Explainer — Studio: Motion Graphix</a></li><li><a href="../media/mg-zip-procure-to-pay.mp4">Zip Procure-to-Pay — SaaS Product Walkthrough — Studio: Motion Graphix</a></li><li><a href="../media/mg-sauna-wordware.mp4">Sauna by Wordware — SaaS Product Story — Studio: Motion Graphix</a></li></ul></noscript>
-  </section>
-</main>
-
-<footer class="foot line" id="contact"><div class="wrap">
-  <p class="mail" id="mail"></p>
-  <div class="links" id="links"></div>
-  <p class="small" id="copy"></p>
-</div></footer>
-
-<dialog class="viewer" id="viewer" aria-label="Work viewer">
-  <div class="viewer-box">
-    <div class="stage" id="stage"></div>
-    <div class="viewer-cap"><div><strong id="v-title"></strong><span id="v-desc"></span></div></div>
-  </div>
-</dialog>
-
-<script>
-// this site's own works.txt, put in by tools/upwork/build.py, takes the place of the main one
-window.ROOT = '../';
-window.EARLY = { 'works.txt': Promise.resolve("# Сайт про SaaS для откликов на Upwork (черновик noctulake.com/saas-new/, потом noctulake.com/saas/)\n# Правила те же, что в главном works.txt: Название | файл | описание | обложка | размер.\n# После правки запусти из корня: python3 tools/upwork/build.py\n\n[site]\nname: Eugene K.\ntitle: Eugene K. — SaaS Launch & Explainer Videos\ndescription: SaaS animation by motion designer Eugene K.: launch videos, explainers and product walkthroughs for software and AI tools. Price open to discussion.\noffer: SaaS | Launch Videos | Explainer Videos\nemail: noctulawork@gmail.com\ntelegram: https://t.me/noctulake\nwhatsapp: https://wa.me/995574256214\nlinkedin: https://www.linkedin.com/in/eknoctula/\n\n# одна вкладка = все работы на одной странице, без переключателя (просьба Юджина 1 января)\n[SaaS Videos]\nBIASafe AI — SaaS Product Launch Video | media/biasafe.mp4 | | media/biasafe.jpg | full\nZip Superagents — SaaS Launch Video | media/mg-zip-superagents.mp4 | Studio: Motion Graphix | media/mg-zip-superagents.jpg | half\nLinkSquares — SaaS Feature Launch | media/mg-linksquares.mp4 | Studio: Motion Graphix | media/mg-linksquares.jpg | half\nMultiplier — Employer of Record Explainer | media/mg-multiplier.mp4 | Studio: Motion Graphix | media/mg-multiplier.jpg | full\nZip Procure-to-Pay — SaaS Product Walkthrough | media/mg-zip-procure-to-pay.mp4 | Studio: Motion Graphix | media/mg-zip-procure-to-pay.jpg | half\nSauna by Wordware — SaaS Product Story | media/mg-sauna-wordware.mp4 | Studio: Motion Graphix | media/mg-sauna-wordware.jpg | half\n") };
-window.AT = {"biasafe": ["saas-videos", "BIASafe AI — SaaS Product Launch Video"], "zip-superagents": ["saas-videos", "Zip Superagents — SaaS Launch Video"], "linksquares": ["saas-videos", "LinkSquares — SaaS Feature Launch"], "multiplier": ["saas-videos", "Multiplier — Employer of Record Explainer"], "zip-procure-to-pay": ["saas-videos", "Zip Procure-to-Pay — SaaS Product Walkthrough"], "sauna": ["saas-videos", "Sauna by Wordware — SaaS Product Story"]};
-// Links to one work, like /saas/#multiplier: open its tab, scroll to it, keep the address
-(() => {
-  const at = window.AT, grid = document.getElementById('grid');
-  let want = '';
-  const go = () => {
-    const w = at[want];
-    if (!w || grid.dataset.tab !== w[0]) return;
-    const card = [...grid.querySelectorAll('.card')].find((c) => (c.querySelector('h3') || {}).textContent === w[1]);
-    if (!card) return;
-    const id = want; want = '';
-    setTimeout(() => { card.scrollIntoView({ block: 'center' }); history.replaceState(null, '', '#' + id); }, 80);
-  };
-  const ask = (h) => {
-    if (!at[h]) return false;
-    want = h;
-    if (grid.dataset.tab === at[h][0]) go(); else location.replace('#' + at[h][0]);
-    return true;
-  };
-  new MutationObserver(go).observe(grid, { childList: true, attributes: true, attributeFilter: ['data-tab'] });
-  addEventListener('hashchange', () => ask(location.hash.slice(1)));
-  ask(location.hash.slice(1));
-})();
-</script>
-<script src="../app.js?v=20270101k"></script>
-</body>
+<body><a href="../saas/">SaaS videos by Eugene K.</a></body>
 </html>
