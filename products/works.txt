@@ -5,9 +5,9 @@
 
 [site]
 name: Eugene K.
-title: Eugene K. — 3D Renders & 3D Product Animation
-description: 3D product renders and product animation by Eugene K.: still renders, launch films and how-it-works videos for brands and online stores.
-offer: | 3D Renders | 3D Animation
+title: Eugene K. — 3D Product Animation & 3D Renders
+description: 3D product animation and renders by Eugene K.: launch films, how-it-works videos and still renders for brands and online stores.
+offer: | 3D Animation | 3D Renders
 email: noctulawork@gmail.com
 telegram: https://t.me/noctulake
 whatsapp: https://wa.me/995574256214
@@ -15,6 +15,15 @@ linkedin: https://www.linkedin.com/in/eknoctula/
 instagram: https://www.instagram.com/noctulake/
 contra: https://contra.com/eugene_k_diimecik
 upwork: https://www.upwork.com/freelancers/~0177b6b767ed53a4f9
+
+[3D Product Animation]
+Aigner Timepieces — 3D Product Animation | media/aigner-timepieces.mp4 | | media/aigner-timepieces.jpg | full
+DanForce Bold-S — 3D Product Animation | media/danforce.mp4 | | media/danforce.jpg | big
+Headphones — 3D Product Animation | media/headphones.mp4 | | media/headphones.jpg
+AI-Powered Makeup Mask — 3D Product Animation | media/mask.mp4 | | media/mask.jpg
+Meridian Filling Line — 3D Mechanical Animation | media/meridian.mp4 | | media/meridian.jpg
+Bluecube — 3D Product Animation | media/bluecube.mp4 | | media/bluecube.jpg | big-r
+Tray Transfer Machine — 3D Mechanical Animation | media/tray-transfer.mp4 | | media/tray-transfer.jpg
 
 [3D Renders]
 Lip Stick — 3D Product Render | media/render-lip-stick.jpg | | | tall
@@ -26,12 +35,3 @@ Domus Savage Clasp, Light Blue — Engraving Detail | media/render-clasp-blue.jp
 Domus Savage Clear Bracelet — 3D Jewellery Render | media/render-bracelet-clear.jpg | | | tall
 Domus Savage Light Blue Bracelet — 3D Jewellery Render | media/render-bracelet-light-blue.jpg | | | tall
 Domus Savage Pink Bracelet — 3D Jewellery Render | media/pink-bracelet.jpg | | | tall
-
-[3D Product Animation]
-Aigner Timepieces — 3D Product Animation | media/aigner-timepieces.mp4 | | media/aigner-timepieces.jpg | full
-DanForce Bold-S — 3D Product Animation | media/danforce.mp4 | | media/danforce.jpg | big
-Headphones — 3D Product Animation | media/headphones.mp4 | | media/headphones.jpg
-AI-Powered Makeup Mask — 3D Product Animation | media/mask.mp4 | | media/mask.jpg
-Meridian Filling Line — 3D Mechanical Animation | media/meridian.mp4 | | media/meridian.jpg
-Bluecube — 3D Product Animation | media/bluecube.mp4 | | media/bluecube.jpg | big-r
-Tray Transfer Machine — 3D Mechanical Animation | media/tray-transfer.mp4 | | media/tray-transfer.jpg

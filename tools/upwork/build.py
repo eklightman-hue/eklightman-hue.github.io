@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Builds the two sites for Upwork replies. They look and work like the main page (same style.css and app.js),
-with two tabs each, then the production process and client reviews.
+with two tabs each and only the works: on Jan 1, 2027 he asked to take the production process and the reviews off.
+To bring those two blocks back on a site, set its 'blocks' to True below and run this again.
 Run from the repo root:  python3 tools/upwork/build.py
   products/works.txt -> products/index.html   noctulake.com/products/
   saas-new/works.txt -> saas-new/index.html   draft of the new noctulake.com/saas/, closed to search engines
-Works, tab names, title and headline words are in each works.txt; the steps and the reviews are below."""
+Works, tab names, title and headline words are in each works.txt; the steps and the reviews (switched off) are below."""
 import html, json, os, re, sys
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.join(sys.path[0], '..'))
@@ -16,7 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 read = lambda p: open(p, encoding='utf-8').read()
 slug = lambda s: re.sub(r'[^a-z0-9]+', '-', s.lower()).strip('-')
 SITES = [
- {'dir': 'products', 'url': BASE + 'products/', 'draft': False, 'service': '3D product renders and animation', 'line': False,
+ {'dir': 'products', 'url': BASE + 'products/', 'draft': False, 'blocks': False, 'service': '3D product renders and animation', 'line': False,
   'steps': [
    ('You send photos or a CAD file', 'And a few lines on where you will use the visuals.'),
    ('You get a plan and a price', 'Stages and review dates are agreed before work starts.'),
@@ -29,7 +30,7 @@ SITES = [
    ('He always responded promptly. Any requested changes were handled quickly. We would highly recommend and will be working with him in the future!', 'Amazon product renders, 2023'),
    ('He delivered top notch quality work. On top of that, communication was a pleasure and constantly updated throughout the project. Revisions were quick.', '3D rendering and animation video, 2023')],
   'ids': {}},
- {'dir': 'saas-new', 'url': BASE + 'saas/', 'draft': True, 'service': 'SaaS launch and explainer videos', 'line': True,
+ {'dir': 'saas-new', 'url': BASE + 'saas/', 'draft': True, 'blocks': False, 'service': 'SaaS launch and explainer videos', 'line': True,
   'steps': [
    ('You send a link', 'And a few lines on what the video is for and when you launch.'),
    ('You get a plan and a price', 'Stages and review dates are agreed before work starts.'),
@@ -87,6 +88,21 @@ def build(s):
   <div class="links" id="links"></div>
   <p class="small" id="copy"></p>
 </div></footer>'''
+    blocks = '' if not s['blocks'] else f'''
+  <section class="block wrap" id="process">
+  <h2>How production goes</h2>
+  {road(s['steps'])}
+  </section>
+
+  <section class="block wrap" id="reviews">
+  <h2>What clients say</h2>
+  <p class="rate">4.88 out of 5 on average, across 56 client ratings <a href="{UPWORK}" target="_blank" rel="noopener">on Upwork</a>.</p>
+  <div class="quotes">
+    {quotes}
+  </div>
+  </section>
+'''
+    css = read(HERE + '/sites.css') + (read(HERE + '/blocks.css') if s['blocks'] else '')
     page = f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -116,7 +132,7 @@ def build(s):
 <link rel="preload" href="../media/web/{first}.webp" as="image" fetchpriority="high">
 <link rel="stylesheet" href="../style.css?v={V}">
 <style>
-{read(HERE + '/sites.css')}</style>
+{css}</style>
 </head>
 <body>
 <header class="top"><div class="wrap top-row">
@@ -133,20 +149,7 @@ def build(s):
     <div class="grid" id="grid" aria-live="polite"><p class="empty">Loading works…</p></div>
     <noscript>{plain}</noscript>
   </section>
-
-  <section class="block wrap" id="process">
-  <h2>How production goes</h2>
-  {road(s['steps'])}
-  </section>
-
-  <section class="block wrap" id="reviews">
-  <h2>What clients say</h2>
-  <p class="rate">4.88 out of 5 on average, across 56 client ratings <a href="{UPWORK}" target="_blank" rel="noopener">on Upwork</a>.</p>
-  <div class="quotes">
-    {quotes}
-  </div>
-  </section>
-</main>
+{blocks}</main>
 
 {foot}
 

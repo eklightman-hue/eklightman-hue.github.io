@@ -27,64 +27,6 @@
 <link rel="preload" href="../media/web/biasafe.webp" as="image" fetchpriority="high">
 <link rel="stylesheet" href="../style.css?v=20270101e">
 <style>
-/* Added to the main style.css on the two sites for Upwork replies: the production process and the reviews under the works */
-:root{--read:light-dark(#6b6b6b,#9a9a9a);--pink-text:light-dark(#d81c47,#ff6b8b)}
-.block{padding-top:clamp(56px,8vw,104px)}
-.block h2{font:600 clamp(26px,4vw,40px)/1.12 var(--display);letter-spacing:-.01em;margin:0 0 clamp(28px,4vw,48px);text-wrap:balance}
-#process{padding-top:0}
-#reviews{padding-bottom:clamp(64px,10vw,120px)}
-.block{font-size:17px;scroll-margin-top:110px}
-#reviews{scroll-margin-top:40px}
-
-/* The process as a road. Computer: six stops go up and down along it, words above the upper stops and below the lower ones. Narrower than 1000px: the road winds down the page */
-.road{--stop:54px;--lane:32px;list-style:none;counter-reset:s;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:auto 208px auto;isolation:isolate}
-.road li{counter-increment:s;grid-column:var(--n);position:relative;padding-inline:2px;text-align:center}
-.road li:nth-child(odd){grid-row:1;align-self:end}
-.road li:nth-child(even){grid-row:3;align-self:start}
-.road li::before{content:counter(s);position:absolute;z-index:1;left:50%;width:var(--stop);height:var(--stop);margin-left:calc(var(--stop)/-2);border-radius:50%;display:grid;place-items:center;background:var(--pink);color:#fff;font:700 19px/1 var(--display);box-shadow:0 0 0 6px var(--bg)}
-.road li:nth-child(odd)::before{top:calc(100% + 18px)}
-.road li:nth-child(even)::before{bottom:calc(100% + 18px)}
-/* the words are wider than their column: neighbours stand on the other side of the road, so there is room */
-.road .w{width:138%;margin-left:-19%}
-.road b{display:block;font:600 17px/1.28 var(--display);text-wrap:balance}
-.road p{margin:8px auto 0;font-size:16px;line-height:1.5;text-wrap:balance}
-.road svg{position:absolute;overflow:visible;fill:none;pointer-events:none}
-.road path{stroke:light-dark(#ffe0e7,#3d1a23);stroke-width:var(--lane);vector-effect:non-scaling-stroke}
-.road .dash{stroke:var(--pink);stroke-width:3px;stroke-dasharray:10 12;animation:drive 1.6s linear infinite}
-@keyframes drive{to{stroke-dashoffset:-22}}
-.road .across{left:50%;width:100%;height:118px}
-.road li:nth-child(odd) .across{top:calc(100% + 45px)}
-.road li:nth-child(even) .across{bottom:calc(100% + 45px)}
-.road .down{display:none}
-@media(min-width:1001px){.road li:first-child .w{margin-left:0;width:130%;text-align:left}.road li:last-child .w{margin-left:-30%;width:130%;text-align:right}
-  .road li:first-child p{margin-left:0}.road li:last-child p{margin-right:0}
-  .road li:first-child::before{left:27px}.road li:first-child .across{left:27px;width:calc(150% - 27px)}
-  .road li:last-child::before{left:calc(100% - 27px)}.road li:nth-last-child(2) .across{width:calc(150% - 27px)}}
-@media(max-width:1000px){
-  .road{--stop:48px;--lane:28px;display:block}
-  .road li{padding:0 0 48px 100px;text-align:left;min-height:128px}
-  .road li:last-child{padding-bottom:0;min-height:0}
-  .road li::before,.road li:nth-child(odd)::before,.road li:nth-child(even)::before{top:0;bottom:auto;left:0;margin:0;font-size:18px}
-  .road li:nth-child(even)::before{left:32px}
-  .road .w{width:auto;margin:0}
-  .road b{padding-top:12px;font-size:18px;text-wrap:wrap}
-  .road p{margin:6px 0 0;max-width:44ch;text-wrap:pretty}
-  .road .across{display:none}
-  .road .down{display:block;left:24px;top:24px;width:32px;height:100%}
-}
-@media(prefers-reduced-motion:reduce){.road .dash{animation:none}}
-
-.rate{margin:0 0 clamp(28px,3vw,40px);font-size:18px}
-.block h2:has(+.rate){margin-bottom:14px}
-.rate a{font-weight:500;text-underline-offset:4px;text-decoration-color:var(--pink)}
-.quotes{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(20px,2.6vw,32px)}
-.q{margin:0;border-radius:20px;background:var(--tile);padding:clamp(22px,2.8vw,36px);display:flex;flex-direction:column;justify-content:space-between;gap:22px}
-.q blockquote{margin:0;text-wrap:pretty}
-.q figcaption{color:var(--read);font-size:15px}
-.q.big-q{grid-row:span 2;background:var(--pink-soft)}
-.q.big-q blockquote{font:500 clamp(20px,2.2vw,28px)/1.38 var(--font);letter-spacing:-.01em}
-@media(max-width:860px){.quotes{grid-template-columns:minmax(0,1fr)}}
-
 /* SaaS: no closing block, only one line of contacts (his choice of Dec 30) */
 .foot.line{padding-block:24px 36px}
 .foot.line .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:0 28px}
@@ -110,28 +52,6 @@
   <section class="wrap">
     <div class="grid" id="grid" aria-live="polite"><p class="empty">Loading works…</p></div>
     <noscript><h2>Launch Videos</h2><ul><li><a href="../media/biasafe.mp4">BIASafe AI — SaaS Product Launch Video</a></li><li><a href="../media/mg-zip-superagents.mp4">Zip Superagents — SaaS Launch Video — Studio: Motion Graphix</a></li><li><a href="../media/mg-linksquares.mp4">LinkSquares — SaaS Feature Launch — Studio: Motion Graphix</a></li></ul><h2>Explainer Videos</h2><ul><li><a href="../media/mg-multiplier.mp4">Multiplier — Employer of Record Explainer — Studio: Motion Graphix</a></li><li><a href="../media/mg-zip-procure-to-pay.mp4">Zip Procure-to-Pay — SaaS Product Walkthrough — Studio: Motion Graphix</a></li><li><a href="../media/mg-sauna-wordware.mp4">Sauna by Wordware — SaaS Product Story — Studio: Motion Graphix</a></li></ul></noscript>
-  </section>
-
-  <section class="block wrap" id="process">
-  <h2>How production goes</h2>
-  <ol class="road">
-    <li style="--n:1"><svg class="across" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0C50 0 50 100 100 100"/><path class="dash" d="M0 0C50 0 50 100 100 100"/></svg><svg class="down" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0C0 50 100 50 100 100"/><path class="dash" d="M0 0C0 50 100 50 100 100"/></svg><div class="w"><b>You send a link</b><p>And a few lines on what the video is for and when you launch.</p></div></li>
-    <li style="--n:2"><svg class="across" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 100C50 100 50 0 100 0"/><path class="dash" d="M0 100C50 100 50 0 100 0"/></svg><svg class="down" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M100 0C100 50 0 50 0 100"/><path class="dash" d="M100 0C100 50 0 50 0 100"/></svg><div class="w"><b>You get a plan and a price</b><p>Stages and review dates are agreed before work starts.</p></div></li>
-    <li style="--n:3"><svg class="across" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0C50 0 50 100 100 100"/><path class="dash" d="M0 0C50 0 50 100 100 100"/></svg><svg class="down" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0C0 50 100 50 100 100"/><path class="dash" d="M0 0C0 50 100 50 100 100"/></svg><div class="w"><b>You see the first frames</b><p>How your product will look in the video, before anything moves.</p></div></li>
-    <li style="--n:4"><svg class="across" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 100C50 100 50 0 100 0"/><path class="dash" d="M0 100C50 100 50 0 100 0"/></svg><svg class="down" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M100 0C100 50 0 50 0 100"/><path class="dash" d="M100 0C100 50 0 50 0 100"/></svg><div class="w"><b>You see an animated draft</b><p>The whole video in order, while changes are still easy.</p></div></li>
-    <li style="--n:5"><svg class="across" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0C50 0 50 100 100 100"/><path class="dash" d="M0 0C50 0 50 100 100 100"/></svg><svg class="down" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0C0 50 100 50 100 100"/><path class="dash" d="M0 0C0 50 100 50 100 100"/></svg><div class="w"><b>I finish it, you review</b><p>You send notes in writing, and I check every one of them.</p></div></li>
-    <li style="--n:6"><div class="w"><b>You get the files</b><p>In the formats you need for your site and social.</p></div></li>
-  </ol>
-  </section>
-
-  <section class="block wrap" id="reviews">
-  <h2>What clients say</h2>
-  <p class="rate">4.88 out of 5 on average, across 56 client ratings <a href="https://www.upwork.com/freelancers/~0177b6b767ed53a4f9" target="_blank" rel="noopener">on Upwork</a>.</p>
-  <div class="quotes">
-    <figure class="q big-q"><blockquote>“He gracefully iterated the work product according to our feedback, and we are left with a final product that has a great impact on the people who see his work.”</blockquote><figcaption>Startup client, explainer video for investors and customers, 2023</figcaption></figure>
-    <figure class="q"><blockquote>“My first choice for any 3D or animation work. His textures and final touches are second to none.”</blockquote><figcaption>Repeat client, 3D animation for AI, 2024</figcaption></figure>
-    <figure class="q"><blockquote>“Eugene was a pleasure to work with. He is a true professional. Great communicator, worked to our deadline, and delivered amazing work.”</blockquote><figcaption>3D product animation video, 2023</figcaption></figure>
-  </div>
   </section>
 </main>
 
