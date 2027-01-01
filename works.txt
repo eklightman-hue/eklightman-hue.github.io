@@ -44,7 +44,7 @@ whatsapp: https://wa.me/995574256214
 # hide: вкладки или блоки ("## Название"), которые не показываются на сайте.
 hide: iGaming | 3D Billboards & VFX
 # merge: вкладка | вкладки, работы которых добавляются в неё. Страницы noctulake.com/editing больше нет, адрес открывает эту вкладку.
-merge: Editing | Motion Design
+merge: Editing | Ads and AI
 instagram: https://www.instagram.com/noctulake/
 linkedin: https://www.linkedin.com/in/eknoctula/
 contra: https://contra.com/eugene_k_diimecik
@@ -79,7 +79,7 @@ Tray Transfer Machine — 3D Mechanical Animation | media/tray-transfer.mp4 | | 
 # Jeep Trackhawk — Container Port, Wheel Detail | media/trackhawk-06-port-detail.jpg | Concept render | | quarter
 # Jeep Trackhawk — Container Port, Backlight | media/trackhawk-07-port-backlight.jpg | Concept render | | tall
 
-[SaaS Animation]
+[Motion Design]
 n8n — SaaS Product Video | media/n8n.mp4 | Studio: Really Good Videos | media/n8n.jpg | big
 Dropbox — 3D SaaS Video | media/dropbox.mp4 | | media/dropbox.jpg
 BIASafe AI — SaaS Product Launch Video | media/biasafe.mp4 | | media/biasafe.jpg
@@ -116,7 +116,7 @@ Giant Plush at the Merlion — VFX Reel | media/merlion.mp4 | | media/merlion.jp
 Cowboy Hats at Harbour Town — VFX Reel | media/cowboy-hats.mp4 | | media/cowboy-hats.jpg | tall
 iS Clinical — Paris Film | media/isclinical-paris-film.mp4 | | media/isclinical-paris-film.jpg | full
 
-[Motion Design]
+[Ads and AI]
 # Гемблинг и рекламные ролики: слоты, бонусы, CGI и VFX реклама.
 ## iGaming
 GoCrypto — Animated App Ad | media/gocrypto.mp4 | | media/gocrypto.jpg | big
