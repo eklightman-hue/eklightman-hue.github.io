@@ -194,11 +194,10 @@ img,video,iframe{display:block}
   .card.quarter.vert{grid-row:auto}
   /* products and cars are mixed here: lets a tall card fill the free place left of a big-r one */
   .grid[data-tab="3d-animation"]{grid-auto-flow:dense}
-  /* five tall videos end the AI Video tab: three in a row, the last two centered under them */
-  .grid[data-tab="ai-video"]>.card:nth-last-child(2){grid-column:3/span 4}
-  .grid[data-tab="ai-video"]>.card:last-child{grid-column:7/span 4}
 }
 @media(max-width:640px){.grid{grid-template-columns:minmax(0,1fr)}}
+/* A very wide banner at full width keeps its own shape instead of being cropped to 16:9 */
+.card.full[style*="--ar"] .media{aspect-ratio:var(--ar)}
 /* No white band behind the tabs at rest: the pink background shows through.
    Once the bar sticks to the top while scrolling, it gets a soft frosted backdrop so the tabs stay readable. */
 .tabs{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;transition:background .25s}

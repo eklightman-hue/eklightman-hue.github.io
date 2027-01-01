@@ -133,8 +133,7 @@ Chicken Road — Animated Story Ad | media/chicken-road-story.mp4 | | media/chic
 Chicken Road — Halloween Game Ad | media/chicken-road-halloween.mp4 | | media/chicken-road-halloween.jpg | tall
 Plinko — UGC Game Ad (UK) | media/plinko-uk.mp4 | | media/plinko-uk.jpg | tall
 ## Ad Creatives
-VPNochka — Animated Banner | media/vpnochka.mp4 | | media/vpnochka.jpg | big
-Tvoya Pizza — Mascot Ad | media/tvoya-pizza.mp4 | | media/tvoya-pizza.jpg | tall
+VPNochka — Animated Banner | media/vpnochka.mp4 | | media/vpnochka.jpg | full
 
 [Reels Editing]
 Editor Pricing Explained — Vertical Edit | media/editing-editor-pricing.mp4 | | media/editing-editor-pricing.jpg | tall
@@ -153,6 +152,7 @@ Rainy Café — AI Cinematic Loop | media/ai-rainy-cafe.mp4 | | media/ai-rainy-c
 Yacht Outfit — AI Fashion Reel | media/ai-yacht-outfit.mp4 | | media/ai-yacht-outfit.jpg | tall
 Outdoor Lifestyle — AI Brand Film | media/ai-outdoor-film.mp4 | | media/ai-outdoor-film.jpg | tall
 App Logo Reveal — AI Animation | media/ai-app-logo.mp4 | | media/ai-app-logo.jpg | tall
+Tvoya Pizza — AI Mascot Ad | media/tvoya-pizza.mp4 | | media/tvoya-pizza.jpg | tall
 AI Presenter — Talking Head | media/ai-presenter-1.mp4 | | media/ai-presenter-1.jpg | tall
 AI Presenter — Talking Head 2 | media/ai-presenter-2.mp4 | | media/ai-presenter-2.jpg | tall
 

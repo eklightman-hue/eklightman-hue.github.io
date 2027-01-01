@@ -113,7 +113,7 @@
     const mi = md.kind === 'video' || md.kind === 'image' ? info(md.src) : null;
     const vert = md.vert || w.size === 'tall' || !!(mi && md.kind === 'video' && mi.h > mi.w) || (w.size === 'quarter' && md.kind === 'image' && !!mi);
     const cls = tall ? 'card' : ['card', w.size === 'tall' ? '' : w.size, vert ? 'vert' : ''].filter(Boolean).join(' ');
-    const st = !tall && vert && mi ? ` style="--ar:${mi.w} / ${mi.h}"` : '';
+    const st = !tall && mi && (vert || (w.size === 'full' && mi.w > mi.h * 1.9)) ? ` style="--ar:${mi.w} / ${mi.h}"` : '';
     let inner = '';
     const cover = w.cover || (md.kind === 'image' ? md.src : md.thumb || '');
     // a video loads nothing until its card comes near the screen (see show)
